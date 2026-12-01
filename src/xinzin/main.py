@@ -6,6 +6,8 @@ from pathlib import Path
 import yaml
 
 from parsers import parse_link
+from sanitize import ALLOWED_SCHEMES, sanitize_link
+from ru_probe import probe_russia
 
 import time
 
@@ -55,6 +57,7 @@ def main():
     sources = sorted(config["sources"], key=lambda source: source["priority"])
     unique = {}
     broken_samples = []
+    unsupported_protocols = Counter()
     print("=== XinZinVPN: parse and dedupe report ===")
     for source in sources:
         name = source["name"]
@@ -67,6 +70,7 @@ def main():
         added = 0
         duplicates = 0
         broken = 0
+        unsupported = 0
         for line in lines:
             node = parse_link(line)
             if node is None:
@@ -74,16 +78,29 @@ def main():
                 if len(broken_samples) < 5:
                     broken_samples.append(line[:80])
                 continue
+            if node["protocol"] not in ALLOWED_SCHEMES:
+                unsupported += 1
+                unsupported_protocols[node["protocol"]] += 1
+                continue
+            clean = sanitize_link(line)
+            if clean is None:
+                broken += 1
+                continue
             key = (node["address"], node["port"])
             if key in unique:
                 duplicates += 1
+                if source.get("ru_tested"):
+                    unique[key]["ru_tested"] = True
                 continue
+            node["link"] = clean
+            node["ru_tested"] = bool(source.get("ru_tested"))
             unique[key] = node
             added += 1
-        print(f"[OK] {name} (priority {source['priority']}): {len(lines)} lines, new {added}, duplicates {duplicates}, unparsed {broken}")
+        print(f"[OK] {name} (priority {source['priority']}): {len(lines)} lines, new {added}, duplicates {duplicates}, unparsed {broken}, unsupported (http/socks etc.) {unsupported}")
     protocols = Counter(node["protocol"] for node in unique.values())
     print(f"=== unique servers: {len(unique)} ===")
     print(f"=== by protocol: {dict(protocols)} ===")
+    print(f"=== dropped unsupported protocols: {dict(unsupported_protocols)} ===")
     if broken_samples:
         print("=== examples of unparsed lines ===")
         for sample in broken_samples:
@@ -145,6 +162,13 @@ def main():
     before = len(passed)
     passed = [node for node in passed if node.get("country") != "RU"]
     print(f"removed servers with exit in RU: {before - len(passed)}")
+    started = time.time()
+    print("=== Russia probe ===", flush=True)
+    before = len(passed)
+    passed, probe_stats = probe_russia(passed, ROOT / "cache" / "ru_probe.json", settings)
+    print(f"time: {round(time.time() - started)} s, removed: {before - len(passed)}")
+    for reason, count in probe_stats.items():
+        print(f"  {count} x {reason}")
     lines = render(passed)
     previous_count = count_published(settings["published_url"])
     ok, message = validate(lines, previous_count, settings["min_servers"], settings["minimum_results_ratio"])
