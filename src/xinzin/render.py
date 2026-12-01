@@ -1,5 +1,7 @@
 import base64
 import json
+from collections import Counter
+from datetime import datetime, timezone
 from urllib.parse import quote
 
 from geo import flag
@@ -44,3 +46,16 @@ def render(nodes):
         except Exception:
             continue
     return lines
+
+def build_header(nodes, total):
+    counts = Counter(node["country"] for node in nodes if node.get("country"))
+    header = [
+        "# profile-title: 🌐XinZinVPN🌐",
+        "# 🌐XinZinVPN🌐",
+        "# Summary: " + str(total) + " servers in " + str(len(counts)) + " countries",
+    ]
+    for country, count in sorted(counts.items(), key=lambda item: (-item[1], item[0])):
+        header.append("# " + flag(country) + ": " + str(count))
+    header.append("# Last update: " + datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC"))
+    header.append("# Github page&Credits: https://github.com/XinZinVPN/XinZin-VPN")
+    return header
