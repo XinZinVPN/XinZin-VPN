@@ -8,7 +8,7 @@ def count_published(url):
             text = response.read().decode("utf-8", errors="replace")
     except Exception:
         return None
-    return len([line for line in text.splitlines() if "://" in line])
+    return len([line for line in text.splitlines() if "://" in line and not line.startswith("#")])
 
 
 def validate(lines, previous_count, min_servers, min_ratio):
