@@ -11,3 +11,9 @@ speed_download_bytes: 1048576
 speed_timeout_seconds: 15
 speed_parallel: 20
 speed_min_mbps: 1
+ru_probe_enabled: true
+ru_probe_nodes: 4
+ru_probe_parallel: 4
+ru_probe_wait_seconds: 14
+ru_probe_budget_seconds: 1200
+ru_probe_ttl_hours: 12
