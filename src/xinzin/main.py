@@ -20,7 +20,7 @@ from check_speed import check_speed
 
 import sys
 
-from render import render
+from render import render, build_header
 from publish import count_published, validate, write_output
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -177,6 +177,6 @@ def main():
     if not ok:
         print("REJECTED: " + message)
         sys.exit(1)
-    write_output(lines, ROOT, "XinZinVPN_Servers.txt")
+    write_output(build_header(passed, len(lines)) + lines, ROOT, "XinZinVPN_Servers.txt")
     print("written XinZinVPN_Servers.txt")
 main()
