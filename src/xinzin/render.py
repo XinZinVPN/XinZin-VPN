@@ -47,15 +47,26 @@ def render(nodes):
             continue
     return lines
 
+def fit_announce(head, ranked, tail, limit):
+    best = head + tail
+    for size in range(1, len(ranked) + 1):
+        rest = len(ranked) - size
+        text = head + " · " + " ".join(flag(country) + str(count) for country, count in ranked[:size]) + (" +" + str(rest) if rest else "") + tail
+        if len(text.encode("utf-16-le")) // 2 > limit:
+            break
+        best = text
+    return best
+
+
 def build_header(nodes, total):
     counts = Counter(node["country"] for node in nodes if node.get("country"))
-    header = [
-        "# profile-title: 🌐XinZinVPN🌐",
-        "# 🌐XinZinVPN🌐",
-        "# Summary: " + str(total) + " servers in " + str(len(counts)) + " countries",
+    ranked = sorted(counts.items(), key=lambda item: (-item[1], item[0]))
+    updated = datetime.now(timezone.utc).strftime("%H:%M %d/%m/%Y")
+    announce = fit_announce(str(total) + " servers · " + str(len(counts)) + " countries", ranked, " · updated " + updated + " UTC", 200)
+    return [
+        "#profile-title: 🌐XinZinVPN🌐",
+        "#profile-update-interval: 1",
+        "#support-url: https://github.com/XinZinVPN/XinZin-VPN",
+        "#profile-web-page-url: https://github.com/XinZinVPN/XinZin-VPN",
+        "#announce: " + announce,
     ]
-    for country, count in sorted(counts.items(), key=lambda item: (-item[1], item[0])):
-        header.append("# " + flag(country) + ": " + str(count))
-    header.append("# Last update: " + datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC"))
-    header.append("# Github page&Credits: https://github.com/XinZinVPN/XinZin-VPN")
-    return header
