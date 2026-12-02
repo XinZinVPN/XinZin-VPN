@@ -1,4 +1,4 @@
- <p align="center">
+<p align="center">
   <img src="pics/XINZINVPN.png" alt="XinZin VPN" width="600">
 </p>
 
@@ -19,37 +19,61 @@
 7. `FreeVPN`
 8. `FastNodes`
 
+Подписка обновляется автоматически каждый час. Один цикл обновления занимает около 20–25 минут.
+
 ### Как это работает?
 
-Для обеспечения качества и актуальности списка серверов используется несколько этапов фильтрации и проверки.
+Для обеспечения качества и актуальности списка серверов используется несколько этапов сбора, фильтрации и проверки. Все проверки выполняются автоматически на серверах GitHub Actions.
 
-**1. Удаление дубликатов**
+**1. Сбор, нормализация и удаление дубликатов**
 
-На первом этапе производится сбор серверов из всех источников и удаление повторяющихся конфигураций.
+Серверы собираются из всех источников. Ссылки приводятся к единому виду, совместимому с клиентами: некорректные и неподдерживаемые параметры удаляются. Сохраняются только протоколы VLESS, Trojan, Shadowsocks, VMess, Hysteria2 и TUIC. HTTP и SOCKS не используются: они ненадёжны и плохо подходят для обхода блокировок в России.
+
+Дубликаты определяются по паре «адрес + порт»: если один и тот же сервер встречается в нескольких источниках, остаётся первый вариант (порядок определяется приоритетом источников).
 
 **2. TCP Ping**
 
-После очистки выполняется проверка TCP-соединения. Она позволяет предварительно оценить доступность серверов и отсеять некоторые неработающие или некорректные конфигурации.
+Выполняется проверка TCP-соединения. Она позволяет предварительно оценить доступность серверов и отсеять неработающие или некорректные конфигурации. Серверы на UDP-протоколах (Hysteria2 и TUIC) таким способом проверить нельзя, поэтому они переходят к следующему этапу без этой проверки.
 
-**3. URL Test**
+**3. Проверка конфигурации sing-box**
 
-Затем запускается URL Test, который проверяет возможность передачи данных через сервер и определяет время отклика (Ping).
+Каждый сервер преобразуется в конфигурацию sing-box и проверяется на корректность. Серверы, которые sing-box не может запустить (например, из-за неподдерживаемого транспорта или некорректных параметров), исключаются.
 
-**4. Speed Test**
+**4. URL Test**
 
-После URL Test выполняется проверка скорости загрузки данных через сервер с использованием Cloudflare Speed Test. Для измерения используется локальный прокси sing-box, через который загружаются данные заданного размера.
+Через каждый сервер с помощью локального прокси sing-box загружается страница `https://www.wikipedia.org/`. Сервер проходит проверку, если за отведённое время (5 секунд, с одной повторной попыткой) возвращает корректный ответ с реальным содержимым страницы. В ходе проверки также измеряется время отклика.
 
-По результатам проверки определяется фактическая скорость загрузки в Mbps (Мбит/с). Серверы, не прошедшие проверку или показавшие скорость ниже установленного минимального значения, исключаются из итогового списка.
+**5. Speed Test**
 
-**5. Определение местоположения**
+После URL Test выполняется проверка скорости загрузки через сервер с использованием Cloudflare Speed Test: через локальный прокси sing-box загружается 1 МБ данных. По результатам определяется скорость в Mbps (Мбит/с). Серверы, не прошедшие проверку или показавшие скорость ниже установленного минимума (1 Мбит/с), исключаются из итогового списка.
 
-После завершения проверок серверам присваиваются соответствующие флаги стран в зависимости от их предполагаемого географического расположения.
+Это приблизительная оценка, а не точный замер скорости соединения.
+
+**6. Определение местоположения**
+
+Страна определяется по IP-адресу, с которого сервер выходит в интернет: через сервер запрашиваются до пяти сервисов геолокации (Cloudflare, ip-api.com, ipwho.is, ipinfo.io, ipapi.co), и результаты сопоставляются. Для серверов, работающих через CDN, флаг показывает страну выхода трафика, а не физическое расположение сервера.
 
 Если определить местоположение не удаётся, вместо флага отображается 🇽🇽.
 
+**7. Исключение серверов с выходом в России**
+
+Серверы, у которых выходной IP-адрес находится в России, исключаются из списка.
+
+**8. Проверка с российских узлов**
+
+Доступность каждого сервера по TCP дополнительно проверяется с нескольких российских узлов сервиса check-host.net. Сервер исключается только в том случае, если он недоступен со всех ответивших узлов (ответить должны не менее двух). Результаты сохраняются на 12 часов.
+
+Эта проверка не применяется к серверам на UDP-протоколах и к серверам из списков IgareckVPN и AetrisVPN, ориентированных на Россию. Если сервис проверки недоступен, этап пропускается и серверы не исключаются.
+
+**9. Публикация**
+
+Серверы переименовываются в формат «🇩🇪 XinZinVPN» и сортируются по странам, а внутри страны по скорости. Если новый список содержит меньше 50 серверов или оказывается меньше половины предыдущего, он не публикуется, и остаётся предыдущая версия.
+
+В начало подписки добавляются служебные данные (название, ссылки и объявление со сводкой по количеству серверов и стран). Они отображаются в клиентах, которые поддерживают такую информацию, например в Throne.
+
 ### Как пользоваться подпиской?
 
-XinZin VPN поддерживает клиенты, работающие с подписками формата V2Ray / sing-box, включая NekoBox, Throne и HAPP.
+XinZin VPN — это стандартная подписка в виде списка ссылок (`vless://`, `vmess://`, `ss://` и т. д.), поддерживаемая клиентами, которые умеют импортировать подписки по URL, включая Throne, NekoBox и HAPP. Работа в Throne проверена, в остальных клиентах подписка должна импортироваться так же, но проверена не везде.
 
 **Общая инструкция по добавлению подписки:**
 
@@ -82,6 +106,8 @@ XinZin VPN поддерживает клиенты, работающие с по
 XinZin VPN зависит от сторонних проектов и используемых ими источников серверов. Поэтому стабильная работа подписки и постоянная доступность всех серверов не гарантируются.
 
 Серверы могут переставать работать, удаляться или изменяться без предварительного уведомления. Результаты TCP Ping, URL Test и Speed Test также не гарантируют дальнейшую работоспособность сервера или сохранение измеренной скорости.
+
+Все проверки выполняются на серверах GitHub за пределами России, поэтому сервер, успешно прошедший проверки, может не работать у вас, например из-за блокировок со стороны провайдера. Проверка с российских узлов лишь частично снижает этот риск: она проверяет только доступность по TCP и не выявляет блокировку по содержимому трафика (DPI).
 
 Определение географического местоположения серверов может быть неточным. Отображаемые флаги стран не всегда соответствуют фактическому расположению серверов.
 
@@ -122,37 +148,61 @@ P.S.
 7. `FreeVPN`
 8. `FastNodes`
 
+The subscription is updated automatically every hour. One update cycle takes about 20–25 minutes.
+
 ### How does it work?
 
-To maintain the quality and availability of the server list, several filtering and testing stages are performed.
+To maintain the quality and availability of the server list, several collection, filtering and testing stages are performed. All checks run automatically on GitHub Actions servers.
 
-**1. Duplicate Removal**
+**1. Collection, normalization and duplicate removal**
 
-Servers are collected from all available sources, and duplicate configurations are removed.
+Servers are collected from all sources. Links are normalized into a form that clients accept: invalid and unsupported parameters are removed. Only the VLESS, Trojan, Shadowsocks, VMess, Hysteria2 and TUIC protocols are kept. HTTP and SOCKS are not used: they are unreliable and poorly suited to bypassing blocks in Russia.
+
+Duplicates are detected by the "address + port" pair: if the same server appears in several sources, the first variant is kept (the order is defined by source priority).
 
 **2. TCP Ping**
 
-A TCP connection test is performed to check basic server accessibility and filter out some unavailable or incomplete configurations.
+A TCP connection test is performed to check basic server accessibility and filter out unavailable or incomplete configurations. Servers that use UDP-based protocols (Hysteria2 and TUIC) cannot be checked this way, so they move on to the next stage without this check.
 
-**3. URL Test**
+**3. sing-box Configuration Check**
 
-Next, a URL Test is performed to verify whether data can be transferred through the server and to measure its response time (Ping).
+Each server is converted into a sing-box configuration and validated. Servers that sing-box cannot run (for example, because of an unsupported transport or invalid parameters) are excluded.
 
-**4. Speed Test**
+**4. URL Test**
 
-After the URL Test, a download speed test is performed through each server using Cloudflare Speed Test. The test runs through a local sing-box proxy and downloads a specified amount of data.
+Through each server, via a local sing-box proxy, the page `https://www.wikipedia.org/` is downloaded. A server passes if it returns a valid response with the real page content within the time limit (5 seconds, with one retry). The response time is also measured during the check.
 
-The actual download speed is measured in Mbps. Servers that fail the test or do not meet the configured minimum speed threshold are excluded from the final list.
+**5. Speed Test**
 
-**5. Geolocation**
+After the URL Test, a download speed test is performed through each server using Cloudflare Speed Test: 1 MB of data is downloaded through a local sing-box proxy. The speed is measured in Mbps. Servers that fail the test or do not meet the minimum speed threshold (1 Mbps) are excluded from the final list.
 
-Once testing is complete, country flags are assigned according to the servers' estimated geographical locations.
+This is an approximate estimate, not a precise measurement of connection speed.
+
+**6. Geolocation**
+
+The country is determined by the IP address from which the server reaches the internet: up to five geolocation services (Cloudflare, ip-api.com, ipwho.is, ipinfo.io, ipapi.co) are queried through the server, and their answers are compared. For servers running behind a CDN, the flag shows the country where the traffic exits, not the physical location of the server.
 
 If the location cannot be determined, a 🇽🇽 icon is displayed instead.
 
+**7. Removal of servers exiting in Russia**
+
+Servers whose exit IP address is located in Russia are removed from the list.
+
+**8. Check from Russian nodes**
+
+TCP reachability of each server is additionally checked from several Russian nodes of the check-host.net service. A server is removed only if it is unreachable from all nodes that responded (at least two must respond). Results are cached for 12 hours.
+
+This check is not applied to servers using UDP-based protocols or to servers from the Russia-oriented IgareckVPN and AetrisVPN lists. If the checking service is unavailable, the stage is skipped and no servers are removed.
+
+**9. Publishing**
+
+Servers are renamed to the "🇩🇪 XinZinVPN" format and sorted by country, and within a country by speed. If the new list contains fewer than 50 servers or is less than half the size of the previous one, it is not published and the previous version is kept.
+
+Service information (title, links and an announcement with the number of servers and countries) is added at the top of the subscription. It is displayed by clients that support such information, for example Throne.
+
 ### How to use the subscription
 
-XinZin VPN supports VPN clients compatible with V2Ray / sing-box subscription formats, including NekoBox, Throne and HAPP.
+XinZin VPN is a standard subscription in the form of a list of links (`vless://`, `vmess://`, `ss://`, etc.), supported by clients that can import subscriptions by URL, including Throne, NekoBox and HAPP. It has been tested in Throne; other clients should import it the same way, but this has not been verified everywhere.
 
 **General setup instructions:**
 
@@ -185,6 +235,8 @@ XinZin VPN supports VPN clients compatible with V2Ray / sing-box subscription fo
 XinZin VPN depends on third-party projects and their server sources. Therefore, continuous subscription stability and the availability of all servers cannot be guaranteed.
 
 Servers may stop working, be removed or change without prior notice. TCP Ping, URL Test and Speed Test results do not guarantee continued server availability or that the measured speed will remain unchanged.
+
+All checks run on GitHub servers outside Russia, so a server that passes the checks may still not work for you, for example because of blocking by your ISP. The check from Russian nodes only partially reduces this risk: it verifies TCP reachability only and does not detect blocking based on traffic content (DPI).
 
 Server geolocation may also be inaccurate. Displayed country flags may not always reflect the actual server location.
 
@@ -225,37 +277,61 @@ This code was written by an AI because I don't know Python and am generally not 
 7. `FreeVPN`
 8. `FastNodes`
 
+این اشتراک به‌صورت خودکار هر ساعت به‌روزرسانی می‌شود. هر چرخه به‌روزرسانی حدود ۲۰ تا ۲۵ دقیقه طول می‌کشد.
+
 ### این پروژه چگونه کار می‌کند؟
 
-برای حفظ کیفیت و به‌روز بودن فهرست سرورها، چند مرحله فیلتر و آزمایش انجام می‌شود.
+برای حفظ کیفیت و به‌روز بودن فهرست سرورها، چند مرحله گردآوری، فیلتر و آزمایش انجام می‌شود. تمام بررسی‌ها به‌صورت خودکار روی سرورهای GitHub Actions اجرا می‌شوند.
 
-**۱. حذف موارد تکراری**
+**۱. گردآوری، یکسان‌سازی و حذف موارد تکراری**
 
-ابتدا سرورها از تمام منابع جمع‌آوری شده و کانفیگ‌های تکراری حذف می‌شوند.
+سرورها از تمام منابع جمع‌آوری می‌شوند. لینک‌ها به شکلی سازگار با کلاینت‌ها تبدیل می‌شوند و پارامترهای نامعتبر یا پشتیبانی‌نشده حذف می‌شوند. فقط پروتکل‌های VLESS، Trojan، Shadowsocks، VMess، Hysteria2 و TUIC نگه داشته می‌شوند. از HTTP و SOCKS استفاده نمی‌شود، چون قابل اعتماد نیستند و برای دور زدن محدودیت‌ها در روسیه مناسب نیستند.
+
+موارد تکراری بر اساس جفت «آدرس + پورت» شناسایی می‌شوند: اگر یک سرور در چند منبع وجود داشته باشد، نخستین نسخه نگه داشته می‌شود (ترتیب بر اساس اولویت منابع تعیین می‌شود).
 
 **۲. TCP Ping**
 
-در این مرحله اتصال TCP بررسی می‌شود تا دسترسی اولیه به سرورها ارزیابی و برخی کانفیگ‌های غیرفعال یا ناقص حذف شوند.
+اتصال TCP بررسی می‌شود تا دسترسی اولیه به سرورها ارزیابی و کانفیگ‌های غیرفعال یا ناقص حذف شوند. سرورهای مبتنی بر پروتکل‌های UDP (یعنی Hysteria2 و TUIC) را نمی‌توان به این روش بررسی کرد، بنابراین بدون این بررسی به مرحله بعد می‌روند.
 
-**۳. URL Test**
+**۳. بررسی پیکربندی sing-box**
 
-سپس با استفاده از URL Test، امکان انتقال داده از طریق سرور بررسی و زمان پاسخ‌گویی (Ping) اندازه‌گیری می‌شود.
+هر سرور به پیکربندی sing-box تبدیل و از نظر صحت بررسی می‌شود. سرورهایی که sing-box نمی‌تواند اجرا کند (مثلاً به‌دلیل ترنسپورت پشتیبانی‌نشده یا پارامترهای نامعتبر) حذف می‌شوند.
 
-**۴. Speed Test**
+**۴. URL Test**
 
-پس از URL Test، سرعت دانلود داده‌ها از طریق هر سرور با استفاده از Cloudflare Speed Test بررسی می‌شود. این آزمایش از طریق یک پروکسی محلی sing-box انجام شده و مقدار مشخصی از داده‌ها را دانلود می‌کند.
+از طریق هر سرور و با استفاده از یک پروکسی محلی sing-box، صفحه `https://www.wikipedia.org/` دانلود می‌شود. سرور در صورتی قبول می‌شود که در زمان تعیین‌شده (۵ ثانیه، با یک تلاش مجدد) پاسخ درستی با محتوای واقعی صفحه برگرداند. زمان پاسخ‌گویی نیز در این مرحله اندازه‌گیری می‌شود.
 
-سرعت واقعی دانلود بر حسب Mbps اندازه‌گیری می‌شود. سرورهایی که در آزمایش ناموفق باشند یا سرعت آن‌ها کمتر از حداقل مقدار تعیین‌شده باشد، از فهرست نهایی حذف می‌شوند.
+**۵. Speed Test**
 
-**۵. تشخیص موقعیت جغرافیایی**
+پس از URL Test، سرعت دانلود از طریق هر سرور با استفاده از Cloudflare Speed Test بررسی می‌شود: یک مگابایت داده از طریق پروکسی محلی sing-box دانلود می‌شود. سرعت بر حسب Mbps اندازه‌گیری می‌شود. سرورهایی که در آزمایش ناموفق باشند یا سرعت آن‌ها کمتر از حداقل مقدار تعیین‌شده (۱ Mbps) باشد، از فهرست نهایی حذف می‌شوند.
 
-پس از پایان آزمایش‌ها، بر اساس موقعیت جغرافیایی تخمینی سرورها، پرچم کشور مربوطه به آن‌ها اختصاص داده می‌شود.
+این مقدار فقط یک برآورد تقریبی است و اندازه‌گیری دقیق سرعت اتصال نیست.
+
+**۶. تشخیص موقعیت جغرافیایی**
+
+کشور بر اساس آدرس IP‌ای تعیین می‌شود که سرور با آن به اینترنت وصل می‌شود: از طریق سرور، حداکثر پنج سرویس موقعیت‌یابی (Cloudflare، ip-api.com، ipwho.is، ipinfo.io و ipapi.co) پرسیده شده و پاسخ‌ها با هم مقایسه می‌شوند. برای سرورهایی که پشت CDN کار می‌کنند، پرچم کشوری را نشان می‌دهد که ترافیک از آن خارج می‌شود، نه موقعیت فیزیکی سرور.
 
 اگر موقعیت سرور قابل تشخیص نباشد، به‌جای پرچم از نماد 🇽🇽 استفاده می‌شود.
 
+**۷. حذف سرورهای دارای خروجی در روسیه**
+
+سرورهایی که آدرس IP خروجی آن‌ها در روسیه است از فهرست حذف می‌شوند.
+
+**۸. بررسی از گره‌های روسیه**
+
+دسترسی TCP هر سرور علاوه بر این از چند گره روسیه‌ای سرویس check-host.net نیز بررسی می‌شود. سرور فقط زمانی حذف می‌شود که از همه گره‌های پاسخ‌دهنده در دسترس نباشد (دست‌کم دو گره باید پاسخ دهند). نتایج به مدت ۱۲ ساعت ذخیره می‌شوند.
+
+این بررسی روی سرورهای مبتنی بر پروتکل‌های UDP و سرورهای فهرست‌های IgareckVPN و AetrisVPN که برای روسیه تهیه شده‌اند اعمال نمی‌شود. اگر سرویس بررسی در دسترس نباشد، این مرحله رد می‌شود و هیچ سروری حذف نمی‌شود.
+
+**۹. انتشار**
+
+نام سرورها به قالب «🇩🇪 XinZinVPN» تغییر می‌کند و آن‌ها بر اساس کشور و در هر کشور بر اساس سرعت مرتب می‌شوند. اگر فهرست جدید کمتر از ۵۰ سرور داشته باشد یا از نصف فهرست قبلی کوچک‌تر باشد، منتشر نمی‌شود و نسخه قبلی باقی می‌ماند.
+
+اطلاعات سرویس (عنوان، لینک‌ها و یک اعلان شامل تعداد سرورها و کشورها) در ابتدای اشتراک اضافه می‌شود. این اطلاعات در کلاینت‌هایی که از آن پشتیبانی می‌کنند، مانند Throne، نمایش داده می‌شود.
+
 ### چگونه از اشتراک استفاده کنیم؟
 
-XinZin VPN با کلاینت‌هایی که از فرمت‌های اشتراک V2Ray / sing-box پشتیبانی می‌کنند، از جمله NekoBox، Throne و HAPP سازگار است.
+XinZin VPN یک اشتراک استاندارد به‌شکل فهرستی از لینک‌ها (`vless://`، `vmess://`، `ss://` و غیره) است و با کلاینت‌هایی که امکان وارد کردن اشتراک از طریق URL را دارند، از جمله Throne، NekoBox و HAPP، سازگار است. کارکرد آن در Throne آزمایش شده است؛ در سایر کلاینت‌ها نیز باید به همین شکل وارد شود، اما همه‌جا بررسی نشده است.
 
 **راهنمای کلی:**
 
@@ -288,6 +364,8 @@ XinZin VPN با کلاینت‌هایی که از فرمت‌های اشتراک
 XinZin VPN به پروژه‌های شخص ثالث و منابع سرور آن‌ها وابسته است. بنابراین، پایداری دائمی اشتراک و عملکرد بدون مشکل تمام سرورها تضمین نمی‌شود.
 
 سرورها ممکن است بدون اطلاع قبلی از کار بیفتند، حذف شوند یا تغییر کنند. نتایج TCP Ping، URL Test و Speed Test نیز عملکرد مداوم سرورها یا ثابت ماندن سرعت اندازه‌گیری‌شده را تضمین نمی‌کنند.
+
+تمام بررسی‌ها روی سرورهای GitHub خارج از روسیه انجام می‌شوند؛ بنابراین ممکن است سروری که بررسی‌ها را با موفقیت پشت سر گذاشته، برای شما کار نکند، مثلاً به‌دلیل مسدودسازی از سوی ارائه‌دهنده اینترنت. بررسی از گره‌های روسیه این خطر را فقط تا حدی کاهش می‌دهد: این بررسی تنها دسترسی TCP را می‌سنجد و مسدودسازی بر اساس محتوای ترافیک (DPI) را تشخیص نمی‌دهد.
 
 تشخیص موقعیت جغرافیایی سرورها ممکن است دقیق نباشد و پرچم‌های نمایش‌داده‌شده همیشه نشان‌دهنده موقعیت واقعی سرورها نیستند.
 
@@ -330,37 +408,61 @@ Kullanılan kaynaklar:
 7. `FreeVPN`
 8. `FastNodes`
 
+Abonelik her saat otomatik olarak güncellenir. Bir güncelleme döngüsü yaklaşık 20–25 dakika sürer.
+
 ### Nasıl çalışır?
 
-Sunucu listesinin kalitesini ve güncelliğini korumak için birkaç filtreleme ve test aşaması uygulanır.
+Sunucu listesinin kalitesini ve güncelliğini korumak için birkaç toplama, filtreleme ve test aşaması uygulanır. Tüm kontroller GitHub Actions sunucularında otomatik olarak çalışır.
 
-**1. Yinelenen Sunucuların Kaldırılması**
+**1. Toplama, Normalleştirme ve Yinelenen Sunucuların Kaldırılması**
 
-İlk olarak tüm kaynaklardan sunucular toplanır ve aynı yapılandırmaya sahip tekrar eden sunucular kaldırılır.
+Sunucular tüm kaynaklardan toplanır. Bağlantılar istemcilerle uyumlu tek bir biçime getirilir: geçersiz ve desteklenmeyen parametreler kaldırılır. Yalnızca VLESS, Trojan, Shadowsocks, VMess, Hysteria2 ve TUIC protokolleri korunur. HTTP ve SOCKS kullanılmaz: güvenilir değildir ve Rusya'daki engellemeleri aşmak için uygun değildir.
+
+Yinelenenler "adres + port" çiftine göre belirlenir: aynı sunucu birden fazla kaynakta varsa ilk sürüm korunur (sıra, kaynakların önceliğine göre belirlenir).
 
 **2. TCP Ping**
 
-Sunucuların temel bağlantı durumu kontrol edilir. Bu işlem, erişilemeyen veya eksik yapılandırmalara sahip bazı sunucuların elenmesini sağlar.
+Sunucuların temel bağlantı durumu kontrol edilir. Bu işlem, erişilemeyen veya eksik yapılandırmalara sahip sunucuların elenmesini sağlar. UDP tabanlı protokolleri kullanan sunucular (Hysteria2 ve TUIC) bu yöntemle kontrol edilemez, bu nedenle bu kontrol yapılmadan bir sonraki aşamaya geçerler.
 
-**3. URL Test**
+**3. sing-box Yapılandırma Kontrolü**
 
-Ardından URL Test gerçekleştirilir. Bu test, sunucu üzerinden veri aktarımının mümkün olup olmadığını kontrol eder ve yanıt süresini (Ping) ölçer.
+Her sunucu bir sing-box yapılandırmasına dönüştürülür ve doğruluğu kontrol edilir. sing-box'ın çalıştıramadığı sunucular (örneğin desteklenmeyen bir taşıma yöntemi veya geçersiz parametreler nedeniyle) listeden çıkarılır.
 
-**4. Speed Test**
+**4. URL Test**
 
-URL Test'in ardından, Cloudflare Speed Test kullanılarak her sunucunun indirme hızı ölçülür. Test, yerel bir sing-box proxy üzerinden gerçekleştirilir ve belirlenen boyutta veri indirilir.
+Her sunucu üzerinden, yerel bir sing-box proxy aracılığıyla `https://www.wikipedia.org/` sayfası indirilir. Sunucu, belirlenen süre içinde (5 saniye, bir yeniden deneme hakkıyla) sayfanın gerçek içeriğini içeren geçerli bir yanıt döndürürse testi geçer. Kontrol sırasında yanıt süresi de ölçülür.
 
-Gerçek indirme hızı Mbps cinsinden ölçülür. Testi geçemeyen veya belirlenen minimum hız sınırının altında kalan sunucular nihai listeden çıkarılır.
+**5. Speed Test**
 
-**5. Coğrafi Konum Belirleme**
+URL Test'in ardından, Cloudflare Speed Test kullanılarak her sunucunun indirme hızı ölçülür: yerel bir sing-box proxy üzerinden 1 MB veri indirilir. Hız Mbps cinsinden ölçülür. Testi geçemeyen veya belirlenen minimum hız sınırının (1 Mbps) altında kalan sunucular nihai listeden çıkarılır.
 
-Testler tamamlandıktan sonra sunucuların tahmini coğrafi konumlarına göre ülke bayrakları atanır.
+Bu, bağlantı hızının kesin ölçümü değil, yaklaşık bir tahmindir.
 
-Sunucunun konumu belirlenemezse ülke bayrağı yerine 🇽🇽 simgesi gösterilir.
+**6. Coğrafi Konum Belirleme**
+
+Ülke, sunucunun internete çıktığı IP adresine göre belirlenir: sunucu üzerinden en fazla beş coğrafi konum servisine (Cloudflare, ip-api.com, ipwho.is, ipinfo.io, ipapi.co) sorgu yapılır ve yanıtlar karşılaştırılır. CDN arkasında çalışan sunucularda bayrak, trafiğin çıktığı ülkeyi gösterir; sunucunun fiziksel konumunu göstermez.
+
+Konum belirlenemezse ülke bayrağı yerine 🇽🇽 simgesi gösterilir.
+
+**7. Rusya Çıkışlı Sunucuların Kaldırılması**
+
+Çıkış IP adresi Rusya'da bulunan sunucular listeden çıkarılır.
+
+**8. Rusya Düğümlerinden Kontrol**
+
+Her sunucunun TCP erişilebilirliği ayrıca check-host.net servisinin birkaç Rusya düğümünden kontrol edilir. Sunucu yalnızca yanıt veren tüm düğümlerden erişilemiyorsa kaldırılır (en az iki düğümün yanıt vermesi gerekir). Sonuçlar 12 saat boyunca saklanır.
+
+Bu kontrol, UDP tabanlı protokolleri kullanan sunuculara ve Rusya odaklı IgareckVPN ile AetrisVPN listelerindeki sunuculara uygulanmaz. Kontrol servisi kullanılamıyorsa bu aşama atlanır ve hiçbir sunucu kaldırılmaz.
+
+**9. Yayınlama**
+
+Sunucular "🇩🇪 XinZinVPN" biçiminde yeniden adlandırılır ve ülkeye göre, ülke içinde ise hıza göre sıralanır. Yeni liste 50'den az sunucu içeriyorsa veya önceki listenin yarısından küçükse yayınlanmaz ve önceki sürüm korunur.
+
+Aboneliğin başına hizmet bilgileri (başlık, bağlantılar ve sunucu ile ülke sayısını içeren bir duyuru) eklenir. Bu bilgiler, bunu destekleyen istemcilerde (örneğin Throne) görüntülenir.
 
 ### Abonelik nasıl kullanılır?
 
-XinZin VPN; NekoBox, Throne ve HAPP dahil olmak üzere V2Ray / sing-box abonelik formatlarını destekleyen VPN istemcileriyle uyumludur.
+XinZin VPN, bağlantı listesi biçiminde (`vless://`, `vmess://`, `ss://` vb.) standart bir aboneliktir ve URL üzerinden abonelik içe aktarabilen Throne, NekoBox ve HAPP gibi istemcilerle uyumludur. Throne'da çalıştığı test edilmiştir; diğer istemcilerde de aynı şekilde içe aktarılması gerekir, ancak her yerde doğrulanmamıştır.
 
 **Genel kurulum rehberi:**
 
@@ -393,6 +495,8 @@ XinZin VPN; NekoBox, Throne ve HAPP dahil olmak üzere V2Ray / sing-box abonelik
 XinZin VPN, üçüncü taraf projelere ve onların sunucu kaynaklarına bağlıdır. Bu nedenle aboneliğin sürekli kararlı çalışması ve tüm sunucuların kullanılabilirliği garanti edilemez.
 
 Sunucular önceden haber verilmeksizin çalışmayı durdurabilir, kaldırılabilir veya değiştirilebilir. TCP Ping, URL Test ve Speed Test sonuçları sunucuların sürekli çalışacağını veya ölçülen hızın değişmeden kalacağını garanti etmez.
+
+Tüm kontroller Rusya dışındaki GitHub sunucularında yapılır; bu nedenle kontrolleri geçen bir sunucu sizin için yine de çalışmayabilir, örneğin internet sağlayıcınızın engellemeleri nedeniyle. Rusya düğümlerinden yapılan kontrol bu riski yalnızca kısmen azaltır: yalnızca TCP erişilebilirliğini kontrol eder ve trafik içeriğine dayalı engellemeyi (DPI) tespit etmez.
 
 Sunucuların coğrafi konumları yanlış tespit edilebilir. Gösterilen ülke bayrakları her zaman sunucuların gerçek konumunu yansıtmayabilir.
 
@@ -435,37 +539,61 @@ Bu kod, Python bilmediğim ve genel olarak GitHub konusunda deneyimim olmadığ�
 7. `FreeVPN`
 8. `FastNodes`
 
+订阅每小时自动更新一次，一个更新周期大约需要 20–25 分钟。
+
 ### 工作原理
 
-为了保证服务器列表的质量和可用性，项目会执行多个筛选和测试步骤。
+为了保证服务器列表的质量和可用性，项目会执行多个收集、筛选和测试步骤。所有检测都在 GitHub Actions 服务器上自动运行。
 
-**1. 去重**
+**1. 收集、规范化与去重**
 
-首先从所有来源收集服务器，并删除重复的配置。
+首先从所有来源收集服务器。链接会被整理为客户端可以接受的统一格式，无效或不受支持的参数会被删除。仅保留 VLESS、Trojan、Shadowsocks、VMess、Hysteria2 和 TUIC 协议。不使用 HTTP 和 SOCKS：它们不可靠，也不适合用于绕过俄罗斯的封锁。
+
+去重依据“地址 + 端口”：如果同一台服务器出现在多个来源中，则保留第一个版本（顺序由来源的优先级决定）。
 
 **2. TCP Ping**
 
-随后进行 TCP 连接测试，初步检查服务器的可访问性，并筛除部分不可用或配置不完整的节点。
+随后进行 TCP 连接测试，初步检查服务器的可访问性，并筛除不可用或配置不完整的节点。基于 UDP 的协议（Hysteria2 和 TUIC）无法用这种方式检测，因此它们会跳过此检测，直接进入下一步。
 
-**3. URL Test**
+**3. sing-box 配置检查**
 
-接下来执行 URL Test，检查服务器是否能够正常传输数据，并测量响应延迟（Ping）。
+每台服务器都会被转换为 sing-box 配置并检查其有效性。sing-box 无法运行的服务器（例如由于传输方式不受支持或参数无效）会被排除。
 
-**4. Speed Test**
+**4. URL Test**
 
-完成 URL Test 后，使用 Cloudflare Speed Test 测试每台服务器的下载速度。测试通过本地 sing-box 代理进行，并下载指定大小的数据。
+通过每台服务器，使用本地 sing-box 代理下载页面 `https://www.wikipedia.org/`。如果服务器在规定时间内（5 秒，可重试一次）返回包含真实页面内容的有效响应，则通过测试。检测过程中还会测量响应时间。
 
-实际下载速度以 Mbps 为单位进行测量。未能通过测试或速度低于设定最低阈值的服务器将从最终列表中移除。
+**5. Speed Test**
 
-**5. 地理位置识别**
+完成 URL Test 后，使用 Cloudflare Speed Test 测试每台服务器的下载速度：通过本地 sing-box 代理下载 1 MB 数据。速度以 Mbps 为单位测量。未能通过测试或速度低于最低阈值（1 Mbps）的服务器将从最终列表中移除。
 
-所有测试完成后，根据服务器推测的地理位置为其分配对应的国家或地区旗帜。
+这只是一个近似估计，并非对连接速度的精确测量。
+
+**6. 地理位置识别**
+
+国家依据服务器访问互联网所使用的出口 IP 地址确定：通过服务器最多查询五个地理位置服务（Cloudflare、ip-api.com、ipwho.is、ipinfo.io、ipapi.co），并对比它们的结果。对于使用 CDN 的服务器，旗帜显示的是流量出口所在的国家，而不是服务器的实际物理位置。
 
 如果无法识别服务器的位置，则显示 🇽🇽 图标，而不是国家旗帜。
 
+**7. 排除出口位于俄罗斯的服务器**
+
+出口 IP 地址位于俄罗斯的服务器会从列表中移除。
+
+**8. 来自俄罗斯节点的检测**
+
+此外，还会通过 check-host.net 服务的多个俄罗斯节点检测每台服务器的 TCP 可达性。只有当所有有响应的节点都无法访问该服务器时才会将其移除（至少需要两个节点响应）。检测结果会缓存 12 小时。
+
+此检测不适用于基于 UDP 的协议的服务器，也不适用于面向俄罗斯的 IgareckVPN 和 AetrisVPN 列表中的服务器。如果检测服务不可用，则跳过此步骤，不会移除任何服务器。
+
+**9. 发布**
+
+服务器会被重命名为“🇩🇪 XinZinVPN”的格式，并按国家排序，同一国家内按速度排序。如果新列表的服务器少于 50 台，或不到上一个列表的一半，则不会发布，并保留上一个版本。
+
+订阅开头会添加服务信息（名称、链接，以及包含服务器和国家数量的公告）。支持此类信息的客户端（例如 Throne）会显示这些内容。
+
 ### 如何使用订阅？
 
-XinZin VPN 兼容支持 V2Ray / sing-box 订阅格式的客户端，包括 NekoBox、Throne 和 HAPP。
+XinZin VPN 是以链接列表形式（`vless://`、`vmess://`、`ss://` 等）提供的标准订阅，适用于支持通过 URL 导入订阅的客户端，包括 Throne、NekoBox 和 HAPP。已在 Throne 中测试通过；其他客户端应以同样方式导入，但并未在所有客户端中验证。
 
 **通用使用教程：**
 
@@ -498,6 +626,8 @@ XinZin VPN 兼容支持 V2Ray / sing-box 订阅格式的客户端，包括 NekoB
 XinZin VPN 依赖第三方项目及其服务器来源，因此无法保证订阅始终稳定，也无法保证所有服务器持续可用。
 
 服务器可能在没有提前通知的情况下停止工作、被移除或发生变化。TCP Ping、URL Test 和 Speed Test 的测试结果也不代表服务器能够持续正常运行，或测得的速度始终保持不变。
+
+所有检测都在位于俄罗斯境外的 GitHub 服务器上进行，因此通过检测的服务器在你那里仍可能无法使用，例如由于网络运营商的封锁。来自俄罗斯节点的检测只能部分降低这一风险：它仅检查 TCP 可达性，无法发现基于流量内容的封锁（DPI）。
 
 服务器的地理位置识别可能存在误差，显示的国家旗帜不一定与服务器的实际所在地相符。
 
