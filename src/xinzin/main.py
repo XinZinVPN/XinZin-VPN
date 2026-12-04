@@ -171,7 +171,7 @@ def main():
         print(f"  {count} x {reason}")
     lines = render(passed)
     previous_count = count_published(settings["published_url"])
-    ok, message = validate(lines, previous_count, settings["min_servers"], settings["minimum_results_ratio"])
+    ok, message = validate(lines)
     print("=== Publish ===")
     print(f"new: {len(lines)}, previous: {previous_count}")
     if not ok:
