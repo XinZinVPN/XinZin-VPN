@@ -6,6 +6,7 @@ from urllib.parse import quote
 
 from geo import flag
 from outbounds import fix_base64
+from quality import is_secure, quality_icon
 
 
 def clean_link(link):
@@ -32,20 +33,22 @@ def rename_link(link, name):
     return clean_link(link) + "#" + quote(name)
 
 
-def sort_key(node):
-    country = node.get("country") or ""
-    return (country == "", country, -node.get("speed", 0))
+def build_name(node, settings):
+    quality = quality_icon(node, settings["quality_speed_mbps"], settings["quality_latency_seconds"])
+    security = "🔒" if is_secure(node["link"]) else "🔓"
+    age = "🆕" if node.get("is_new") else "⌛"
+    return flag(node.get("country")) + "|" + quality + "|" + security + "|" + age + " XinZinVPN"
 
 
-def render(nodes):
+def render(nodes, settings):
     lines = []
-    for node in sorted(nodes, key=sort_key):
-        name = flag(node.get("country")) + " XinZinVPN"
+    for node in nodes:
         try:
-            lines.append(rename_link(node["link"], name))
+            lines.append(rename_link(node["link"], build_name(node, settings)))
         except Exception:
             continue
     return lines
+
 
 def fit_announce(head, ranked, tail, limit):
     best = head + tail
