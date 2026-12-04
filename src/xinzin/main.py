@@ -21,6 +21,8 @@ from check_speed import check_speed
 import sys
 
 from render import render, build_header
+from age import mark_new, save_ages
+from quality import quality_icon, QUALITY_ICONS
 from publish import count_published, validate, write_output
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -169,7 +171,11 @@ def main():
     print(f"time: {round(time.time() - started)} s, removed: {before - len(passed)}")
     for reason, count in probe_stats.items():
         print(f"  {count} x {reason}")
-    lines = render(passed)
+    ages = mark_new(passed, ROOT / "cache" / "first_seen.json", settings["new_hours"], settings["age_grace_hours"])
+    quality_counts = Counter(quality_icon(node, settings["quality_speed_mbps"], settings["quality_latency_seconds"]) for node in passed)
+    print("=== Quality and age ===")
+    print(f"quality: {dict((icon, quality_counts[icon]) for icon in QUALITY_ICONS)}, new: {sum(1 for node in passed if node['is_new'])}")
+    lines = render(passed, settings)
     previous_count = count_published(settings["published_url"])
     ok, message = validate(lines)
     print("=== Publish ===")
@@ -178,5 +184,6 @@ def main():
         print("REJECTED: " + message)
         sys.exit(1)
     write_output(build_header(passed, len(lines)) + lines, ROOT, "XinZinVPN_Servers.txt")
+    save_ages(ROOT / "cache" / "first_seen.json", ages)
     print("written XinZinVPN_Servers.txt")
 main()
