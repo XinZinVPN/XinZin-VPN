@@ -67,7 +67,7 @@
 
 **9. Публикация**
 
-Серверы переименовываются в формат «🇩🇪 XinZinVPN» и сортируются по странам, а внутри страны по скорости. Если новый список содержит меньше 50 серверов или оказывается меньше половины предыдущего, он не публикуется, и остаётся предыдущая версия.
+Серверы переименовываются в формат «🇩🇪 XinZinVPN» и сортируются по странам, а внутри страны по скорости. Ограничений на количество серверов нет: публикуются все серверы, прошедшие проверки, даже если их стало меньше, чем в прошлый раз. Если новый список оказался совсем пустым (например, все источники были недоступны), он не публикуется, и остаётся предыдущая версия.
 
 В начало подписки добавляются служебные данные (название, ссылки и объявление со сводкой по количеству серверов и стран). Они отображаются в клиентах, которые поддерживают такую информацию, например в Throne.
 
@@ -196,7 +196,7 @@ This check is not applied to servers using UDP-based protocols or to servers fro
 
 **9. Publishing**
 
-Servers are renamed to the "🇩🇪 XinZinVPN" format and sorted by country, and within a country by speed. If the new list contains fewer than 50 servers or is less than half the size of the previous one, it is not published and the previous version is kept.
+Servers are renamed to the "🇩🇪 XinZinVPN" format and sorted by country, and within a country by speed. There is no limit on the number of servers: every server that passes the checks is published, even if there are fewer than last time. If the new list turns out to be completely empty (for example, all sources were unreachable), it is not published and the previous version is kept.
 
 Service information (title, links and an announcement with the number of servers and countries) is added at the top of the subscription. It is displayed by clients that support such information, for example Throne.
 
@@ -325,7 +325,7 @@ This code was written by an AI because I don't know Python and am generally not 
 
 **۹. انتشار**
 
-نام سرورها به قالب «🇩🇪 XinZinVPN» تغییر می‌کند و آن‌ها بر اساس کشور و در هر کشور بر اساس سرعت مرتب می‌شوند. اگر فهرست جدید کمتر از ۵۰ سرور داشته باشد یا از نصف فهرست قبلی کوچک‌تر باشد، منتشر نمی‌شود و نسخه قبلی باقی می‌ماند.
+نام سرورها به قالب «🇩🇪 XinZinVPN» تغییر می‌کند و آن‌ها بر اساس کشور و در هر کشور بر اساس سرعت مرتب می‌شوند. محدودیتی برای تعداد سرورها وجود ندارد: همه سرورهایی که از بررسی‌ها عبور کنند منتشر می‌شوند، حتی اگر کمتر از دفعه قبل باشند. اگر فهرست جدید کاملاً خالی باشد (مثلاً همه منابع در دسترس نباشند)، منتشر نمی‌شود و نسخه قبلی باقی می‌ماند.
 
 اطلاعات سرویس (عنوان، لینک‌ها و یک اعلان شامل تعداد سرورها و کشورها) در ابتدای اشتراک اضافه می‌شود. این اطلاعات در کلاینت‌هایی که از آن پشتیبانی می‌کنند، مانند Throne، نمایش داده می‌شود.
 
@@ -456,7 +456,7 @@ Bu kontrol, UDP tabanlı protokolleri kullanan sunuculara ve Rusya odaklı Igare
 
 **9. Yayınlama**
 
-Sunucular "🇩🇪 XinZinVPN" biçiminde yeniden adlandırılır ve ülkeye göre, ülke içinde ise hıza göre sıralanır. Yeni liste 50'den az sunucu içeriyorsa veya önceki listenin yarısından küçükse yayınlanmaz ve önceki sürüm korunur.
+Sunucular "🇩🇪 XinZinVPN" biçiminde yeniden adlandırılır ve ülkeye göre, ülke içinde ise hıza göre sıralanır. Sunucu sayısına sınır yoktur: kontrolleri geçen tüm sunucular, önceki seferden az olsalar bile yayınlanır. Yeni liste tamamen boş çıkarsa (örneğin tüm kaynaklara erişilemediyse) yayınlanmaz ve önceki sürüm korunur.
 
 Aboneliğin başına hizmet bilgileri (başlık, bağlantılar ve sunucu ile ülke sayısını içeren bir duyuru) eklenir. Bu bilgiler, bunu destekleyen istemcilerde (örneğin Throne) görüntülenir.
 
@@ -587,7 +587,7 @@ Bu kod, Python bilmediğim ve genel olarak GitHub konusunda deneyimim olmadığ�
 
 **9. 发布**
 
-服务器会被重命名为“🇩🇪 XinZinVPN”的格式，并按国家排序，同一国家内按速度排序。如果新列表的服务器少于 50 台，或不到上一个列表的一半，则不会发布，并保留上一个版本。
+服务器会被重命名为“🇩🇪 XinZinVPN”的格式，并按国家排序，同一国家内按速度排序。服务器数量没有限制：所有通过检查的服务器都会发布，即使比上次少。如果新列表完全为空（例如所有来源都无法访问），则不会发布，并保留上一个版本。
 
 订阅开头会添加服务信息（名称、链接，以及包含服务器和国家数量的公告）。支持此类信息的客户端（例如 Throne）会显示这些内容。
 
