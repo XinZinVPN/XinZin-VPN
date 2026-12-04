@@ -67,7 +67,16 @@
 
 **9. Публикация**
 
-Серверы переименовываются в формат «🇩🇪 XinZinVPN» и сортируются по странам, а внутри страны по скорости. Ограничений на количество серверов нет: публикуются все серверы, прошедшие проверки, даже если их стало меньше, чем в прошлый раз. Если новый список оказался совсем пустым (например, все источники были недоступны), он не публикуется, и остаётся предыдущая версия.
+Серверы переименовываются в формат «🇩🇪|🌩️|🔒|⌛ XinZinVPN». Порядок серверов в списке не сортируется: пинг и сортировку по нему выполняет сам клиент (например, Throne).
+
+Значки в названии:
+
+- 🇩🇪 флаг: страна выхода сервера (если страну определить не удалось, показывается другой значок вместо флага).
+- Качество по скорости загрузки и отклику, измеренным при проверке, с поправкой на то, что сервер бесплатный: ☁️ обычный, 🌧️ неплохой, 🌩️ хороший, ⛈️ лучший.
+- Безопасность: 🔒 трафик защищён TLS или Reality; 🔓 шифрования TLS нет или отключена проверка сертификата (клиенты вроде Throne помечают такие серверы как небезопасные).
+- Возраст: 🆕 сервер в подписке меньше суток; ⌛ сутки и больше.
+
+Ограничений на количество серверов нет: публикуются все серверы, прошедшие проверки, даже если их стало меньше, чем в прошлый раз. Если новый список оказался совсем пустым (например, все источники были недоступны), он не публикуется, и остаётся предыдущая версия.
 
 В начало подписки добавляются служебные данные (название, ссылки и объявление со сводкой по количеству серверов и стран). Они отображаются в клиентах, которые поддерживают такую информацию, например в Throne.
 
@@ -196,7 +205,16 @@ This check is not applied to servers using UDP-based protocols or to servers fro
 
 **9. Publishing**
 
-Servers are renamed to the "🇩🇪 XinZinVPN" format and sorted by country, and within a country by speed. There is no limit on the number of servers: every server that passes the checks is published, even if there are fewer than last time. If the new list turns out to be completely empty (for example, all sources were unreachable), it is not published and the previous version is kept.
+Servers are renamed to the "🇩🇪|🌩️|🔒|⌛ XinZinVPN" format. The list is not sorted: the client (for example, Throne) handles ping and sorting by it.
+
+Icons in the name:
+
+- 🇩🇪 flag: the country of the server's exit (if the country could not be determined, another icon is shown instead of a flag).
+- Quality, based on the download speed and response time measured during the checks, judged as a free server: ☁️ basic, 🌧️ decent, 🌩️ good, ⛈️ best.
+- Security: 🔒 traffic is protected by TLS or Reality; 🔓 there is no TLS encryption or certificate verification is disabled (clients such as Throne mark these servers as insecure).
+- Age: 🆕 the server has been in the subscription for less than a day; ⌛ a day or more.
+
+There is no limit on the number of servers: every server that passes the checks is published, even if there are fewer than last time. If the new list turns out to be completely empty (for example, all sources were unreachable), it is not published and the previous version is kept.
 
 Service information (title, links and an announcement with the number of servers and countries) is added at the top of the subscription. It is displayed by clients that support such information, for example Throne.
 
@@ -325,7 +343,16 @@ This code was written by an AI because I don't know Python and am generally not 
 
 **۹. انتشار**
 
-نام سرورها به قالب «🇩🇪 XinZinVPN» تغییر می‌کند و آن‌ها بر اساس کشور و در هر کشور بر اساس سرعت مرتب می‌شوند. محدودیتی برای تعداد سرورها وجود ندارد: همه سرورهایی که از بررسی‌ها عبور کنند منتشر می‌شوند، حتی اگر کمتر از دفعه قبل باشند. اگر فهرست جدید کاملاً خالی باشد (مثلاً همه منابع در دسترس نباشند)، منتشر نمی‌شود و نسخه قبلی باقی می‌ماند.
+نام سرورها به قالب «🇩🇪|🌩️|🔒|⌛ XinZinVPN» تغییر می‌کند. فهرست مرتب نمی‌شود: پینگ و مرتب‌سازی بر اساس آن را خود کلاینت (مثلاً Throne) انجام می‌دهد.
+
+نمادهای نام سرور:
+
+- 🇩🇪 پرچم: کشور خروجی سرور (اگر کشور مشخص نشود، به‌جای پرچم نماد دیگری نمایش داده می‌شود).
+- کیفیت بر اساس سرعت دانلود و زمان پاسخ اندازه‌گیری‌شده در بررسی‌ها، با در نظر گرفتن رایگان بودن سرور: ☁️ معمولی، 🌧️ نسبتاً خوب، 🌩️ خوب، ⛈️ بهترین.
+- امنیت: 🔒 ترافیک با TLS یا Reality محافظت می‌شود؛ 🔓 رمزنگاری TLS وجود ندارد یا بررسی گواهی غیرفعال است (کلاینت‌هایی مانند Throne این سرورها را ناامن علامت‌گذاری می‌کنند).
+- سن: 🆕 سرور کمتر از یک روز در اشتراک بوده است؛ ⌛ یک روز یا بیشتر.
+
+محدودیتی برای تعداد سرورها وجود ندارد: همه سرورهایی که از بررسی‌ها عبور کنند منتشر می‌شوند، حتی اگر کمتر از دفعه قبل باشند. اگر فهرست جدید کاملاً خالی باشد (مثلاً همه منابع در دسترس نباشند)، منتشر نمی‌شود و نسخه قبلی باقی می‌ماند.
 
 اطلاعات سرویس (عنوان، لینک‌ها و یک اعلان شامل تعداد سرورها و کشورها) در ابتدای اشتراک اضافه می‌شود. این اطلاعات در کلاینت‌هایی که از آن پشتیبانی می‌کنند، مانند Throne، نمایش داده می‌شود.
 
@@ -456,7 +483,16 @@ Bu kontrol, UDP tabanlı protokolleri kullanan sunuculara ve Rusya odaklı Igare
 
 **9. Yayınlama**
 
-Sunucular "🇩🇪 XinZinVPN" biçiminde yeniden adlandırılır ve ülkeye göre, ülke içinde ise hıza göre sıralanır. Sunucu sayısına sınır yoktur: kontrolleri geçen tüm sunucular, önceki seferden az olsalar bile yayınlanır. Yeni liste tamamen boş çıkarsa (örneğin tüm kaynaklara erişilemediyse) yayınlanmaz ve önceki sürüm korunur.
+Sunucular "🇩🇪|🌩️|🔒|⌛ XinZinVPN" biçiminde yeniden adlandırılır. Liste sıralanmaz: ping ve ona göre sıralamayı istemci (örneğin Throne) yapar.
+
+Adın içindeki simgeler:
+
+- 🇩🇪 bayrak: sunucunun çıkış ülkesi (ülke belirlenemezse bayrak yerine başka bir simge gösterilir).
+- Kalite, kontroller sırasında ölçülen indirme hızına ve yanıt süresine göre, ücretsiz bir sunucu olduğu göz önünde bulundurularak: ☁️ sıradan, 🌧️ fena değil, 🌩️ iyi, ⛈️ en iyi.
+- Güvenlik: 🔒 trafik TLS veya Reality ile korunur; 🔓 TLS şifrelemesi yoktur veya sertifika doğrulaması kapalıdır (Throne gibi istemciler bu sunucuları güvensiz olarak işaretler).
+- Yaş: 🆕 sunucu abonelikte bir günden kısa süredir bulunuyor; ⌛ bir gün veya daha uzun.
+
+Sunucu sayısına sınır yoktur: kontrolleri geçen tüm sunucular, önceki seferden az olsalar bile yayınlanır. Yeni liste tamamen boş çıkarsa (örneğin tüm kaynaklara erişilemediyse) yayınlanmaz ve önceki sürüm korunur.
 
 Aboneliğin başına hizmet bilgileri (başlık, bağlantılar ve sunucu ile ülke sayısını içeren bir duyuru) eklenir. Bu bilgiler, bunu destekleyen istemcilerde (örneğin Throne) görüntülenir.
 
@@ -587,7 +623,16 @@ Bu kod, Python bilmediğim ve genel olarak GitHub konusunda deneyimim olmadığ�
 
 **9. 发布**
 
-服务器会被重命名为“🇩🇪 XinZinVPN”的格式，并按国家排序，同一国家内按速度排序。服务器数量没有限制：所有通过检查的服务器都会发布，即使比上次少。如果新列表完全为空（例如所有来源都无法访问），则不会发布，并保留上一个版本。
+服务器会被重命名为“🇩🇪|🌩️|🔒|⌛ XinZinVPN”的格式。列表不做排序：延迟和按延迟排序由客户端（例如 Throne）完成。
+
+名称中的图标：
+
+- 🇩🇪 旗帜：服务器出口所在的国家（无法确定国家时，会显示其他图标代替旗帜）。
+- 质量：根据检测时测得的下载速度和响应时间，并按免费服务器的标准评定：☁️ 一般，🌧️ 不错，🌩️ 良好，⛈️ 最佳。
+- 安全性：🔒 流量由 TLS 或 Reality 保护；🔓 没有 TLS 加密或已关闭证书验证（Throne 等客户端会将这类服务器标记为不安全）。
+- 时间：🆕 服务器在订阅中不足一天；⌛ 一天或更久。
+
+服务器数量没有限制：所有通过检查的服务器都会发布，即使比上次少。如果新列表完全为空（例如所有来源都无法访问），则不会发布，并保留上一个版本。
 
 订阅开头会添加服务信息（名称、链接，以及包含服务器和国家数量的公告）。支持此类信息的客户端（例如 Throne）会显示这些内容。
 
