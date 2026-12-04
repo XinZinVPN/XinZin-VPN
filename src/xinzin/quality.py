@@ -1,16 +1,28 @@
 import base64
 import json
-from urllib.parse import parse_qsl
+from urllib.parse import parse_qsl, unquote
 
 from outbounds import fix_base64
 from sanitize import is_true
 
 QUALITY_ICONS = ["☁️", "🌧️", "🌩️", "⛈️"]
+STRONG_CIPHERS = {"aes-128-gcm", "aes-192-gcm", "aes-256-gcm", "chacha20-ietf-poly1305", "chacha20-poly1305", "xchacha20-ietf-poly1305", "xchacha20-poly1305"}
 
 
 def link_params(link):
     query = link.split("#", 1)[0].partition("?")[2]
     return dict(parse_qsl(query, keep_blank_values=True))
+
+
+def shadowsocks_method(link):
+    rest = link.split("://", 1)[1].split("#", 1)[0].split("?", 1)[0]
+    if "@" in rest:
+        userinfo = unquote(rest.rsplit("@", 1)[0])
+    else:
+        userinfo = base64.b64decode(fix_base64(unquote(rest))).decode("utf-8", errors="replace").rsplit("@", 1)[0]
+    if ":" not in userinfo:
+        userinfo = base64.b64decode(fix_base64(userinfo)).decode("utf-8", errors="replace")
+    return userinfo.split(":", 1)[0].strip().lower()
 
 
 def is_secure(link):
@@ -32,7 +44,10 @@ def is_secure(link):
             return not (is_true(params.get("insecure", "")) or is_true(params.get("allowInsecure", "")))
         if scheme == "tuic":
             return not (is_true(params.get("allow_insecure", "")) or is_true(params.get("insecure", "")))
-        return scheme == "ss"
+        if scheme == "ss":
+            method = shadowsocks_method(link)
+            return method in STRONG_CIPHERS or method.startswith("2022-blake3")
+        return False
     except Exception:
         return False
 
