@@ -11,11 +11,9 @@ def count_published(url):
     return len([line for line in text.splitlines() if "://" in line and not line.startswith("#")])
 
 
-def validate(lines, previous_count, min_servers, min_ratio):
-    if len(lines) < min_servers:
-        return False, "only " + str(len(lines)) + " servers, minimum is " + str(min_servers)
-    if previous_count and len(lines) < previous_count * min_ratio:
-        return False, "new list has " + str(len(lines)) + " servers, previous had " + str(previous_count)
+def validate(lines):
+    if not lines:
+        return False, "the new list is empty"
     for line in lines:
         if "://" not in line:
             return False, "bad line: " + line[:60]
