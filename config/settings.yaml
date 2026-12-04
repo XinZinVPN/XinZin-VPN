@@ -15,3 +15,7 @@ ru_probe_parallel: 4
 ru_probe_wait_seconds: 14
 ru_probe_budget_seconds: 1200
 ru_probe_ttl_hours: 12
+quality_speed_mbps: [5, 15, 30]
+quality_latency_seconds: [2.0, 1.0, 0.5]
+new_hours: 24
+age_grace_hours: 24
