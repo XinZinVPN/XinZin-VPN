@@ -5,6 +5,7 @@ import urllib.request
 from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
 from urllib.parse import quote
+from log import crossed
 
 API = "https://check-host.net"
 UDP_PROTOCOLS = {"hysteria", "hysteria2", "tuic"}
@@ -137,7 +138,9 @@ def probe_russia(nodes, cache_path, settings):
                     continue
                 cache[key] = {"ok": reachable > 0, "ts": time.time()}
                 stats["probed now"] += 1
-        print("  probed " + str(min(start + len(chunk), len(pending))) + " of " + str(len(pending)), flush=True)
+        done = min(start + len(chunk), len(pending))
+        if crossed(start, done, len(pending)):
+            print("  probed " + str(done) + " of " + str(len(pending)), flush=True)
     kept = []
     for node in nodes:
         entry = cache.get(node["address"] + ":" + str(node["port"]))
