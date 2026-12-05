@@ -13,7 +13,7 @@ ru_probe_enabled: true
 ru_probe_nodes: 4
 ru_probe_parallel: 4
 ru_probe_wait_seconds: 14
-ru_probe_budget_seconds: 1200
+ru_probe_budget_seconds: 420
 ru_probe_ttl_hours: 12
 quality_speed_mbps: [5, 15, 30]
 quality_latency_seconds: [2.0, 1.0, 0.5]
@@ -22,6 +22,12 @@ age_grace_hours: 24
 ru_asn_filter_enabled: true
 ru_asn_min_proven: 2
 ru_asn_min_evidence: 10
-asn_lookup_parallel: 30
+asn_lookup_parallel: 20
 ads_check_enabled: true
 ads_timeout_seconds: 5
+run_limit_seconds: 3000
+run_reserve_seconds: 300
+ads_min_seconds: 180
+cache_country_hours: 24
+cache_asn_hours: 24
+cache_ads_hours: 12
