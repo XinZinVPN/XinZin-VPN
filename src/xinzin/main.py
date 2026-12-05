@@ -5,10 +5,11 @@ from pathlib import Path
 
 import yaml
 
-from parsers import parse_link
+from parsers import parse_link, parse_error
 from sanitize import ALLOWED_SCHEMES, sanitize_link
 from ru_probe import probe_russia
 from asn import filter_by_asn
+from log import section, end_sections, note, write_summary
 
 import time
 
@@ -60,8 +61,9 @@ def main():
     sources = sorted(config["sources"], key=lambda source: source["priority"])
     unique = {}
     broken_samples = []
+    unparsed_reasons = Counter()
     unsupported_protocols = Counter()
-    print("=== XinZinVPN: parse and dedupe report ===")
+    section("XinZinVPN: parse and dedupe report")
     for source in sources:
         name = source["name"]
         try:
@@ -73,13 +75,16 @@ def main():
         added = 0
         duplicates = 0
         broken = 0
+        source_samples = []
         unsupported = 0
         for line in lines:
             node = parse_link(line)
             if node is None:
                 broken += 1
-                if len(broken_samples) < 5:
-                    broken_samples.append(line[:80])
+                reason = parse_error(line)
+                unparsed_reasons[reason] += 1
+                if len(source_samples) < 3:
+                    source_samples.append(line[:90] + "  <- " + reason)
                 continue
             if node["protocol"] not in ALLOWED_SCHEMES:
                 unsupported += 1
@@ -88,6 +93,10 @@ def main():
             clean = sanitize_link(line)
             if clean is None:
                 broken += 1
+                reason = parse_error(line)
+                unparsed_reasons[reason] += 1
+                if len(source_samples) < 3:
+                    source_samples.append(line[:90] + "  <- " + reason)
                 continue
             key = (node["address"], node["port"])
             if key in unique:
@@ -100,8 +109,13 @@ def main():
             unique[key] = node
             added += 1
         print(f"[OK] {name} (priority {source['priority']}): {len(lines)} lines, new {added}, duplicates {duplicates}, unparsed {broken}, unsupported (http/socks etc.) {unsupported}")
+        for sample in source_samples:
+            print("    unparsed: " + sample)
+    if unparsed_reasons:
+        print(f"=== unparsed lines by reason: {dict(unparsed_reasons.most_common(10))} ===")
     protocols = Counter(node["protocol"] for node in unique.values())
     print(f"=== unique servers: {len(unique)} ===")
+    note("Unique servers from sources", len(unique))
     print(f"=== by protocol: {dict(protocols)} ===")
     print(f"=== dropped unsupported protocols: {dict(unsupported_protocols)} ===")
     if broken_samples:
@@ -112,10 +126,11 @@ def main():
     started = time.time()
     alive, skipped = check_tcp(list(unique.values()), settings["tcp_timeout_seconds"], settings["tcp_parallel"])
     duration = round(time.time() - started)
-    print("=== TCP check ===")
+    section("TCP check")
     print(f"checked: {len(unique) - len(skipped)}, alive: {len(alive)}, dead: {len(unique) - len(skipped) - len(alive)}, skipped (UDP protocols): {len(skipped)}")
     print(f"alive by protocol: {dict(Counter(node['protocol'] for node in alive))}")
     print(f"time: {duration} s")
+    note("Alive by TCP", len(alive))
     built = []
     not_converted = Counter()
     for node in alive + skipped:
@@ -125,38 +140,41 @@ def main():
             not_converted[node["protocol"] + ": " + type(error).__name__ + " " + str(error)[:60]] += 1
             continue
         built.append((node, outbound))
-    print("=== Outbound build ===")
+    section("Outbound build")
     print(f"built: {len(built)}, not converted: {sum(not_converted.values())}")
     for reason, count in not_converted.most_common(15):
         print(f"  {count} x {reason}")
     started = time.time()
     good, bad = filter_valid([outbound for _, outbound in built])
-    print("=== sing-box check ===")
+    section("sing-box check")
     print(f"valid: {len(good)}, rejected: {len(bad)}, time: {round(time.time() - started)} s")
+    note("Valid in sing-box", len(good))
     for message, count in Counter(message[:120] for _, message in bad).most_common(10):
         print(f"  {count} x {message}")
     node_by_tag = {outbound["tag"]: node for node, outbound in built}
     pairs = [(node_by_tag[outbound["tag"]], outbound) for outbound in good]
     started = time.time()
-    print("=== URL test ===", flush=True)
+    section("URL test")
     passed, reasons = check_url(pairs, settings["url_test_batch_size"], settings["url_test_timeout_seconds"], settings["url_test_retries"])
     print(f"tested: {len(pairs)}, passed: {len(passed)}, failed: {len(pairs) - len(passed)}, time: {round(time.time() - started)} s")
     print(f"passed by protocol: {dict(Counter(node['protocol'] for node in passed))}")
+    note("Passed URL test", len(passed))
     for reason, count in reasons.most_common(10):
         print(f"  {count} x {reason}")
     passed_ids = {id(node) for node in passed}
     passed_pairs = [(node, outbound) for node, outbound in pairs if id(node) in passed_ids]
     started = time.time()
-    print("=== Speed test ===", flush=True)
+    section("Speed test")
     tested = len(passed_pairs)
     passed_pairs, speed_reasons, speeds = check_speed(passed_pairs, settings["url_test_batch_size"], settings["speed_download_bytes"], settings["speed_timeout_seconds"], settings["speed_parallel"], settings["speed_min_mbps"])
     passed = [node for node, _ in passed_pairs]
     print(f"tested: {tested}, passed: {len(passed_pairs)}, time: {round(time.time() - started)} s")
+    note("Passed speed test", len(passed_pairs))
     print(f"downloads completed: {len(speeds)}, at least Mbit/s: {dict((limit, sum(1 for speed in speeds if speed >= limit)) for limit in (0.5, 1, 2, 5, 10, 20))}")
     for reason, count in speed_reasons.most_common(10):
         print(f"  {count} x {reason}")
     started = time.time()
-    print("=== Country detection ===", flush=True)
+    section("Country detection")
     services_used = detect_countries(passed_pairs, settings["url_test_batch_size"], settings["geo_timeout_seconds"])
     countries = Counter(node.get("country") or "unknown" for node in passed)
     print(f"time: {round(time.time() - started)} s")
@@ -165,33 +183,44 @@ def main():
     before = len(passed)
     passed = [node for node in passed if node.get("country") != "RU"]
     print(f"removed servers with exit in RU: {before - len(passed)}")
+    note("After removing RU exit", len(passed))
     started = time.time()
-    print("=== ASN filter ===", flush=True)
+    section("ASN filter")
     before = len(passed)
     passed, asn_stats = filter_by_asn(passed, settings)
     print(f"time: {round(time.time() - started)} s, removed: {before - len(passed)}")
     for reason, count in asn_stats.items():
         print(f"  {count} x {reason}")
+    note("After ASN filter", len(passed))
     started = time.time()
-    print("=== Russia probe ===", flush=True)
+    section("Russia probe")
     before = len(passed)
     passed, probe_stats = probe_russia(passed, ROOT / "cache" / "ru_probe.json", settings)
     print(f"time: {round(time.time() - started)} s, removed: {before - len(passed)}")
     for reason, count in probe_stats.items():
         print(f"  {count} x {reason}")
+    note("After Russia probe", len(passed))
     ages = mark_new(passed, ROOT / "cache" / "first_seen.json", settings["new_hours"], settings["age_grace_hours"])
     quality_counts = Counter(quality_icon(node, settings["quality_speed_mbps"], settings["quality_latency_seconds"]) for node in passed)
-    print("=== Quality and age ===")
+    section("Quality and age")
     print(f"quality: {dict((icon, quality_counts[icon]) for icon in QUALITY_ICONS)}, new: {sum(1 for node in passed if node['is_new'])}")
+    note("Quality (" + "/".join(QUALITY_ICONS) + ")", "/".join(str(quality_counts[icon]) for icon in QUALITY_ICONS))
+    note("New (🆕)", sum(1 for node in passed if node["is_new"]))
     lines = render(passed, settings)
     previous_count = count_published(settings["published_url"])
     ok, message = validate(lines)
-    print("=== Publish ===")
+    section("Publish")
     print(f"new: {len(lines)}, previous: {previous_count}")
     if not ok:
         print("REJECTED: " + message)
+        note("Published", "rejected: " + message)
+        end_sections()
+        write_summary()
         sys.exit(1)
     write_output(build_header(passed, len(lines)) + lines, ROOT, "XinZinVPN_Servers.txt")
     save_ages(ROOT / "cache" / "first_seen.json", ages)
     print("written XinZinVPN_Servers.txt")
+    note("Published", len(lines))
+    end_sections()
+    write_summary()
 main()
