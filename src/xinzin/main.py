@@ -21,6 +21,7 @@ from check_url import check_url
 from geo import detect_countries
 from check_speed import check_speed
 from ads import check_ads_and_tamper
+from infocache import load_info, get_fresh, put, save_info
 
 import sys
 
@@ -59,6 +60,7 @@ def get_lines(text):
 
 
 def main():
+    run_started = time.time()
     config = yaml.safe_load((ROOT / "config" / "sources.yaml").read_text(encoding="utf-8"))
     sources = sorted(config["sources"], key=lambda source: source["priority"])
     unique = {}
@@ -141,6 +143,9 @@ def main():
         try:
             outbound = build_outbound(node["link"], tag)
         except XrayOnly:
+            if node["protocol"] != "vless":
+                not_converted["xhttp is supported by clients only for vless: " + node["protocol"]] += 1
+                continue
             try:
                 xray_built.append((node, build_xray_outbound(node["link"], tag)))
             except Exception as error:
@@ -199,10 +204,23 @@ def main():
     for reason, count in speed_reasons.most_common(10):
         print(f"  {count} x {reason}")
     started = time.time()
+    info_path = ROOT / "cache" / "node_info.json"
+    info = load_info(info_path)
     section("Country detection")
-    services_used = detect_countries(passed_pairs, settings["url_test_batch_size"], settings["geo_timeout_seconds"])
+    to_detect = []
+    for node, outbound in passed_pairs:
+        hit = get_fresh(info, node, "country", settings["cache_country_hours"])
+        if hit:
+            node["country"] = hit[0]
+        else:
+            to_detect.append((node, outbound))
+    services_used = detect_countries(to_detect, settings["url_test_batch_size"], settings["geo_timeout_seconds"])
+    for node, _ in to_detect:
+        if node.get("country"):
+            put(info, node, "country", [node["country"]])
+    save_info(info_path, info)
     countries = Counter(node.get("country") or "unknown" for node in passed)
-    print(f"time: {round(time.time() - started)} s")
+    print(f"time: {round(time.time() - started)} s, from cache: {len(passed_pairs) - len(to_detect)}, checked now: {len(to_detect)}")
     print(f"countries: {dict(countries.most_common(15))}")
     print(f"answered by: {dict(services_used)}")
     before = len(passed)
@@ -212,7 +230,8 @@ def main():
     started = time.time()
     section("ASN filter")
     before = len(passed)
-    passed, asn_stats = filter_by_asn(passed, settings)
+    passed, asn_stats = filter_by_asn(passed, settings, info=info)
+    save_info(info_path, info)
     print(f"time: {round(time.time() - started)} s, removed: {before - len(passed)}")
     for reason, count in asn_stats.items():
         print(f"  {count} x {reason}")
@@ -220,23 +239,45 @@ def main():
     started = time.time()
     section("Russia probe")
     before = len(passed)
-    passed, probe_stats = probe_russia(passed, ROOT / "cache" / "ru_probe.json", settings)
+    time_left = settings["run_limit_seconds"] - (time.time() - run_started)
+    probe_budget = max(0, min(settings["ru_probe_budget_seconds"], time_left - settings["run_reserve_seconds"]))
+    probe_settings = dict(settings, ru_probe_budget_seconds=probe_budget, ru_probe_enabled=settings["ru_probe_enabled"] and probe_budget >= 60)
+    print(f"time left: {round(time_left)} s, probe budget: {round(probe_budget)} s")
+    passed, probe_stats = probe_russia(passed, ROOT / "cache" / "ru_probe.json", probe_settings)
     print(f"time: {round(time.time() - started)} s, removed: {before - len(passed)}")
     for reason, count in probe_stats.items():
         print(f"  {count} x {reason}")
     note("After Russia probe", len(passed))
-    if settings.get("ads_check_enabled"):
+    time_left = settings["run_limit_seconds"] - (time.time() - run_started)
+    if settings.get("ads_check_enabled") and time_left >= settings["ads_min_seconds"]:
         started = time.time()
         section("Ads and tampering check")
         kept_ids = {id(node) for node in passed}
         final_pairs = [(node, outbound) for node, outbound in passed_pairs if id(node) in kept_ids]
-        ads_stats = check_ads_and_tamper(final_pairs, settings["url_test_batch_size"], settings["ads_timeout_seconds"])
-        print(f"time: {round(time.time() - started)} s")
+        to_check = []
+        for node, outbound in final_pairs:
+            hit = get_fresh(info, node, "ads", settings["cache_ads_hours"])
+            if hit:
+                node["ads"] = hit[0]
+                node["tampered"] = bool(hit[1])
+            else:
+                to_check.append((node, outbound))
+        deadline = run_started + settings["run_limit_seconds"] - 120
+        ads_stats = check_ads_and_tamper(to_check, settings["url_test_batch_size"], settings["ads_timeout_seconds"], deadline)
+        for node, _ in to_check:
+            if node.get("ads"):
+                put(info, node, "ads", [node["ads"], bool(node.get("tampered"))])
+        save_info(info_path, info)
+        print(f"time: {round(time.time() - started)} s, from cache: {len(final_pairs) - len(to_check)}, checked now: {len(to_check)}")
         for reason, count in sorted(ads_stats.items()):
             print(f"  {count} x {reason}")
-        note("Ads shown (📢)", ads_stats["ads: ads"])
-        note("Ads filtered (🚫)", ads_stats["ads: filtered"])
-        note("Traffic modified (🔓)", ads_stats["tamper: modified traffic"])
+        note("Ads shown (📢)", sum(1 for node in passed if node.get("ads") == "ads"))
+        note("Ads filtered (🚫)", sum(1 for node in passed if node.get("ads") == "filtered"))
+        note("Traffic modified (🔓)", sum(1 for node in passed if node.get("tampered")))
+    elif settings.get("ads_check_enabled"):
+        section("Ads and tampering check")
+        print(f"skipped: only {round(time_left)} s left of the run limit")
+        note("Ads check", "skipped, not enough time")
     ages = mark_new(passed, ROOT / "cache" / "first_seen.json", settings["new_hours"], settings["age_grace_hours"])
     quality_counts = Counter(quality_icon(node, settings["quality_speed_mbps"], settings["quality_latency_seconds"]) for node in passed)
     section("Quality and age")
@@ -258,6 +299,7 @@ def main():
     save_ages(ROOT / "cache" / "first_seen.json", ages)
     print("written XinZinVPN_Servers.txt")
     note("Published", len(lines))
+    note("Run time (min)", round((time.time() - run_started) / 60, 1))
     end_sections()
     write_summary()
 main()
