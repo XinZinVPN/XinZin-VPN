@@ -65,9 +65,11 @@
 
 Эта проверка не применяется к серверам на UDP-протоколах и к серверам из списков IgareckVPN и AetrisVPN, ориентированных на Россию. Если сервис проверки недоступен, этап пропускается и серверы не исключаются.
 
+Перед проверкой с российских узлов применяется фильтр по диапазонам IP. В России зарубежный трафик к целым диапазонам IP ряда хостингов и CDN обрывается после первых ~16 КБ: соединение устанавливается, но данные перестают идти. Такие серверы проходят все проверки из облака, но не работают. Поэтому у каждого сервера определяется автономная система (ASN) через бесплатный DNS-сервис Team Cymru. Серверы из источников, которые их авторы проверяют из России (IgareckVPN, AetrisVPN), считаются подтверждёнными. Остальные серверы остаются, только если их подсеть /24 или их ASN (не менее двух подтверждённых серверов, значение настраивается) есть среди подтверждённых. Если определить ASN не удалось или подтверждённых серверов слишком мало, фильтр не применяется.
+
 **9. Публикация**
 
-Серверы переименовываются в формат «🇩🇪|🌩️|🔒|⌛ XinZinVPN». Порядок серверов в списке не сортируется: пинг и сортировку по нему выполняет сам клиент (например, Throne).
+Серверы переименовываются в формат «🇩🇪|🌩️|🔒|⌛ XinZinVPN». Серверы сгруппированы по странам (по алфавиту кода страны), а внутри страны отсортированы: сначала лучшие по качеству, затем новые (🆕), затем безопасные (🔒), затем более быстрые. Пинг и сортировку по нему при желании выполняет сам клиент (например, Throne).
 
 Значки в названии:
 
@@ -203,9 +205,11 @@ TCP reachability of each server is additionally checked from several Russian nod
 
 This check is not applied to servers using UDP-based protocols or to servers from the Russia-oriented IgareckVPN and AetrisVPN lists. If the checking service is unavailable, the stage is skipped and no servers are removed.
 
+Before the check from Russian nodes, a filter by IP ranges is applied. In Russia, foreign traffic to whole IP ranges of a number of hosting providers and CDNs is cut off after the first ~16 KB: the connection is established, but data stops flowing. Such servers pass every check from the cloud but do not work. So the autonomous system (ASN) of every server is determined through the free Team Cymru DNS service. Servers from sources that their authors verify from Russia (IgareckVPN, AetrisVPN) count as proven. Other servers are kept only if their /24 subnet or their ASN (at least two proven servers, configurable) appears among the proven ones. If the ASN cannot be determined or there are too few proven servers, the filter is not applied.
+
 **9. Publishing**
 
-Servers are renamed to the "🇩🇪|🌩️|🔒|⌛ XinZinVPN" format. The list is not sorted: the client (for example, Throne) handles ping and sorting by it.
+Servers are renamed to the "🇩🇪|🌩️|🔒|⌛ XinZinVPN" format. Servers are grouped by country (alphabetically by country code) and sorted within each country: best quality first, then new (🆕), then secure (🔒), then faster ones. The client (for example, Throne) can still do its own ping sorting.
 
 Icons in the name:
 
@@ -341,9 +345,11 @@ This code was written by an AI because I don't know Python and am generally not 
 
 این بررسی روی سرورهای مبتنی بر پروتکل‌های UDP و سرورهای فهرست‌های IgareckVPN و AetrisVPN که برای روسیه تهیه شده‌اند اعمال نمی‌شود. اگر سرویس بررسی در دسترس نباشد، این مرحله رد می‌شود و هیچ سروری حذف نمی‌شود.
 
+پیش از بررسی از گره‌های روسیه، فیلتری بر اساس محدوده‌های IP اعمال می‌شود. در روسیه ترافیک خارجی به کل محدوده‌های IP برخی هاستینگ‌ها و CDNها پس از حدود ۱۶ کیلوبایت اول قطع می‌شود: اتصال برقرار می‌شود اما داده‌ای عبور نمی‌کند. چنین سرورهایی همه بررسی‌های ابری را رد می‌کنند اما کار نمی‌کنند. به همین دلیل سیستم خودمختار (ASN) هر سرور از طریق سرویس رایگان DNS به نام Team Cymru تعیین می‌شود. سرورهای منابعی که سازندگانشان آن‌ها را از روسیه بررسی می‌کنند (IgareckVPN و AetrisVPN) تأییدشده محسوب می‌شوند. سایر سرورها فقط در صورتی می‌مانند که زیرشبکه /24 یا ASN آن‌ها (دست‌کم دو سرور تأییدشده، قابل تنظیم) میان تأییدشده‌ها باشد. اگر تعیین ASN ممکن نباشد یا سرور تأییدشده کم باشد، فیلتر اعمال نمی‌شود.
+
 **۹. انتشار**
 
-نام سرورها به قالب «🇩🇪|🌩️|🔒|⌛ XinZinVPN» تغییر می‌کند. فهرست مرتب نمی‌شود: پینگ و مرتب‌سازی بر اساس آن را خود کلاینت (مثلاً Throne) انجام می‌دهد.
+نام سرورها به قالب «🇩🇪|🌩️|🔒|⌛ XinZinVPN» تغییر می‌کند. سرورها بر اساس کشور (به ترتیب الفبایی کد کشور) گروه‌بندی می‌شوند و در هر کشور مرتب می‌شوند: ابتدا بهترین کیفیت، سپس جدیدها (🆕)، سپس امن‌ها (🔒) و بعد سریع‌ترها. کلاینت (مثلاً Throne) همچنان می‌تواند پینگ را مرتب کند.
 
 نمادهای نام سرور:
 
@@ -481,9 +487,11 @@ Her sunucunun TCP erişilebilirliği ayrıca check-host.net servisinin birkaç R
 
 Bu kontrol, UDP tabanlı protokolleri kullanan sunuculara ve Rusya odaklı IgareckVPN ile AetrisVPN listelerindeki sunuculara uygulanmaz. Kontrol servisi kullanılamıyorsa bu aşama atlanır ve hiçbir sunucu kaldırılmaz.
 
+Rusya düğümlerinden yapılan kontrolden önce IP aralıklarına göre bir filtre uygulanır. Rusya'da bazı barındırma sağlayıcılarının ve CDN'lerin tüm IP aralıklarına giden yurt dışı trafiği ilk ~16 KB'tan sonra kesilir: bağlantı kurulur ama veri akmaz. Bu tür sunucular buluttaki tüm kontrolleri geçer ama çalışmaz. Bu nedenle her sunucunun otonom sistemi (ASN) ücretsiz Team Cymru DNS hizmetiyle belirlenir. Yazarlarının Rusya'dan doğruladığı kaynaklardaki (IgareckVPN, AetrisVPN) sunucular doğrulanmış sayılır. Diğer sunucular yalnızca /24 alt ağı veya ASN'si (en az iki doğrulanmış sunucu, ayarlanabilir) doğrulananlar arasındaysa kalır. ASN belirlenemezse veya doğrulanmış sunucu çok azsa filtre uygulanmaz.
+
 **9. Yayınlama**
 
-Sunucular "🇩🇪|🌩️|🔒|⌛ XinZinVPN" biçiminde yeniden adlandırılır. Liste sıralanmaz: ping ve ona göre sıralamayı istemci (örneğin Throne) yapar.
+Sunucular "🇩🇪|🌩️|🔒|⌛ XinZinVPN" biçiminde yeniden adlandırılır. Sunucular ülkeye göre (ülke kodunun alfabetik sırasına göre) gruplanır ve her ülkenin içinde şöyle sıralanır: önce en iyi kalite, sonra yeniler (🆕), sonra güvenli olanlar (🔒), sonra daha hızlı olanlar. İstemci (örneğin Throne) isterse kendi ping sıralamasını yapabilir.
 
 Adın içindeki simgeler:
 
@@ -621,9 +629,11 @@ Bu kod, Python bilmediğim ve genel olarak GitHub konusunda deneyimim olmadığ�
 
 此检测不适用于基于 UDP 的协议的服务器，也不适用于面向俄罗斯的 IgareckVPN 和 AetrisVPN 列表中的服务器。如果检测服务不可用，则跳过此步骤，不会移除任何服务器。
 
+在使用俄罗斯节点检测之前，会先按 IP 段进行过滤。在俄罗斯，前往部分托管商和 CDN 整段 IP 的境外流量会在前约 16 KB 之后被中断：连接可以建立，但数据不再传输。这类服务器能通过云端的所有检测，却无法使用。因此会通过免费的 Team Cymru DNS 服务确定每台服务器的自治系统（ASN）。来源作者在俄罗斯本地验证过的列表（IgareckVPN、AetrisVPN）中的服务器视为已验证。其他服务器只有在其 /24 子网或其 ASN（至少两台已验证服务器，可配置）出现在已验证服务器中时才会保留。如果无法确定 ASN 或已验证服务器太少，则不应用该过滤。
+
 **9. 发布**
 
-服务器会被重命名为“🇩🇪|🌩️|🔒|⌛ XinZinVPN”的格式。列表不做排序：延迟和按延迟排序由客户端（例如 Throne）完成。
+服务器会被重命名为“🇩🇪|🌩️|🔒|⌛ XinZinVPN”的格式。服务器按国家分组（按国家代码字母顺序），每个国家内部依次排序：质量最好的优先，然后是新服务器（🆕），然后是安全的（🔒），然后是速度更快的。客户端（例如 Throne）仍可自行按延迟排序。
 
 名称中的图标：
 
