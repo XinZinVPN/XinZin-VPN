@@ -20,6 +20,7 @@ from singbox import filter_valid
 from check_url import check_url
 from geo import detect_countries
 from check_speed import check_speed
+from ads import check_ads_and_tamper
 
 import sys
 
@@ -224,6 +225,18 @@ def main():
     for reason, count in probe_stats.items():
         print(f"  {count} x {reason}")
     note("After Russia probe", len(passed))
+    if settings.get("ads_check_enabled"):
+        started = time.time()
+        section("Ads and tampering check")
+        kept_ids = {id(node) for node in passed}
+        final_pairs = [(node, outbound) for node, outbound in passed_pairs if id(node) in kept_ids]
+        ads_stats = check_ads_and_tamper(final_pairs, settings["url_test_batch_size"], settings["ads_timeout_seconds"])
+        print(f"time: {round(time.time() - started)} s")
+        for reason, count in sorted(ads_stats.items()):
+            print(f"  {count} x {reason}")
+        note("Ads shown (📢)", ads_stats["ads: ads"])
+        note("Ads filtered (🚫)", ads_stats["ads: filtered"])
+        note("Traffic modified (🔓)", ads_stats["tamper: modified traffic"])
     ages = mark_new(passed, ROOT / "cache" / "first_seen.json", settings["new_hours"], settings["age_grace_hours"])
     quality_counts = Counter(quality_icon(node, settings["quality_speed_mbps"], settings["quality_latency_seconds"]) for node in passed)
     section("Quality and age")
