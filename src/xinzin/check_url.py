@@ -11,6 +11,7 @@ from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
 
 from singbox import base_config
+from log import crossed
 
 BASE_PORT = 20000
 TEST_URL = "https://www.wikipedia.org/"
@@ -108,6 +109,7 @@ def run_batch(batch, timeout, retries):
 
 def check_url(pairs, batch_size, timeout, retries):
     passed = []
+    total = (len(pairs) + batch_size - 1) // batch_size
     reasons = Counter()
     for start in range(0, len(pairs), batch_size):
         batch = pairs[start:start + batch_size]
@@ -117,5 +119,7 @@ def check_url(pairs, batch_size, timeout, retries):
                 passed.append(node)
             else:
                 reasons[reason] += 1
-        print("  batch " + str(start // batch_size + 1) + ": passed so far " + str(len(passed)), flush=True)
+        done = start // batch_size + 1
+        if crossed(done - 1, done, total):
+            print("  " + str(done * 100 // total) + "%: passed so far " + str(len(passed)), flush=True)
     return passed, reasons
