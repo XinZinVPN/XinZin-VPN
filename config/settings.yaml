@@ -23,3 +23,5 @@ ru_asn_filter_enabled: true
 ru_asn_min_proven: 2
 ru_asn_min_evidence: 10
 asn_lookup_parallel: 30
+ads_check_enabled: true
+ads_timeout_seconds: 5
