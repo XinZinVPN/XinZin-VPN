@@ -137,6 +137,7 @@ def main():
     print(f"alive by protocol: {dict(Counter(node['protocol'] for node in alive))}")
     print(f"time: {duration} s")
     note("Alive by TCP", len(alive))
+    alive_ids = {id(node) for node in alive + skipped}
     built = []
     xray_built = []
     not_converted = Counter()
@@ -190,6 +191,7 @@ def main():
     print(f"Xray: tested {len(xray_good)}, passed {sum(1 for node in passed if node.get('engine') == 'xray')}")
     note("Passed URL test", len(passed))
     note("Passed URL test (Xray)", sum(1 for node in passed if node.get("engine") == "xray"))
+    url_ids = {id(node) for node in passed}
     for reason, count in reasons.most_common(10):
         print(f"  {count} x {reason}")
     passed_ids = {id(node) for node in passed}
@@ -202,6 +204,7 @@ def main():
     print(f"tested: {tested}, passed: {len(passed_pairs)}, time: {round(time.time() - started)} s")
     note("Passed speed test", len(passed_pairs))
     note("Passed speed test (Xray)", sum(1 for node in passed if node.get("engine") == "xray"))
+    speed_ids = {id(node) for node in passed}
     print(f"downloads completed: {len(speeds)}, at least Mbit/s: {dict((limit, sum(1 for speed in speeds if speed >= limit)) for limit in (0.5, 1, 2, 5, 10, 20))}")
     for reason, count in speed_reasons.most_common(10):
         print(f"  {count} x {reason}")
@@ -303,19 +306,19 @@ def main():
     note("Published", len(lines))
     section("Sources report")
     published_ids = {id(node) for node in passed}
-    listed = Counter()
-    published = Counter()
+    stages = {"listed": None, "alive": alive_ids, "url": url_ids, "speed": speed_ids, "published": published_ids}
+    counts = {stage: Counter() for stage in stages}
     exclusive = Counter()
     for node in unique.values():
         for name in node["sources"]:
-            listed[name] += 1
-        if id(node) in published_ids:
-            for name in node["sources"]:
-                published[name] += 1
-            if len(node["sources"]) == 1:
-                exclusive[next(iter(node["sources"]))] += 1
-    for name in sorted(listed, key=lambda item: (-published[item], item)):
-        print(f"  {name}: listed {listed[name]}, published {published[name]} ({round(published[name] * 100 / listed[name])}%), only here {exclusive[name]}")
+            for stage, ids in stages.items():
+                if ids is None or id(node) in ids:
+                    counts[stage][name] += 1
+        if id(node) in published_ids and len(node["sources"]) == 1:
+            exclusive[next(iter(node["sources"]))] += 1
+    for name in sorted(counts["listed"], key=lambda item: (-counts["published"][item], item)):
+        listed = counts["listed"][name]
+        print(f"  {name}: listed {listed} > alive {counts['alive'][name]} > url {counts['url'][name]} > speed {counts['speed'][name]} > published {counts['published'][name]} ({round(counts['published'][name] * 100 / listed)}%), only here {exclusive[name]}")
     note("Run time (min)", round((time.time() - run_started) / 60, 1))
     end_sections()
     write_summary()
