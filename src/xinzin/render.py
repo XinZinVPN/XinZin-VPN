@@ -4,6 +4,7 @@ from collections import Counter
 from datetime import datetime, timezone
 from urllib.parse import quote
 
+from ads import AD_ICONS, AD_RANK
 from geo import flag
 from outbounds import fix_base64
 from quality import is_secure, quality_icon, quality_tier
@@ -33,17 +34,23 @@ def rename_link(link, name):
     return clean_link(link) + "#" + quote(name)
 
 
+def is_safe(node):
+    return is_secure(node["link"]) and not node.get("tampered")
+
+
 def build_name(node, settings):
     quality = quality_icon(node, settings["quality_speed_mbps"], settings["quality_latency_seconds"])
-    security = "🔒" if is_secure(node["link"]) else "🔓"
     age = "🆕" if node.get("is_new") else "⌛"
-    return flag(node.get("country")) + "|" + quality + "|" + security + "|" + age + " XinZinVPN"
+    security = "🔒" if is_safe(node) else "🔓"
+    parts = [flag(node.get("country")), quality, age, security]
+    parts.append(AD_ICONS.get(node.get("ads"), AD_ICONS[None]))
+    return "|".join(parts) + " XinZinVPN"
 
 
 def sort_key(node, settings):
     country = node.get("country")
     tier = quality_tier(node, settings["quality_speed_mbps"], settings["quality_latency_seconds"])
-    return (country is None, country or "", -tier, not node.get("is_new"), not is_secure(node["link"]), -node.get("speed", 0))
+    return (country is None, country or "", -tier, not node.get("is_new"), not is_safe(node), AD_RANK[node.get("ads")], -node.get("speed", 0))
 
 
 def render(nodes, settings):
