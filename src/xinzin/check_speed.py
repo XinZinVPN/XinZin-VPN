@@ -8,6 +8,7 @@ from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
 
 from check_url import BASE_PORT, build_run_config, wait_for_ports
+from log import crossed
 
 SPEED_URL = "https://speed.cloudflare.com/__down?bytes="
 
@@ -63,6 +64,7 @@ def check_speed(pairs, batch_size, size, timeout, parallel, min_mbps):
     passed = []
     reasons = Counter()
     speeds = []
+    total = (len(pairs) + batch_size - 1) // batch_size
     for start in range(0, len(pairs), batch_size):
         batch = pairs[start:start + batch_size]
         for (node, outbound), (mbps, reason) in zip(batch, run_batch(batch, size, timeout, parallel)):
@@ -75,5 +77,7 @@ def check_speed(pairs, batch_size, size, timeout, parallel, min_mbps):
                 reasons["below minimum"] += 1
                 continue
             passed.append((node, outbound))
-        print("  batch " + str(start // batch_size + 1) + ": passed so far " + str(len(passed)), flush=True)
+        done = start // batch_size + 1
+        if crossed(done - 1, done, total):
+            print("  " + str(done * 100 // total) + "%: passed so far " + str(len(passed)), flush=True)
     return passed, reasons, speeds
