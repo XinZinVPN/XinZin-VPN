@@ -52,3 +52,25 @@ sources:
   - name: FastNodes_Top
     url: https://raw.githubusercontent.com/rtwo2/FastNodes/outputs/sub/top.txt
     priority: 0
+  - name: IgareckVPN_BL_Mobile
+    url: https://raw.githubusercontent.com/igareck/vpn-configs-for-russia/refs/heads/main/BLACK_VLESS_RUS_mobile.txt
+    priority: 0
+    ru_tested: true
+  - name: IgareckVPN_WL_Mobile
+    url: https://raw.githubusercontent.com/igareck/vpn-configs-for-russia/refs/heads/main/Vless-Reality-White-Lists-Rus-Mobile.txt
+    priority: 0
+    ru_tested: true
+  - name: IgareckVPN_WL_Mobile2
+    url: https://raw.githubusercontent.com/igareck/vpn-configs-for-russia/refs/heads/main/Vless-Reality-White-Lists-Rus-Mobile-2.txt
+    priority: 0
+    ru_tested: true
+  - name: IgareckVPN_WL_CIDR_Checked
+    url: https://raw.githubusercontent.com/igareck/vpn-configs-for-russia/refs/heads/main/WHITE-CIDR-RU-checked.txt
+    priority: 1
+    ru_tested: true
+  - name: IgareckVPN_WL_CIDR_All
+    url: https://raw.githubusercontent.com/igareck/vpn-configs-for-russia/refs/heads/main/WHITE-CIDR-RU-all.txt
+    priority: 1
+  - name: IgareckVPN_WL_SNI_All
+    url: https://raw.githubusercontent.com/igareck/vpn-configs-for-russia/refs/heads/main/WHITE-SNI-RU-all.txt
+    priority: 1
