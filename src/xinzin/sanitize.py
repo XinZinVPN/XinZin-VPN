@@ -48,6 +48,8 @@ def transport_kind(params):
     kind = params.get("type", "").strip().lower()
     if kind in ("", "none", "raw", "tcp"):
         return "tcp"
+    if kind == "splithttp":
+        return "xhttp"
     return kind
 
 
@@ -86,6 +88,11 @@ def sanitize_vless_trojan(link, scheme):
     if kind in ("ws", "httpupgrade"):
         pairs.append(("path", params.get("path", "") or "/"))
         pairs.append(("host", params.get("host", "")))
+    elif kind == "xhttp":
+        pairs.append(("path", params.get("path", "") or "/"))
+        pairs.append(("host", params.get("host", "")))
+        pairs.append(("mode", params.get("mode", "")))
+        pairs.append(("extra", params.get("extra", "")))
     elif kind == "grpc":
         pairs.append(("serviceName", params.get("serviceName", "") or params.get("path", "")))
     return join_link(head, pairs)
