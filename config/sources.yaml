@@ -60,10 +60,6 @@ sources:
     url: https://raw.githubusercontent.com/igareck/vpn-configs-for-russia/refs/heads/main/Vless-Reality-White-Lists-Rus-Mobile.txt
     priority: 0
     ru_tested: true
-  - name: IgareckVPN_WL_Mobile2
-    url: https://raw.githubusercontent.com/igareck/vpn-configs-for-russia/refs/heads/main/Vless-Reality-White-Lists-Rus-Mobile-2.txt
-    priority: 0
-    ru_tested: true
   - name: IgareckVPN_WL_CIDR_Checked
     url: https://raw.githubusercontent.com/igareck/vpn-configs-for-russia/refs/heads/main/WHITE-CIDR-RU-checked.txt
     priority: 1
