@@ -77,7 +77,7 @@ def check_url(pairs, batch_size, timeout, retries):
                 node["latency"] = latency
                 passed.append(node)
             else:
-                reasons[reason] += 1
+                reasons[("[xray] " if node.get("engine") == "xray" else "") + reason] += 1
         if crossed(done - 1, done, total):
             print("  " + str(done * 100 // total) + "%: passed so far " + str(len(passed)), flush=True)
     return passed, reasons
