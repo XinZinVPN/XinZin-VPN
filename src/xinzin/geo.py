@@ -1,12 +1,9 @@
 import json
-import os
-import subprocess
-import tempfile
 import urllib.request
 from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
 
-from check_url import BASE_PORT, build_run_config, wait_for_ports
+from runner import BASE_PORT, ProxyBatch, make_batches
 from log import crossed
 
 AGREE = 2
@@ -70,26 +67,12 @@ def decide(answers):
 
 
 def run_batch(batch, timeout):
-    outbounds = [outbound for _, outbound in batch]
-    config = build_run_config(outbounds)
-    with tempfile.NamedTemporaryFile("w", suffix=".json", delete=False) as handle:
-        json.dump(config, handle)
-        path = handle.name
-    process = subprocess.Popen(["sing-box", "run", "-c", path], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
-    results = [{} for _ in batch]
-    try:
-        if wait_for_ports(process, BASE_PORT + len(batch) - 1):
-            with ThreadPoolExecutor(max_workers=len(batch)) as pool:
-                futures = [pool.submit(lookup_country, BASE_PORT + index, timeout) for index in range(len(batch))]
-                results = [future.result() for future in futures]
-    finally:
-        process.terminate()
-        try:
-            process.wait(timeout=10)
-        except subprocess.TimeoutExpired:
-            process.kill()
-        os.remove(path)
-    return results
+    with ProxyBatch(batch) as proxies:
+        if not proxies.ready:
+            return [{} for _ in batch]
+        with ThreadPoolExecutor(max_workers=len(batch)) as pool:
+            futures = [pool.submit(lookup_country, BASE_PORT + index, timeout) for index in range(len(batch))]
+            return [future.result() for future in futures]
 
 
 def classify(answers):
@@ -105,16 +88,15 @@ def classify(answers):
 def detect_countries(pairs, batch_size, timeout):
     stats = Counter()
     examples = []
-    total = (len(pairs) + batch_size - 1) // batch_size
-    for start in range(0, len(pairs), batch_size):
-        batch = pairs[start:start + batch_size]
+    batches = make_batches(pairs, batch_size)
+    total = len(batches)
+    for done, batch in enumerate(batches, 1):
         for (node, _), answers in zip(batch, run_batch(batch, timeout)):
             node["country"] = decide(answers)
             kind = classify(answers)
             stats[kind] += 1
             if kind == "sources disagree" and len(examples) < 15:
                 examples.append(node["address"] + " -> " + str(answers) + " => " + (node["country"] or "unknown"))
-        done = start // batch_size + 1
         if crossed(done - 1, done, total):
             print("  " + str(done * 100 // total) + "%", flush=True)
     for example in examples:
