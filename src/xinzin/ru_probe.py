@@ -19,17 +19,17 @@ class ProbeUnavailable(Exception):
 
 def api_get(path, timeout=20):
     request = urllib.request.Request(API + path, headers={"Accept": "application/json", "User-Agent": "XinZinVPN"})
-    for attempt in range(4):
+    for attempt in range(2):
         try:
             with urllib.request.urlopen(request, timeout=timeout) as response:
                 return json.loads(response.read().decode("utf-8"))
         except urllib.error.HTTPError as error:
-            if error.code == 429 and attempt < 3:
+            if error.code == 429 and attempt < 1:
                 try:
                     delay = int(error.headers.get("Retry-After", ""))
                 except ValueError:
                     delay = 5 * (attempt + 1)
-                time.sleep(min(max(delay, 1), 20))
+                time.sleep(min(max(delay, 1), 10))
                 continue
             raise ProbeUnavailable("HTTP " + str(error.code))
         except Exception as error:
