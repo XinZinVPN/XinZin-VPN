@@ -52,7 +52,7 @@ def check_speed(pairs, batch_size, size, timeout, parallel, min_mbps):
         for (node, outbound), (mbps, reason) in zip(batch, run_batch(batch, size, timeout, parallel)):
             node["speed"] = mbps
             if reason:
-                reasons[reason] += 1
+                reasons[("[xray] " if node.get("engine") == "xray" else "") + reason] += 1
                 continue
             speeds.append(mbps)
             if mbps < min_mbps:
