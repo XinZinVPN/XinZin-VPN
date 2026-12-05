@@ -1,29 +1,57 @@
 sources:
+  - name: MyAppVPN_VLESS
+    url: https://cdn.jsdelivr.net/gh/indelingDanil/MyAppVPN-subs@output/vless.txt
+    priority: 1
+  - name: MyAppVPN_REALITY
+    url: https://cdn.jsdelivr.net/gh/indelingDanil/MyAppVPN-subs@output/reality.txt
+    priority: 1
+  - name: MyAppVPN_Mobile
+    url: https://cdn.jsdelivr.net/gh/indelingDanil/MyAppVPN-subs@output/mobile.txt
+    priority: 1
+  - name: MyAppVPN_All
+    url: https://cdn.jsdelivr.net/gh/indelingDanil/MyAppVPN-subs@output/all.txt
+    priority: 1
+  - name: RJSXRD_Bypass_1
+    url: https://raw.githubusercontent.com/whoahaow/rjsxrd/refs/heads/main/githubmirror/bypass/bypass-1.txt
+    priority: 1
+  - name: RJSXRD_Bypass_2
+    url: https://raw.githubusercontent.com/whoahaow/rjsxrd/refs/heads/main/githubmirror/bypass/bypass-2.txt
+    priority: 1
+  - name: RJSXRD_Bypass_All
+    url: https://raw.githubusercontent.com/whoahaow/rjsxrd/refs/heads/main/githubmirror/bypass/bypass-all.txt
+    priority: 1
+  - name: FLAT447_BLACK_FULL
+    url: https://raw.githubusercontent.com/FLAT447/v2ray-lists/refs/heads/main/BLACK_FULL.txt
+    priority: 1
   - name: AetrisVPN_BL
     url: https://raw.githubusercontent.com/flaafix/AetrisVPN-black-list/refs/heads/main/configs.txt
     priority: 0
-    ru_tested: true
   - name: AetrisVPN_WL
     url: https://github.com/flaafix/AetrisVPN-white-list-lite/raw/refs/heads/main/AetrisVPN.txt
     priority: 0
-    ru_tested: true
   - name: IgareckVPN_BL
     url: https://raw.githubusercontent.com/igareck/vpn-configs-for-russia/refs/heads/main/BLACK_VLESS_RUS.txt
     priority: 0
-    ru_tested: true
   - name: IgareckVPN_V2
     url: https://raw.githubusercontent.com/igareck/vpn-configs-for-russia/refs/heads/main/BLACK_SS%2BAll_RUS.txt
     priority: 1
-    ru_tested: true
   - name: IgareckVPN_SS
     url: https://raw.githubusercontent.com/igareck/vpn-configs-for-russia/refs/heads/main/BLACK_SS_WEAK_DPI_RUS.txt
     priority: 1
-    ru_tested: true
+  - name: IgareckVPN_BL_Mobile
+    url: https://raw.githubusercontent.com/igareck/vpn-configs-for-russia/refs/heads/main/BLACK_VLESS_RUS_mobile.txt
+    priority: 0
+  - name: IgareckVPN_WL_Mobile
+    url: https://raw.githubusercontent.com/igareck/vpn-configs-for-russia/refs/heads/main/Vless-Reality-White-Lists-Rus-Mobile.txt
+    priority: 0
+  - name: IgareckVPN_WL_CIDR_All
+    url: https://raw.githubusercontent.com/igareck/vpn-configs-for-russia/refs/heads/main/WHITE-CIDR-RU-all.txt
+    priority: 1
+  - name: IgareckVPN_WL_SNI_All
+    url: https://raw.githubusercontent.com/igareck/vpn-configs-for-russia/refs/heads/main/WHITE-SNI-RU-all.txt
+    priority: 1
   - name: NosokVPN_Verified
     url: https://raw.githubusercontent.com/aviamastersgh/vpn-free-russia/refs/heads/main/verified_configs.txt
-    priority: 1
-  - name: NosokVPN_RU
-    url: https://raw.githubusercontent.com/aviamastersgh/vpn-free-russia/refs/heads/main/ru_configs.txt
     priority: 1
   - name: NosokVPN_All
     url: https://raw.githubusercontent.com/aviamastersgh/vpn-free-russia/refs/heads/main/all_configs.txt
@@ -52,21 +80,3 @@ sources:
   - name: FastNodes_Top
     url: https://raw.githubusercontent.com/rtwo2/FastNodes/outputs/sub/top.txt
     priority: 0
-  - name: IgareckVPN_BL_Mobile
-    url: https://raw.githubusercontent.com/igareck/vpn-configs-for-russia/refs/heads/main/BLACK_VLESS_RUS_mobile.txt
-    priority: 0
-    ru_tested: true
-  - name: IgareckVPN_WL_Mobile
-    url: https://raw.githubusercontent.com/igareck/vpn-configs-for-russia/refs/heads/main/Vless-Reality-White-Lists-Rus-Mobile.txt
-    priority: 0
-    ru_tested: true
-  - name: IgareckVPN_WL_CIDR_Checked
-    url: https://raw.githubusercontent.com/igareck/vpn-configs-for-russia/refs/heads/main/WHITE-CIDR-RU-checked.txt
-    priority: 1
-    ru_tested: true
-  - name: IgareckVPN_WL_CIDR_All
-    url: https://raw.githubusercontent.com/igareck/vpn-configs-for-russia/refs/heads/main/WHITE-CIDR-RU-all.txt
-    priority: 1
-  - name: IgareckVPN_WL_SNI_All
-    url: https://raw.githubusercontent.com/igareck/vpn-configs-for-russia/refs/heads/main/WHITE-SNI-RU-all.txt
-    priority: 1
