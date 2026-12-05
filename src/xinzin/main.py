@@ -105,11 +105,13 @@ def main():
             key = (node["address"], node["port"])
             if key in unique:
                 duplicates += 1
+                unique[key]["sources"].add(name)
                 if source.get("ru_tested"):
                     unique[key]["ru_tested"] = True
                 continue
             node["link"] = clean
             node["ru_tested"] = bool(source.get("ru_tested"))
+            node["sources"] = {name}
             unique[key] = node
             added += 1
         print(f"[OK] {name} (priority {source['priority']}): {len(lines)} lines, new {added}, duplicates {duplicates}, unparsed {broken}, unsupported (http/socks etc.) {unsupported}")
@@ -299,6 +301,21 @@ def main():
     save_ages(ROOT / "cache" / "first_seen.json", ages)
     print("written XinZinVPN_Servers.txt")
     note("Published", len(lines))
+    section("Sources report")
+    published_ids = {id(node) for node in passed}
+    listed = Counter()
+    published = Counter()
+    exclusive = Counter()
+    for node in unique.values():
+        for name in node["sources"]:
+            listed[name] += 1
+        if id(node) in published_ids:
+            for name in node["sources"]:
+                published[name] += 1
+            if len(node["sources"]) == 1:
+                exclusive[next(iter(node["sources"]))] += 1
+    for name in sorted(listed, key=lambda item: (-published[item], item)):
+        print(f"  {name}: listed {listed[name]}, published {published[name]} ({round(published[name] * 100 / listed[name])}%), only here {exclusive[name]}")
     note("Run time (min)", round((time.time() - run_started) / 60, 1))
     end_sections()
     write_summary()
