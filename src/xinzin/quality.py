@@ -52,9 +52,13 @@ def is_secure(link):
         return False
 
 
-def quality_icon(node, speed_limits, latency_limits):
+def quality_tier(node, speed_limits, latency_limits):
     speed = node.get("speed", 0)
     latency = node.get("latency", 0)
     speed_tier = sum(1 for limit in speed_limits if speed >= limit)
     latency_tier = sum(1 for limit in latency_limits if 0 < latency <= limit)
-    return QUALITY_ICONS[(speed_tier + latency_tier) // 2]
+    return (speed_tier + latency_tier) // 2
+
+
+def quality_icon(node, speed_limits, latency_limits):
+    return QUALITY_ICONS[quality_tier(node, speed_limits, latency_limits)]
