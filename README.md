@@ -87,6 +87,8 @@
 
 В начало подписки добавляются служебные данные (название, ссылки и объявление со сводкой по количеству серверов и стран). Они отображаются в клиентах, которые поддерживают такую информацию, например в Throne.
 
+**Кэш и лимит времени.** Определение страны и ASN сохраняется на 24 часа, а результат проверки рекламы на 12 часов (файл `cache/node_info.json`), поэтому каждый час заново проверяются в основном только новые серверы. Чтобы запуск гарантированно укладывался в лимит GitHub Actions (60 минут), проверка из российских узлов и проверка рекламы получают только то время, которое осталось от общего бюджета запуска (50 минут): если времени не хватает, проверка из России сокращается или пропускается, а у серверов без проверки рекламы ставится ❔. Подписка публикуется в любом случае. Транспорт XHTTP публикуется только для серверов VLESS, потому что для остальных протоколов клиенты (например, Throne) его не поддерживают.
+
 ### Как пользоваться подпиской?
 
 XinZin VPN — это стандартная подписка в виде списка ссылок (`vless://`, `vmess://`, `ss://` и т. д.), поддерживаемая клиентами, которые умеют импортировать подписки по URL, включая Throne, NekoBox и HAPP. Работа в Throne проверена, в остальных клиентах подписка должна импортироваться так же, но проверена не везде.
@@ -232,6 +234,8 @@ There is no limit on the number of servers: every server that passes the checks 
 
 Service information (title, links and an announcement with the number of servers and countries) is added at the top of the subscription. It is displayed by clients that support such information, for example Throne.
 
+**Cache and time limit.** Country and ASN detection results are kept for 24 hours and the ads check result for 12 hours (file `cache/node_info.json`), so every hour mostly only new servers are checked again. To make sure a run fits into the GitHub Actions limit (60 minutes), the check from Russian nodes and the ads check get only the time left in the overall run budget (50 minutes): if time is short, the check from Russia is shortened or skipped, and servers without an ads check get ❔. The subscription is published in any case. The XHTTP transport is published only for VLESS servers, because clients (for example, Throne) do not support it for other protocols.
+
 ### How to use the subscription
 
 XinZin VPN is a standard subscription in the form of a list of links (`vless://`, `vmess://`, `ss://`, etc.), supported by clients that can import subscriptions by URL, including Throne, NekoBox and HAPP. It has been tested in Throne; other clients should import it the same way, but this has not been verified everywhere.
@@ -371,6 +375,8 @@ This code was written by an AI because I don't know Python and am generally not 
 محدودیتی برای تعداد سرورها وجود ندارد: همه سرورهایی که از بررسی‌ها عبور کنند منتشر می‌شوند، حتی اگر کمتر از دفعه قبل باشند. اگر فهرست جدید کاملاً خالی باشد (مثلاً همه منابع در دسترس نباشند)، منتشر نمی‌شود و نسخه قبلی باقی می‌ماند.
 
 اطلاعات سرویس (عنوان، لینک‌ها و یک اعلان شامل تعداد سرورها و کشورها) در ابتدای اشتراک اضافه می‌شود. این اطلاعات در کلاینت‌هایی که از آن پشتیبانی می‌کنند، مانند Throne، نمایش داده می‌شود.
+
+**حافظه نهان و محدودیت زمان.** نتیجه تشخیص کشور و ASN به مدت ۲۴ ساعت و نتیجه بررسی تبلیغات به مدت ۱۲ ساعت نگهداری می‌شود (فایل `cache/node_info.json`)، بنابراین هر ساعت عمدتاً فقط سرورهای جدید دوباره بررسی می‌شوند. برای اینکه اجرا حتماً در محدودیت GitHub Actions (۶۰ دقیقه) بگنجد، بررسی از گره‌های روسیه و بررسی تبلیغات فقط از زمان باقی‌مانده بودجه کلی اجرا (۵۰ دقیقه) استفاده می‌کنند: اگر زمان کم باشد، بررسی از روسیه کوتاه یا رد می‌شود و سرورهای بدون بررسی تبلیغات ❔ می‌گیرند. اشتراک در هر حال منتشر می‌شود. ترنسپورت XHTTP فقط برای سرورهای VLESS منتشر می‌شود، زیرا کلاینت‌ها (مثلاً Throne) آن را برای پروتکل‌های دیگر پشتیبانی نمی‌کنند.
 
 ### چگونه از اشتراک استفاده کنیم؟
 
@@ -514,6 +520,8 @@ Sunucu sayısına sınır yoktur: kontrolleri geçen tüm sunucular, önceki sef
 
 Aboneliğin başına hizmet bilgileri (başlık, bağlantılar ve sunucu ile ülke sayısını içeren bir duyuru) eklenir. Bu bilgiler, bunu destekleyen istemcilerde (örneğin Throne) görüntülenir.
 
+**Önbellek ve süre sınırı.** Ülke ve ASN tespit sonuçları 24 saat, reklam kontrolü sonucu 12 saat saklanır (`cache/node_info.json` dosyası); böylece her saat çoğunlukla yalnızca yeni sunucular yeniden kontrol edilir. Çalışmanın GitHub Actions sınırına (60 dakika) kesin olarak sığması için Rusya düğümlerinden yapılan kontrol ve reklam kontrolü yalnızca toplam çalışma bütçesinden (50 dakika) kalan süreyi kullanır: süre azsa Rusya kontrolü kısaltılır veya atlanır, reklam kontrolü yapılmayan sunuculara ❔ konur. Abonelik her durumda yayınlanır. XHTTP aktarımı yalnızca VLESS sunucuları için yayınlanır, çünkü istemciler (örneğin Throne) bunu diğer protokoller için desteklemez.
+
 ### Abonelik nasıl kullanılır?
 
 XinZin VPN, bağlantı listesi biçiminde (`vless://`, `vmess://`, `ss://` vb.) standart bir aboneliktir ve URL üzerinden abonelik içe aktarabilen Throne, NekoBox ve HAPP gibi istemcilerle uyumludur. Throne'da çalıştığı test edilmiştir; diğer istemcilerde de aynı şekilde içe aktarılması gerekir, ancak her yerde doğrulanmamıştır.
@@ -655,6 +663,8 @@ Bu kod, Python bilmediğim ve genel olarak GitHub konusunda deneyimim olmadığ�
 服务器数量没有限制：所有通过检查的服务器都会发布，即使比上次少。如果新列表完全为空（例如所有来源都无法访问），则不会发布，并保留上一个版本。
 
 订阅开头会添加服务信息（名称、链接，以及包含服务器和国家数量的公告）。支持此类信息的客户端（例如 Throne）会显示这些内容。
+
+**缓存与时间限制。** 国家和 ASN 的识别结果保留 24 小时，广告检测结果保留 12 小时（文件 `cache/node_info.json`），因此每小时主要只重新检测新服务器。为确保一次运行不超过 GitHub Actions 的限制（60 分钟），来自俄罗斯节点的检测和广告检测只使用整体运行预算（50 分钟）中剩余的时间：时间不足时，俄罗斯节点检测会缩短或跳过，未完成广告检测的服务器会标记为 ❔。订阅在任何情况下都会发布。XHTTP 传输仅对 VLESS 服务器发布，因为客户端（例如 Throne）对其他协议不支持该传输。
 
 ### 如何使用订阅？
 
