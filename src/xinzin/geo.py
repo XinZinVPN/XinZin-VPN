@@ -7,6 +7,7 @@ from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
 
 from check_url import BASE_PORT, build_run_config, wait_for_ports
+from log import crossed
 
 AGREE = 2
 
@@ -104,6 +105,7 @@ def classify(answers):
 def detect_countries(pairs, batch_size, timeout):
     stats = Counter()
     examples = []
+    total = (len(pairs) + batch_size - 1) // batch_size
     for start in range(0, len(pairs), batch_size):
         batch = pairs[start:start + batch_size]
         for (node, _), answers in zip(batch, run_batch(batch, timeout)):
@@ -112,7 +114,9 @@ def detect_countries(pairs, batch_size, timeout):
             stats[kind] += 1
             if kind == "sources disagree" and len(examples) < 15:
                 examples.append(node["address"] + " -> " + str(answers) + " => " + (node["country"] or "unknown"))
-        print("  batch " + str(start // batch_size + 1) + " done", flush=True)
+        done = start // batch_size + 1
+        if crossed(done - 1, done, total):
+            print("  " + str(done * 100 // total) + "%", flush=True)
     for example in examples:
         print("  split: " + example)
     return stats
