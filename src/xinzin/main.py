@@ -8,6 +8,7 @@ import yaml
 from parsers import parse_link
 from sanitize import ALLOWED_SCHEMES, sanitize_link
 from ru_probe import probe_russia
+from asn import filter_by_asn
 
 import time
 
@@ -164,6 +165,13 @@ def main():
     before = len(passed)
     passed = [node for node in passed if node.get("country") != "RU"]
     print(f"removed servers with exit in RU: {before - len(passed)}")
+    started = time.time()
+    print("=== ASN filter ===", flush=True)
+    before = len(passed)
+    passed, asn_stats = filter_by_asn(passed, settings)
+    print(f"time: {round(time.time() - started)} s, removed: {before - len(passed)}")
+    for reason, count in asn_stats.items():
+        print(f"  {count} x {reason}")
     started = time.time()
     print("=== Russia probe ===", flush=True)
     before = len(passed)
