@@ -1,4 +1,5 @@
 import socket
+import time
 import urllib.error
 import urllib.request
 from collections import Counter
@@ -100,11 +101,14 @@ def run_batch(batch, timeout):
             return [future.result() for future in futures]
 
 
-def check_ads_and_tamper(pairs, batch_size, timeout):
+def check_ads_and_tamper(pairs, batch_size, timeout, deadline=None):
     stats = Counter()
     batches = make_batches(pairs, batch_size)
     total = len(batches)
     for done, batch in enumerate(batches, 1):
+        if deadline and time.time() > deadline:
+            stats["not checked: out of time"] = sum(len(rest) for rest in batches[done - 1:])
+            break
         for (node, _), result in zip(batch, run_batch(batch, timeout)):
             node["tampered"] = result["tampered"] is True
             node["ads"] = result["ads"]
