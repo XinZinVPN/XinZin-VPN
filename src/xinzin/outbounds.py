@@ -4,6 +4,10 @@ from urllib.parse import parse_qs, unquote, urlsplit
 
 from parsers import split_host_port
 
+class XrayOnly(ValueError):
+    pass
+
+
 VALID_FINGERPRINTS = {"chrome", "firefox", "edge", "safari", "360", "qq", "ios", "android", "random", "randomized"}
 
 def fix_base64(text):
@@ -60,6 +64,8 @@ def build_transport(kind, path, host, service_name):
         if host:
             transport["host"] = host
         return transport
+    if kind in ("xhttp", "splithttp"):
+        raise XrayOnly("transport xhttp")
     raise ValueError("transport " + kind)
 
 
