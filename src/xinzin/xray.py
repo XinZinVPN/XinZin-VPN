@@ -167,7 +167,10 @@ def run_check(outbounds):
     finally:
         os.remove(path)
     lines = (result.stdout + "\n" + result.stderr).strip().splitlines()
-    return result.returncode == 0, lines[-1] if lines else ""
+    message = lines[-1] if lines else ""
+    if "infra/conf:" in message:
+        message = message.split("infra/conf:", 1)[1].strip()
+    return result.returncode == 0, message
 
 
 def filter_valid_xray(outbounds):
