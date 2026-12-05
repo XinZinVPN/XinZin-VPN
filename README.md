@@ -35,9 +35,9 @@
 
 Выполняется проверка TCP-соединения. Она позволяет предварительно оценить доступность серверов и отсеять неработающие или некорректные конфигурации. Серверы на UDP-протоколах (Hysteria2 и TUIC) таким способом проверить нельзя, поэтому они переходят к следующему этапу без этой проверки.
 
-**3. Проверка конфигурации sing-box**
+**3. Проверка конфигурации sing-box и Xray**
 
-Каждый сервер преобразуется в конфигурацию sing-box и проверяется на корректность. Серверы, которые sing-box не может запустить (например, из-за неподдерживаемого транспорта или некорректных параметров), исключаются.
+Каждый сервер преобразуется в конфигурацию sing-box и проверяется на корректность. Серверы с транспортом XHTTP sing-box не поддерживает, поэтому они преобразуются в конфигурацию Xray-core и проверяются им. Серверы, которые не может запустить ни один из движков (например, из-за некорректных параметров), исключаются. Дальнейшие проверки (URL Test, Speed Test, определение страны, проверка рекламы) для серверов XHTTP выполняет Xray, для остальных sing-box.
 
 **4. URL Test**
 
@@ -67,16 +67,21 @@
 
 Перед проверкой с российских узлов применяется фильтр по диапазонам IP. В России зарубежный трафик к целым диапазонам IP ряда хостингов и CDN обрывается после первых ~16 КБ: соединение устанавливается, но данные перестают идти. Такие серверы проходят все проверки из облака, но не работают. Поэтому у каждого сервера определяется автономная система (ASN) через бесплатный DNS-сервис Team Cymru. Серверы из источников, которые их авторы проверяют из России (IgareckVPN, AetrisVPN), считаются подтверждёнными. Остальные серверы остаются, только если их подсеть /24 или их ASN (не менее двух подтверждённых серверов, значение настраивается) есть среди подтверждённых. Если определить ASN не удалось или подтверждённых серверов слишком мало, фильтр не применяется.
 
-**9. Публикация**
+**9. Проверка рекламы и подмены трафика**
 
-Серверы переименовываются в формат «🇩🇪|🌩️|🔒|⌛ XinZinVPN». Серверы сгруппированы по странам (по алфавиту кода страны), а внутри страны отсортированы: сначала лучшие по качеству, затем новые (🆕), затем безопасные (🔒), затем более быстрые. Пинг и сортировку по нему при желании выполняет сам клиент (например, Throne).
+Через каждый сервер запрашиваются две служебные страницы по обычному HTTP с заранее известным содержимым (те, что используют браузеры для проверки интернета). Если ответ отличается или идёт перенаправление, сервер подменяет трафик (так обычно внедряют рекламу), и он помечается как небезопасный (🔓). Затем проверяется, открываются ли адреса рекламных сетей Google. Если открываются, сервер помечается как «с рекламой» (📢), если ни один не открывается при рабочем контрольном запросе, то как «реклама блокируется» (🚫). Если результат неоднозначный (например, из-за таймаутов), ставится ❔, чтобы у всех серверов в названии было одинаковое число значков. Это приблизительный признак: реклама внутри самих сервисов, например в видео YouTube, этой проверкой не определяется.
+
+**10. Публикация**
+
+Серверы переименовываются в формат «🇩🇪|🌩️|⌛|🔒|📢 XinZinVPN». Серверы сгруппированы по странам (по алфавиту кода страны), а внутри страны отсортированы: сначала лучшие по качеству, затем новые (🆕), затем безопасные (🔒), затем без рекламы, затем более быстрые. Пинг и сортировку по нему при желании выполняет сам клиент (например, Throne).
 
 Значки в названии:
 
 - 🇩🇪 флаг: страна выхода сервера (если страну определить не удалось, показывается другой значок вместо флага).
 - Качество по скорости загрузки и отклику, измеренным при проверке, с поправкой на то, что сервер бесплатный: ☁️ обычный, 🌧️ неплохой, 🌩️ хороший, ⛈️ лучший.
-- Безопасность: 🔒 трафик защищён TLS или Reality; 🔓 шифрования TLS нет или отключена проверка сертификата (клиенты вроде Throne помечают такие серверы как небезопасные).
 - Возраст: 🆕 сервер в подписке меньше суток; ⌛ сутки и больше.
+- Безопасность: 🔒 трафик защищён TLS или Reality; 🔓 шифрования TLS нет, отключена проверка сертификата или сервер подменяет содержимое страниц (клиенты вроде Throne помечают такие серверы как небезопасные).
+- Реклама (последний значок): 📢 адреса рекламных сетей открываются; 🚫 они блокируются сервером. ❔ определить не удалось.
 
 Ограничений на количество серверов нет: публикуются все серверы, прошедшие проверки, даже если их стало меньше, чем в прошлый раз. Если новый список оказался совсем пустым (например, все источники были недоступны), он не публикуется, и остаётся предыдущая версия.
 
@@ -175,9 +180,9 @@ Duplicates are detected by the "address + port" pair: if the same server appears
 
 A TCP connection test is performed to check basic server accessibility and filter out unavailable or incomplete configurations. Servers that use UDP-based protocols (Hysteria2 and TUIC) cannot be checked this way, so they move on to the next stage without this check.
 
-**3. sing-box Configuration Check**
+**3. sing-box and Xray Configuration Check**
 
-Each server is converted into a sing-box configuration and validated. Servers that sing-box cannot run (for example, because of an unsupported transport or invalid parameters) are excluded.
+Each server is converted into a sing-box configuration and validated. sing-box does not support the XHTTP transport, so such servers are converted into an Xray-core configuration and validated by Xray instead. Servers that neither engine can run (for example, because of invalid parameters) are excluded. The later checks (URL Test, Speed Test, country detection, ads check) are run by Xray for XHTTP servers and by sing-box for the rest.
 
 **4. URL Test**
 
@@ -207,16 +212,21 @@ This check is not applied to servers using UDP-based protocols or to servers fro
 
 Before the check from Russian nodes, a filter by IP ranges is applied. In Russia, foreign traffic to whole IP ranges of a number of hosting providers and CDNs is cut off after the first ~16 KB: the connection is established, but data stops flowing. Such servers pass every check from the cloud but do not work. So the autonomous system (ASN) of every server is determined through the free Team Cymru DNS service. Servers from sources that their authors verify from Russia (IgareckVPN, AetrisVPN) count as proven. Other servers are kept only if their /24 subnet or their ASN (at least two proven servers, configurable) appears among the proven ones. If the ASN cannot be determined or there are too few proven servers, the filter is not applied.
 
-**9. Publishing**
+**9. Ads and traffic tampering check**
 
-Servers are renamed to the "🇩🇪|🌩️|🔒|⌛ XinZinVPN" format. Servers are grouped by country (alphabetically by country code) and sorted within each country: best quality first, then new (🆕), then secure (🔒), then faster ones. The client (for example, Throne) can still do its own ping sorting.
+Two service pages with known content (the ones browsers use for connectivity checks) are requested over plain HTTP through every server. If the response differs or is redirected, the server modifies traffic (which is how ads are usually injected) and it is marked as insecure (🔓). Then the addresses of Google's ad networks are requested. If they open, the server is marked as "with ads" (📢); if none of them opens while the control request works, it is marked as "ads are blocked" (🚫). If the result is unclear (for example, because of timeouts), ❔ is shown so that every server name has the same number of icons. This is only an approximate indicator: ads inside the services themselves, such as YouTube video ads, are not detected by this check.
+
+**10. Publishing**
+
+Servers are renamed to the "🇩🇪|🌩️|⌛|🔒|📢 XinZinVPN" format. Servers are grouped by country (alphabetically by country code) and sorted within each country: best quality first, then new (🆕), then secure (🔒), then without ads, then faster ones. The client (for example, Throne) can still do its own ping sorting.
 
 Icons in the name:
 
 - 🇩🇪 flag: the country of the server's exit (if the country could not be determined, another icon is shown instead of a flag).
 - Quality, based on the download speed and response time measured during the checks, judged as a free server: ☁️ basic, 🌧️ decent, 🌩️ good, ⛈️ best.
-- Security: 🔒 traffic is protected by TLS or Reality; 🔓 there is no TLS encryption or certificate verification is disabled (clients such as Throne mark these servers as insecure).
 - Age: 🆕 the server has been in the subscription for less than a day; ⌛ a day or more.
+- Security: 🔒 traffic is protected by TLS or Reality; 🔓 there is no TLS encryption, certificate verification is disabled, or the server modifies page content (clients such as Throne mark these servers as insecure).
+- Ads (the last icon): 📢 ad network addresses open; 🚫 the server blocks them. ❔ it could not be determined.
 
 There is no limit on the number of servers: every server that passes the checks is published, even if there are fewer than last time. If the new list turns out to be completely empty (for example, all sources were unreachable), it is not published and the previous version is kept.
 
