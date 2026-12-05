@@ -48,3 +48,22 @@ def parse_link(link):
         return {"protocol": scheme, "address": host.lower(), "port": port, "link": link}
     except Exception:
         return None
+
+
+def parse_error(link):
+    if "://" not in link:
+        return "no scheme"
+    scheme = link.split("://", 1)[0].lower()
+    try:
+        if scheme == "vmess":
+            host, port = parse_vmess(link)
+        elif scheme == "ss":
+            host, port = parse_shadowsocks(link)
+        else:
+            parts = urlsplit(link)
+            host, port = parts.hostname, parts.port
+        if not host or not port:
+            return scheme + ": no host or port"
+    except Exception as error:
+        return scheme + ": " + type(error).__name__ + " " + str(error)[:60]
+    return scheme + ": rejected by sanitizer"
