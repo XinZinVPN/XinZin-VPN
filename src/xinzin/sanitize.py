@@ -53,6 +53,18 @@ def transport_kind(params):
     return kind
 
 
+def clean_extra(value):
+    if not value:
+        return ""
+    try:
+        data = json.loads(value)
+    except ValueError:
+        return ""
+    if not isinstance(data, dict) or not data:
+        return ""
+    return json.dumps(data, ensure_ascii=False, separators=(",", ":"))
+
+
 def sanitize_vless_trojan(link, scheme):
     head, params = split_link(link)
     kind = transport_kind(params)
@@ -92,7 +104,7 @@ def sanitize_vless_trojan(link, scheme):
         pairs.append(("path", params.get("path", "") or "/"))
         pairs.append(("host", params.get("host", "")))
         pairs.append(("mode", params.get("mode", "")))
-        pairs.append(("extra", params.get("extra", "")))
+        pairs.append(("extra", clean_extra(params.get("extra", ""))))
     elif kind == "grpc":
         pairs.append(("serviceName", params.get("serviceName", "") or params.get("path", "")))
     return join_link(head, pairs)
