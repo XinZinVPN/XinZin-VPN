@@ -14,7 +14,8 @@ from log import section, end_sections, note, write_summary
 import time
 
 from check_tcp import check_tcp
-from outbounds import build_outbound
+from outbounds import build_outbound, XrayOnly
+from xray import build_xray_outbound, filter_valid_xray
 from singbox import filter_valid
 from check_url import check_url
 from geo import detect_countries
@@ -132,16 +133,24 @@ def main():
     print(f"time: {duration} s")
     note("Alive by TCP", len(alive))
     built = []
+    xray_built = []
     not_converted = Counter()
     for node in alive + skipped:
+        tag = "NODE_" + str(len(built) + len(xray_built))
         try:
-            outbound = build_outbound(node["link"], "NODE_" + str(len(built)))
+            outbound = build_outbound(node["link"], tag)
+        except XrayOnly:
+            try:
+                xray_built.append((node, build_xray_outbound(node["link"], tag)))
+            except Exception as error:
+                not_converted["xray " + node["protocol"] + ": " + type(error).__name__ + " " + str(error)[:60]] += 1
+            continue
         except Exception as error:
             not_converted[node["protocol"] + ": " + type(error).__name__ + " " + str(error)[:60]] += 1
             continue
         built.append((node, outbound))
     section("Outbound build")
-    print(f"built: {len(built)}, not converted: {sum(not_converted.values())}")
+    print(f"built for sing-box: {len(built)}, built for Xray (xhttp): {len(xray_built)}, not converted: {sum(not_converted.values())}")
     for reason, count in not_converted.most_common(15):
         print(f"  {count} x {reason}")
     started = time.time()
@@ -154,11 +163,25 @@ def main():
     node_by_tag = {outbound["tag"]: node for node, outbound in built}
     pairs = [(node_by_tag[outbound["tag"]], outbound) for outbound in good]
     started = time.time()
+    xray_good, xray_bad = filter_valid_xray([outbound for _, outbound in xray_built])
+    section("Xray check")
+    print(f"valid: {len(xray_good)}, rejected: {len(xray_bad)}, time: {round(time.time() - started)} s")
+    note("Valid in Xray (xhttp)", len(xray_good))
+    for message, count in Counter(message[:120] for _, message in xray_bad).most_common(10):
+        print(f"  {count} x {message}")
+    xray_node_by_tag = {outbound["tag"]: node for node, outbound in xray_built}
+    for outbound in xray_good:
+        node = xray_node_by_tag[outbound["tag"]]
+        node["engine"] = "xray"
+        pairs.append((node, outbound))
+    started = time.time()
     section("URL test")
     passed, reasons = check_url(pairs, settings["url_test_batch_size"], settings["url_test_timeout_seconds"], settings["url_test_retries"])
     print(f"tested: {len(pairs)}, passed: {len(passed)}, failed: {len(pairs) - len(passed)}, time: {round(time.time() - started)} s")
     print(f"passed by protocol: {dict(Counter(node['protocol'] for node in passed))}")
+    print(f"Xray: tested {len(xray_good)}, passed {sum(1 for node in passed if node.get('engine') == 'xray')}")
     note("Passed URL test", len(passed))
+    note("Passed URL test (Xray)", sum(1 for node in passed if node.get("engine") == "xray"))
     for reason, count in reasons.most_common(10):
         print(f"  {count} x {reason}")
     passed_ids = {id(node) for node in passed}
@@ -170,6 +193,7 @@ def main():
     passed = [node for node, _ in passed_pairs]
     print(f"tested: {tested}, passed: {len(passed_pairs)}, time: {round(time.time() - started)} s")
     note("Passed speed test", len(passed_pairs))
+    note("Passed speed test (Xray)", sum(1 for node in passed if node.get("engine") == "xray"))
     print(f"downloads completed: {len(speeds)}, at least Mbit/s: {dict((limit, sum(1 for speed in speeds if speed >= limit)) for limit in (0.5, 1, 2, 5, 10, 20))}")
     for reason, count in speed_reasons.most_common(10):
         print(f"  {count} x {reason}")
