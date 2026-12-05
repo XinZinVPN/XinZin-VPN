@@ -1,6 +1,9 @@
 import base64
 import json
-from urllib.parse import urlsplit
+import re
+from urllib.parse import unquote, urlsplit
+
+VMESS_ALPHABET = re.compile(r"[A-Za-z0-9+/_=-]*")
 
 
 def fix_base64(text):
@@ -17,9 +20,20 @@ def split_host_port(hostport):
     return host, int(port)
 
 
+def decode_vmess(payload):
+    payload = VMESS_ALPHABET.match(unquote(payload).strip()).group(0).rstrip("=")
+    if len(payload) % 4 == 1:
+        payload = payload[:-1]
+    text = base64.b64decode(fix_base64(payload)).decode("utf-8", errors="replace").strip()
+    data, _ = json.JSONDecoder().raw_decode(text)
+    if not isinstance(data, dict):
+        raise ValueError("vmess payload is not an object")
+    return data
+
+
 def parse_vmess(link):
     payload = link.split("://", 1)[1].split("#", 1)[0]
-    data = json.loads(base64.b64decode(fix_base64(payload)).decode("utf-8", errors="replace"))
+    data = decode_vmess(payload)
     return str(data["add"]).strip(), int(data["port"])
 
 
