@@ -1,5 +1,9 @@
+import base64
+import json
 import re
 from urllib.parse import parse_qsl, quote, unquote
+
+from parsers import decode_vmess
 
 ALLOWED_SCHEMES = {"vless", "trojan", "ss", "vmess", "hysteria2", "tuic"}
 VALID_FINGERPRINTS = {"chrome", "firefox", "edge", "safari", "360", "qq", "ios", "android", "random", "randomized"}
@@ -52,6 +56,8 @@ def sanitize_vless_trojan(link, scheme):
     kind = transport_kind(params)
     security = params.get("security", "").strip().lower()
     if security == "":
+        security = "tls" if scheme == "trojan" else "none"
+    if security in ("false", "0", "no", "null", "off", "disabled"):
         security = "tls" if scheme == "trojan" else "none"
     sni_source = params.get("sni") or params.get("peer") or params.get("host") or ""
     sni = clean_host(sni_source) if security in ("tls", "reality") else ""
@@ -109,6 +115,17 @@ def sanitize_tuic(link):
     return join_link(head, pairs)
 
 
+VMESS_SECURITY = {"auto", "none", "zero", "aes-128-gcm", "chacha20-poly1305", "aes-128-ctr"}
+
+
+def sanitize_vmess(link):
+    data = decode_vmess(link.split("://", 1)[1].split("#", 1)[0])
+    security = str(data.get("scy") or "auto").strip().lower()
+    data["scy"] = security if security in VMESS_SECURITY else "auto"
+    encoded = base64.b64encode(json.dumps(data, ensure_ascii=False, separators=(",", ":")).encode("utf-8")).decode("ascii")
+    return "vmess://" + encoded
+
+
 def sanitize_link(link):
     scheme = link.split("://", 1)[0].lower()
     if scheme == "hy2":
@@ -122,8 +139,8 @@ def sanitize_link(link):
             return sanitize_hysteria2(link)
         if scheme == "tuic":
             return sanitize_tuic(link)
-        if scheme == "ss":
-            return link.split("#", 1)[0]
+        if scheme == "vmess":
+            return sanitize_vmess(link)
         return link.split("#", 1)[0]
     except Exception:
         return None
