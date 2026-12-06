@@ -26,24 +26,31 @@ sources:
   - name: AetrisVPN_BL
     url: https://raw.githubusercontent.com/flaafix/AetrisVPN-black-list/refs/heads/main/configs.txt
     priority: 0
+    ru_tested: true
   - name: AetrisVPN_WL
     url: https://github.com/flaafix/AetrisVPN-white-list-lite/raw/refs/heads/main/AetrisVPN.txt
     priority: 0
+    ru_tested: true
   - name: IgareckVPN_BL
     url: https://raw.githubusercontent.com/igareck/vpn-configs-for-russia/refs/heads/main/BLACK_VLESS_RUS.txt
     priority: 0
+    ru_tested: true
   - name: IgareckVPN_V2
     url: https://raw.githubusercontent.com/igareck/vpn-configs-for-russia/refs/heads/main/BLACK_SS%2BAll_RUS.txt
     priority: 1
+    ru_tested: true
   - name: IgareckVPN_SS
     url: https://raw.githubusercontent.com/igareck/vpn-configs-for-russia/refs/heads/main/BLACK_SS_WEAK_DPI_RUS.txt
     priority: 1
+    ru_tested: true
   - name: IgareckVPN_BL_Mobile
     url: https://raw.githubusercontent.com/igareck/vpn-configs-for-russia/refs/heads/main/BLACK_VLESS_RUS_mobile.txt
     priority: 0
+    ru_tested: true
   - name: IgareckVPN_WL_Mobile
     url: https://raw.githubusercontent.com/igareck/vpn-configs-for-russia/refs/heads/main/Vless-Reality-White-Lists-Rus-Mobile.txt
     priority: 0
+    ru_tested: true
   - name: IgareckVPN_WL_CIDR_All
     url: https://raw.githubusercontent.com/igareck/vpn-configs-for-russia/refs/heads/main/WHITE-CIDR-RU-all.txt
     priority: 1
