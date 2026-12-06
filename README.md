@@ -37,7 +37,7 @@
 
 **3. Проверка конфигурации sing-box и Xray**
 
-Каждый сервер преобразуется в конфигурацию sing-box и проверяется на корректность. Серверы с транспортом XHTTP sing-box не поддерживает, поэтому они преобразуются в конфигурацию Xray-core и проверяются им. Серверы, которые не может запустить ни один из движков (например, из-за некорректных параметров), исключаются. Дальнейшие проверки (URL Test, Speed Test, определение страны, проверка рекламы) для серверов XHTTP выполняет Xray, для остальных sing-box.
+Каждый сервер преобразуется в конфигурацию sing-box и проверяется на корректность. Серверы с транспортом XHTTP sing-box не поддерживает, поэтому они преобразуются в конфигурацию Xray-core и проверяются им. Серверы, которые не может запустить ни один из движков (например, из-за некорректных параметров), исключаются. Дальнейшие проверки (URL Test, Speed Test, определение страны, проверка подмены трафика) для серверов XHTTP выполняет Xray, для остальных sing-box.
 
 **4. URL Test**
 
@@ -67,27 +67,26 @@
 
 Перед проверкой с российских узлов применяется фильтр по диапазонам IP. В России зарубежный трафик к целым диапазонам IP ряда хостингов и CDN обрывается после первых ~16 КБ: соединение устанавливается, но данные перестают идти. Такие серверы проходят все проверки из облака, но не работают. Поэтому у каждого сервера определяется автономная система (ASN) через бесплатный DNS-сервис Team Cymru. Серверы из источников, которые их авторы проверяют из России (IgareckVPN, AetrisVPN), считаются подтверждёнными. Остальные серверы остаются, только если их подсеть /24 или их ASN (не менее двух подтверждённых серверов, значение настраивается) есть среди подтверждённых. Если определить ASN не удалось или подтверждённых серверов слишком мало, фильтр не применяется.
 
-**9. Проверка рекламы и подмены трафика**
+**9. Проверка подмены трафика**
 
-Через каждый сервер запрашиваются две служебные страницы по обычному HTTP с заранее известным содержимым (те, что используют браузеры для проверки интернета). Если ответ отличается или идёт перенаправление, сервер подменяет трафик (так обычно внедряют рекламу), и он помечается как небезопасный (🔓). Затем проверяется, открываются ли адреса рекламных сетей Google. Если открываются, сервер помечается как «с рекламой» (📢), если ни один не открывается при рабочем контрольном запросе, то как «реклама блокируется» (🚫). Если результат неоднозначный (например, из-за таймаутов), ставится ❔, чтобы у всех серверов в названии было одинаковое число значков. Это приблизительный признак: реклама внутри самих сервисов, например в видео YouTube, этой проверкой не определяется.
+Через каждый сервер запрашиваются две служебные страницы по обычному HTTP с заранее известным содержимым (те, что используют браузеры для проверки интернета). Если ответ отличается или идёт перенаправление, сервер подменяет трафик (так обычно внедряют рекламу), и он помечается как небезопасный (🔓).
 
 **10. Публикация**
 
-Серверы переименовываются в формат «🇩🇪|🌩️|⌛|🔒|📢 XinZinVPN». Серверы сгруппированы по странам (по алфавиту кода страны), а внутри страны отсортированы: сначала лучшие по качеству, затем новые (🆕), затем безопасные (🔒), затем без рекламы, затем более быстрые. Пинг и сортировку по нему при желании выполняет сам клиент (например, Throne).
+Серверы переименовываются в формат «🇩🇪|🌩️|🆗|🔒 XinZinVPN». Серверы сгруппированы по странам (по алфавиту кода страны), а внутри страны отсортированы: сначала лучшие по качеству, затем новые (🆕), затем безопасные (🔒), затем более быстрые. Пинг и сортировку по нему при желании выполняет сам клиент (например, Throne).
 
 Значки в названии:
 
 - 🇩🇪 флаг: страна выхода сервера (если страну определить не удалось, показывается другой значок вместо флага).
 - Качество по скорости загрузки и отклику, измеренным при проверке, с поправкой на то, что сервер бесплатный: ☁️ обычный, 🌧️ неплохой, 🌩️ хороший, ⛈️ лучший.
-- Возраст: 🆕 сервер в подписке меньше суток; ⌛ сутки и больше.
+- Возраст: 🆕 сервер в подписке меньше суток; 🆗 сутки и больше.
 - Безопасность: 🔒 трафик защищён TLS или Reality; 🔓 шифрования TLS нет, отключена проверка сертификата или сервер подменяет содержимое страниц (клиенты вроде Throne помечают такие серверы как небезопасные).
-- Реклама (последний значок): 📢 адреса рекламных сетей открываются; 🚫 они блокируются сервером. ❔ определить не удалось.
 
 Ограничений на количество серверов нет: публикуются все серверы, прошедшие проверки, даже если их стало меньше, чем в прошлый раз. Если новый список оказался совсем пустым (например, все источники были недоступны), он не публикуется, и остаётся предыдущая версия.
 
 В начало подписки добавляются служебные данные (название, ссылки и объявление со сводкой по количеству серверов и стран). Они отображаются в клиентах, которые поддерживают такую информацию, например в Throne.
 
-**Кэш и лимит времени.** Определение страны и ASN сохраняется на 24 часа, а результат проверки рекламы на 12 часов (файл `cache/node_info.json`), поэтому каждый час заново проверяются в основном только новые серверы. Чтобы запуск гарантированно укладывался в лимит GitHub Actions (60 минут), проверка из российских узлов и проверка рекламы получают только то время, которое осталось от общего бюджета запуска (50 минут): если времени не хватает, проверка из России сокращается или пропускается, а у серверов без проверки рекламы ставится ❔. Подписка публикуется в любом случае. Транспорт XHTTP публикуется только для серверов VLESS, потому что для остальных протоколов клиенты (например, Throne) его не поддерживают.
+**Кэш и лимит времени.** Определение страны и ASN сохраняется на 24 часа, а результат проверки подмены трафика на 12 часов (файл `cache/node_info.json`), поэтому каждый час заново проверяются в основном только новые серверы. Чтобы запуск гарантированно укладывался в лимит GitHub Actions (60 минут), проверка из российских узлов и проверка подмены трафика получают только то время, которое осталось от общего бюджета запуска (50 минут): если времени не хватает, проверка из России сокращается или пропускается. Подписка публикуется в любом случае. Транспорт XHTTP публикуется только для серверов VLESS, потому что для остальных протоколов клиенты (например, Throne) его не поддерживают.
 
 ### Как пользоваться подпиской?
 
@@ -184,7 +183,7 @@ A TCP connection test is performed to check basic server accessibility and filte
 
 **3. sing-box and Xray Configuration Check**
 
-Each server is converted into a sing-box configuration and validated. sing-box does not support the XHTTP transport, so such servers are converted into an Xray-core configuration and validated by Xray instead. Servers that neither engine can run (for example, because of invalid parameters) are excluded. The later checks (URL Test, Speed Test, country detection, ads check) are run by Xray for XHTTP servers and by sing-box for the rest.
+Each server is converted into a sing-box configuration and validated. sing-box does not support the XHTTP transport, so such servers are converted into an Xray-core configuration and validated by Xray instead. Servers that neither engine can run (for example, because of invalid parameters) are excluded. The later checks (URL Test, Speed Test, country detection, traffic tampering check) are run by Xray for XHTTP servers and by sing-box for the rest.
 
 **4. URL Test**
 
@@ -214,27 +213,26 @@ This check is not applied to servers using UDP-based protocols or to servers fro
 
 Before the check from Russian nodes, a filter by IP ranges is applied. In Russia, foreign traffic to whole IP ranges of a number of hosting providers and CDNs is cut off after the first ~16 KB: the connection is established, but data stops flowing. Such servers pass every check from the cloud but do not work. So the autonomous system (ASN) of every server is determined through the free Team Cymru DNS service. Servers from sources that their authors verify from Russia (IgareckVPN, AetrisVPN) count as proven. Other servers are kept only if their /24 subnet or their ASN (at least two proven servers, configurable) appears among the proven ones. If the ASN cannot be determined or there are too few proven servers, the filter is not applied.
 
-**9. Ads and traffic tampering check**
+**9. Traffic tampering check**
 
-Two service pages with known content (the ones browsers use for connectivity checks) are requested over plain HTTP through every server. If the response differs or is redirected, the server modifies traffic (which is how ads are usually injected) and it is marked as insecure (🔓). Then the addresses of Google's ad networks are requested. If they open, the server is marked as "with ads" (📢); if none of them opens while the control request works, it is marked as "ads are blocked" (🚫). If the result is unclear (for example, because of timeouts), ❔ is shown so that every server name has the same number of icons. This is only an approximate indicator: ads inside the services themselves, such as YouTube video ads, are not detected by this check.
+Two service pages with known content (the ones browsers use for connectivity checks) are requested over plain HTTP through every server. If the response differs or is redirected, the server modifies traffic (which is how ads are usually injected) and it is marked as insecure (🔓).
 
 **10. Publishing**
 
-Servers are renamed to the "🇩🇪|🌩️|⌛|🔒|📢 XinZinVPN" format. Servers are grouped by country (alphabetically by country code) and sorted within each country: best quality first, then new (🆕), then secure (🔒), then without ads, then faster ones. The client (for example, Throne) can still do its own ping sorting.
+Servers are renamed to the "🇩🇪|🌩️|🆗|🔒 XinZinVPN" format. Servers are grouped by country (alphabetically by country code) and sorted within each country: best quality first, then new (🆕), then secure (🔒), then faster ones. The client (for example, Throne) can still do its own ping sorting.
 
 Icons in the name:
 
 - 🇩🇪 flag: the country of the server's exit (if the country could not be determined, another icon is shown instead of a flag).
 - Quality, based on the download speed and response time measured during the checks, judged as a free server: ☁️ basic, 🌧️ decent, 🌩️ good, ⛈️ best.
-- Age: 🆕 the server has been in the subscription for less than a day; ⌛ a day or more.
+- Age: 🆕 the server has been in the subscription for less than a day; 🆗 a day or more.
 - Security: 🔒 traffic is protected by TLS or Reality; 🔓 there is no TLS encryption, certificate verification is disabled, or the server modifies page content (clients such as Throne mark these servers as insecure).
-- Ads (the last icon): 📢 ad network addresses open; 🚫 the server blocks them. ❔ it could not be determined.
 
 There is no limit on the number of servers: every server that passes the checks is published, even if there are fewer than last time. If the new list turns out to be completely empty (for example, all sources were unreachable), it is not published and the previous version is kept.
 
 Service information (title, links and an announcement with the number of servers and countries) is added at the top of the subscription. It is displayed by clients that support such information, for example Throne.
 
-**Cache and time limit.** Country and ASN detection results are kept for 24 hours and the ads check result for 12 hours (file `cache/node_info.json`), so every hour mostly only new servers are checked again. To make sure a run fits into the GitHub Actions limit (60 minutes), the check from Russian nodes and the ads check get only the time left in the overall run budget (50 minutes): if time is short, the check from Russia is shortened or skipped, and servers without an ads check get ❔. The subscription is published in any case. The XHTTP transport is published only for VLESS servers, because clients (for example, Throne) do not support it for other protocols.
+**Cache and time limit.** Country and ASN detection results are kept for 24 hours and the tampering check result for 12 hours (file `cache/node_info.json`), so every hour mostly only new servers are checked again. To make sure a run fits into the GitHub Actions limit (60 minutes), the check from Russian nodes and the tampering check get only the time left in the overall run budget (50 minutes): if time is short, the check from Russia is shortened or skipped. The subscription is published in any case. The XHTTP transport is published only for VLESS servers, because clients (for example, Throne) do not support it for other protocols.
 
 ### How to use the subscription
 
@@ -363,20 +361,20 @@ This code was written by an AI because I don't know Python and am generally not 
 
 **۹. انتشار**
 
-نام سرورها به قالب «🇩🇪|🌩️|🔒|⌛ XinZinVPN» تغییر می‌کند. سرورها بر اساس کشور (به ترتیب الفبایی کد کشور) گروه‌بندی می‌شوند و در هر کشور مرتب می‌شوند: ابتدا بهترین کیفیت، سپس جدیدها (🆕)، سپس امن‌ها (🔒) و بعد سریع‌ترها. کلاینت (مثلاً Throne) همچنان می‌تواند پینگ را مرتب کند.
+نام سرورها به قالب «🇩🇪|🌩️|🆗|🔒 XinZinVPN» تغییر می‌کند. سرورها بر اساس کشور (به ترتیب الفبایی کد کشور) گروه‌بندی می‌شوند و در هر کشور مرتب می‌شوند: ابتدا بهترین کیفیت، سپس جدیدها (🆕)، سپس امن‌ها (🔒) و بعد سریع‌ترها. کلاینت (مثلاً Throne) همچنان می‌تواند پینگ را مرتب کند.
 
 نمادهای نام سرور:
 
 - 🇩🇪 پرچم: کشور خروجی سرور (اگر کشور مشخص نشود، به‌جای پرچم نماد دیگری نمایش داده می‌شود).
 - کیفیت بر اساس سرعت دانلود و زمان پاسخ اندازه‌گیری‌شده در بررسی‌ها، با در نظر گرفتن رایگان بودن سرور: ☁️ معمولی، 🌧️ نسبتاً خوب، 🌩️ خوب، ⛈️ بهترین.
 - امنیت: 🔒 ترافیک با TLS یا Reality محافظت می‌شود؛ 🔓 رمزنگاری TLS وجود ندارد یا بررسی گواهی غیرفعال است (کلاینت‌هایی مانند Throne این سرورها را ناامن علامت‌گذاری می‌کنند).
-- سن: 🆕 سرور کمتر از یک روز در اشتراک بوده است؛ ⌛ یک روز یا بیشتر.
+- سن: 🆕 سرور کمتر از یک روز در اشتراک بوده است؛ 🆗 یک روز یا بیشتر.
 
 محدودیتی برای تعداد سرورها وجود ندارد: همه سرورهایی که از بررسی‌ها عبور کنند منتشر می‌شوند، حتی اگر کمتر از دفعه قبل باشند. اگر فهرست جدید کاملاً خالی باشد (مثلاً همه منابع در دسترس نباشند)، منتشر نمی‌شود و نسخه قبلی باقی می‌ماند.
 
 اطلاعات سرویس (عنوان، لینک‌ها و یک اعلان شامل تعداد سرورها و کشورها) در ابتدای اشتراک اضافه می‌شود. این اطلاعات در کلاینت‌هایی که از آن پشتیبانی می‌کنند، مانند Throne، نمایش داده می‌شود.
 
-**حافظه نهان و محدودیت زمان.** نتیجه تشخیص کشور و ASN به مدت ۲۴ ساعت و نتیجه بررسی تبلیغات به مدت ۱۲ ساعت نگهداری می‌شود (فایل `cache/node_info.json`)، بنابراین هر ساعت عمدتاً فقط سرورهای جدید دوباره بررسی می‌شوند. برای اینکه اجرا حتماً در محدودیت GitHub Actions (۶۰ دقیقه) بگنجد، بررسی از گره‌های روسیه و بررسی تبلیغات فقط از زمان باقی‌مانده بودجه کلی اجرا (۵۰ دقیقه) استفاده می‌کنند: اگر زمان کم باشد، بررسی از روسیه کوتاه یا رد می‌شود و سرورهای بدون بررسی تبلیغات ❔ می‌گیرند. اشتراک در هر حال منتشر می‌شود. ترنسپورت XHTTP فقط برای سرورهای VLESS منتشر می‌شود، زیرا کلاینت‌ها (مثلاً Throne) آن را برای پروتکل‌های دیگر پشتیبانی نمی‌کنند.
+**حافظه نهان و محدودیت زمان.** نتیجه تشخیص کشور و ASN به مدت ۲۴ ساعت و نتیجه بررسی دستکاری ترافیک به مدت ۱۲ ساعت نگهداری می‌شود (فایل `cache/node_info.json`)، بنابراین هر ساعت عمدتاً فقط سرورهای جدید دوباره بررسی می‌شوند. برای اینکه اجرا حتماً در محدودیت GitHub Actions (۶۰ دقیقه) بگنجد، بررسی از گره‌های روسیه و بررسی دستکاری ترافیک فقط از زمان باقی‌مانده بودجه کلی اجرا (۵۰ دقیقه) استفاده می‌کنند: اگر زمان کم باشد، بررسی از روسیه کوتاه یا رد می‌شود. اشتراک در هر حال منتشر می‌شود. ترنسپورت XHTTP فقط برای سرورهای VLESS منتشر می‌شود، زیرا کلاینت‌ها (مثلاً Throne) آن را برای پروتکل‌های دیگر پشتیبانی نمی‌کنند.
 
 ### چگونه از اشتراک استفاده کنیم؟
 
@@ -507,20 +505,20 @@ Rusya düğümlerinden yapılan kontrolden önce IP aralıklarına göre bir fil
 
 **9. Yayınlama**
 
-Sunucular "🇩🇪|🌩️|🔒|⌛ XinZinVPN" biçiminde yeniden adlandırılır. Sunucular ülkeye göre (ülke kodunun alfabetik sırasına göre) gruplanır ve her ülkenin içinde şöyle sıralanır: önce en iyi kalite, sonra yeniler (🆕), sonra güvenli olanlar (🔒), sonra daha hızlı olanlar. İstemci (örneğin Throne) isterse kendi ping sıralamasını yapabilir.
+Sunucular "🇩🇪|🌩️|🆗|🔒 XinZinVPN" biçiminde yeniden adlandırılır. Sunucular ülkeye göre (ülke kodunun alfabetik sırasına göre) gruplanır ve her ülkenin içinde şöyle sıralanır: önce en iyi kalite, sonra yeniler (🆕), sonra güvenli olanlar (🔒), sonra daha hızlı olanlar. İstemci (örneğin Throne) isterse kendi ping sıralamasını yapabilir.
 
 Adın içindeki simgeler:
 
 - 🇩🇪 bayrak: sunucunun çıkış ülkesi (ülke belirlenemezse bayrak yerine başka bir simge gösterilir).
 - Kalite, kontroller sırasında ölçülen indirme hızına ve yanıt süresine göre, ücretsiz bir sunucu olduğu göz önünde bulundurularak: ☁️ sıradan, 🌧️ fena değil, 🌩️ iyi, ⛈️ en iyi.
 - Güvenlik: 🔒 trafik TLS veya Reality ile korunur; 🔓 TLS şifrelemesi yoktur veya sertifika doğrulaması kapalıdır (Throne gibi istemciler bu sunucuları güvensiz olarak işaretler).
-- Yaş: 🆕 sunucu abonelikte bir günden kısa süredir bulunuyor; ⌛ bir gün veya daha uzun.
+- Yaş: 🆕 sunucu abonelikte bir günden kısa süredir bulunuyor; 🆗 bir gün veya daha uzun.
 
 Sunucu sayısına sınır yoktur: kontrolleri geçen tüm sunucular, önceki seferden az olsalar bile yayınlanır. Yeni liste tamamen boş çıkarsa (örneğin tüm kaynaklara erişilemediyse) yayınlanmaz ve önceki sürüm korunur.
 
 Aboneliğin başına hizmet bilgileri (başlık, bağlantılar ve sunucu ile ülke sayısını içeren bir duyuru) eklenir. Bu bilgiler, bunu destekleyen istemcilerde (örneğin Throne) görüntülenir.
 
-**Önbellek ve süre sınırı.** Ülke ve ASN tespit sonuçları 24 saat, reklam kontrolü sonucu 12 saat saklanır (`cache/node_info.json` dosyası); böylece her saat çoğunlukla yalnızca yeni sunucular yeniden kontrol edilir. Çalışmanın GitHub Actions sınırına (60 dakika) kesin olarak sığması için Rusya düğümlerinden yapılan kontrol ve reklam kontrolü yalnızca toplam çalışma bütçesinden (50 dakika) kalan süreyi kullanır: süre azsa Rusya kontrolü kısaltılır veya atlanır, reklam kontrolü yapılmayan sunuculara ❔ konur. Abonelik her durumda yayınlanır. XHTTP aktarımı yalnızca VLESS sunucuları için yayınlanır, çünkü istemciler (örneğin Throne) bunu diğer protokoller için desteklemez.
+**Önbellek ve süre sınırı.** Ülke ve ASN tespit sonuçları 24 saat, trafik müdahalesi kontrolü sonucu 12 saat saklanır (`cache/node_info.json` dosyası); böylece her saat çoğunlukla yalnızca yeni sunucular yeniden kontrol edilir. Çalışmanın GitHub Actions sınırına (60 dakika) kesin olarak sığması için Rusya düğümlerinden yapılan kontrol ve trafik müdahalesi kontrolü yalnızca toplam çalışma bütçesinden (50 dakika) kalan süreyi kullanır: süre azsa Rusya kontrolü kısaltılır veya atlanır. Abonelik her durumda yayınlanır. XHTTP aktarımı yalnızca VLESS sunucuları için yayınlanır, çünkü istemciler (örneğin Throne) bunu diğer protokoller için desteklemez.
 
 ### Abonelik nasıl kullanılır?
 
@@ -651,20 +649,20 @@ Bu kod, Python bilmediğim ve genel olarak GitHub konusunda deneyimim olmadığ�
 
 **9. 发布**
 
-服务器会被重命名为“🇩🇪|🌩️|🔒|⌛ XinZinVPN”的格式。服务器按国家分组（按国家代码字母顺序），每个国家内部依次排序：质量最好的优先，然后是新服务器（🆕），然后是安全的（🔒），然后是速度更快的。客户端（例如 Throne）仍可自行按延迟排序。
+服务器会被重命名为“🇩🇪|🌩️|🆗|🔒 XinZinVPN”的格式。服务器按国家分组（按国家代码字母顺序），每个国家内部依次排序：质量最好的优先，然后是新服务器（🆕），然后是安全的（🔒），然后是速度更快的。客户端（例如 Throne）仍可自行按延迟排序。
 
 名称中的图标：
 
 - 🇩🇪 旗帜：服务器出口所在的国家（无法确定国家时，会显示其他图标代替旗帜）。
 - 质量：根据检测时测得的下载速度和响应时间，并按免费服务器的标准评定：☁️ 一般，🌧️ 不错，🌩️ 良好，⛈️ 最佳。
 - 安全性：🔒 流量由 TLS 或 Reality 保护；🔓 没有 TLS 加密或已关闭证书验证（Throne 等客户端会将这类服务器标记为不安全）。
-- 时间：🆕 服务器在订阅中不足一天；⌛ 一天或更久。
+- 时间：🆕 服务器在订阅中不足一天；🆗 一天或更久。
 
 服务器数量没有限制：所有通过检查的服务器都会发布，即使比上次少。如果新列表完全为空（例如所有来源都无法访问），则不会发布，并保留上一个版本。
 
 订阅开头会添加服务信息（名称、链接，以及包含服务器和国家数量的公告）。支持此类信息的客户端（例如 Throne）会显示这些内容。
 
-**缓存与时间限制。** 国家和 ASN 的识别结果保留 24 小时，广告检测结果保留 12 小时（文件 `cache/node_info.json`），因此每小时主要只重新检测新服务器。为确保一次运行不超过 GitHub Actions 的限制（60 分钟），来自俄罗斯节点的检测和广告检测只使用整体运行预算（50 分钟）中剩余的时间：时间不足时，俄罗斯节点检测会缩短或跳过，未完成广告检测的服务器会标记为 ❔。订阅在任何情况下都会发布。XHTTP 传输仅对 VLESS 服务器发布，因为客户端（例如 Throne）对其他协议不支持该传输。
+**缓存与时间限制。** 国家和 ASN 的识别结果保留 24 小时，流量篡改检测结果保留 12 小时（文件 `cache/node_info.json`），因此每小时主要只重新检测新服务器。为确保一次运行不超过 GitHub Actions 的限制（60 分钟），来自俄罗斯节点的检测和流量篡改检测只使用整体运行预算（50 分钟）中剩余的时间：时间不足时，俄罗斯节点检测会缩短或跳过。订阅在任何情况下都会发布。XHTTP 传输仅对 VLESS 服务器发布，因为客户端（例如 Throne）对其他协议不支持该传输。
 
 ### 如何使用订阅？
 
