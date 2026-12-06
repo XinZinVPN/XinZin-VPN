@@ -20,7 +20,7 @@ from singbox import filter_valid
 from check_url import check_url
 from geo import detect_countries
 from check_speed import check_speed
-from ads import check_ads_and_tamper
+from tamper import check_tampering
 from infocache import load_info, get_fresh, put, save_info
 
 import sys
@@ -254,35 +254,32 @@ def main():
         print(f"  {count} x {reason}")
     note("After Russia probe", len(passed))
     time_left = settings["run_limit_seconds"] - (time.time() - run_started)
-    if settings.get("ads_check_enabled") and time_left >= settings["ads_min_seconds"]:
+    if settings.get("tamper_check_enabled") and time_left >= settings["tamper_min_seconds"]:
         started = time.time()
-        section("Ads and tampering check")
+        section("Traffic tampering check")
         kept_ids = {id(node) for node in passed}
         final_pairs = [(node, outbound) for node, outbound in passed_pairs if id(node) in kept_ids]
         to_check = []
         for node, outbound in final_pairs:
-            hit = get_fresh(info, node, "ads", settings["cache_ads_hours"])
+            hit = get_fresh(info, node, "tamper", settings["cache_tamper_hours"])
             if hit:
-                node["ads"] = hit[0]
-                node["tampered"] = bool(hit[1])
+                node["tampered"] = bool(hit[0])
             else:
                 to_check.append((node, outbound))
         deadline = run_started + settings["run_limit_seconds"] - 120
-        ads_stats = check_ads_and_tamper(to_check, settings["url_test_batch_size"], settings["ads_timeout_seconds"], deadline)
+        tamper_stats = check_tampering(to_check, settings["url_test_batch_size"], settings["tamper_timeout_seconds"], deadline)
         for node, _ in to_check:
-            if node.get("ads"):
-                put(info, node, "ads", [node["ads"], bool(node.get("tampered"))])
+            if node.get("tamper") is not None:
+                put(info, node, "tamper", [bool(node["tamper"])])
         save_info(info_path, info)
         print(f"time: {round(time.time() - started)} s, from cache: {len(final_pairs) - len(to_check)}, checked now: {len(to_check)}")
-        for reason, count in sorted(ads_stats.items()):
+        for reason, count in sorted(tamper_stats.items()):
             print(f"  {count} x {reason}")
-        note("Ads shown (📢)", sum(1 for node in passed if node.get("ads") == "ads"))
-        note("Ads filtered (🚫)", sum(1 for node in passed if node.get("ads") == "filtered"))
         note("Traffic modified (🔓)", sum(1 for node in passed if node.get("tampered")))
-    elif settings.get("ads_check_enabled"):
-        section("Ads and tampering check")
+    elif settings.get("tamper_check_enabled"):
+        section("Traffic tampering check")
         print(f"skipped: only {round(time_left)} s left of the run limit")
-        note("Ads check", "skipped, not enough time")
+        note("Tampering check", "skipped, not enough time")
     ages = mark_new(passed, ROOT / "cache" / "first_seen.json", settings["new_hours"], settings["age_grace_hours"])
     quality_counts = Counter(quality_icon(node, settings["quality_speed_mbps"], settings["quality_latency_seconds"]) for node in passed)
     section("Quality and age")
