@@ -23,11 +23,11 @@ ru_asn_filter_enabled: true
 ru_asn_min_proven: 2
 ru_asn_min_evidence: 10
 asn_lookup_parallel: 20
-ads_check_enabled: true
-ads_timeout_seconds: 5
+tamper_check_enabled: true
+tamper_timeout_seconds: 5
 run_limit_seconds: 3000
 run_reserve_seconds: 300
-ads_min_seconds: 180
+tamper_min_seconds: 180
 cache_country_hours: 24
 cache_asn_hours: 24
-cache_ads_hours: 12
+cache_tamper_hours: 12
