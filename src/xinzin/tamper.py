@@ -1,4 +1,3 @@
-import socket
 import time
 import urllib.error
 import urllib.request
@@ -8,17 +7,9 @@ from concurrent.futures import ThreadPoolExecutor
 from runner import BASE_PORT, ProxyBatch, make_batches
 from log import crossed
 
-AD_ICONS = {"ads": "📢", "filtered": "🚫", None: "❔"}
-AD_RANK = {"filtered": 0, None: 1, "ads": 2}
 PLAIN_CHECKS = [
     ("http://detectportal.firefox.com/success.txt", 200, b"success"),
     ("http://connectivitycheck.gstatic.com/generate_204", 204, b""),
-]
-CONTROL_URL = "https://www.gstatic.com/generate_204"
-AD_PROBES = [
-    ("https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js", 2000),
-    ("https://static.doubleclick.net/instream/ad_status.js", 10),
-    ("https://securepubads.g.doubleclick.net/tag/js/gpt.js", 2000),
 ]
 
 
@@ -33,11 +24,6 @@ def fetch(port, url, timeout):
     request = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0", "Accept-Encoding": "identity", "Cache-Control": "no-cache"})
     with opener.open(request, timeout=timeout) as response:
         return response.status, response.read(20000)
-
-
-def is_timeout(error):
-    reason = getattr(error, "reason", error)
-    return isinstance(reason, (socket.timeout, TimeoutError))
 
 
 def check_tamper(port, timeout):
@@ -61,47 +47,16 @@ def check_tamper(port, timeout):
     return tampered
 
 
-def check_ads(port, timeout):
-    try:
-        status, _ = fetch(port, CONTROL_URL, timeout)
-    except urllib.error.HTTPError as error:
-        status = error.code
-    except Exception:
-        return None
-    if status != 204:
-        return None
-    passed = 0
-    timeouts = 0
-    for url, min_bytes in AD_PROBES:
-        try:
-            status, body = fetch(port, url, timeout)
-        except Exception as error:
-            if is_timeout(error):
-                timeouts += 1
-            continue
-        if status == 200 and len(body) >= min_bytes:
-            passed += 1
-    if passed >= 2:
-        return "ads"
-    if passed == 0 and timeouts == 0:
-        return "filtered"
-    return None
-
-
-def probe_node(port, timeout):
-    return {"tampered": check_tamper(port, timeout), "ads": check_ads(port, timeout)}
-
-
 def run_batch(batch, timeout):
     with ProxyBatch(batch) as proxies:
         if not proxies.ready:
-            return [{"tampered": None, "ads": None} for _ in batch]
+            return [None for _ in batch]
         with ThreadPoolExecutor(max_workers=len(batch)) as pool:
-            futures = [pool.submit(probe_node, BASE_PORT + index, timeout) for index in range(len(batch))]
+            futures = [pool.submit(check_tamper, BASE_PORT + index, timeout) for index in range(len(batch))]
             return [future.result() for future in futures]
 
 
-def check_ads_and_tamper(pairs, batch_size, timeout, deadline=None):
+def check_tampering(pairs, batch_size, timeout, deadline=None):
     stats = Counter()
     batches = make_batches(pairs, batch_size)
     total = len(batches)
@@ -110,13 +65,14 @@ def check_ads_and_tamper(pairs, batch_size, timeout, deadline=None):
             stats["not checked: out of time"] = sum(len(rest) for rest in batches[done - 1:])
             break
         for (node, _), result in zip(batch, run_batch(batch, timeout)):
-            node["tampered"] = result["tampered"] is True
-            node["ads"] = result["ads"]
-            stats["ads: " + str(result["ads"] or "unknown")] += 1
-            if result["tampered"] is None:
+            node["tamper"] = result
+            node["tampered"] = result is True
+            if result is None:
                 stats["tamper: unknown"] += 1
-            elif result["tampered"]:
+            elif result:
                 stats["tamper: modified traffic"] += 1
+            else:
+                stats["tamper: clean"] += 1
         if crossed(done - 1, done, total):
             print("  " + str(done * 100 // total) + "%", flush=True)
     return stats
