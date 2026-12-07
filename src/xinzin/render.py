@@ -39,7 +39,7 @@ def is_safe(node):
 
 def build_name(node, settings):
     quality = quality_icon(node, settings["quality_speed_mbps"], settings["quality_latency_seconds"])
-    age = "🆕" if node.get("is_new") else "🆗"
+    age = "🆕" if node.get("is_new") else "🕰️"
     security = "🔒" if is_safe(node) else "🔓"
     return "|".join([flag(node.get("country")), quality, age, security]) + " XinZinVPN"
 
