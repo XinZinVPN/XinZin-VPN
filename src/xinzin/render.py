@@ -60,6 +60,32 @@ def render(nodes, settings):
     return lines
 
 
+def source_label(node):
+    name = node.get("name")
+    return node["source"] + " | " + name if name else node["source"]
+
+
+def render_raw(nodes):
+    lines = []
+    for node in nodes:
+        try:
+            lines.append(rename_link(node["link"], source_label(node)))
+        except Exception:
+            continue
+    return lines
+
+
+def build_simple_header(title, total):
+    updated = datetime.now(timezone.utc).strftime("%H:%M %d/%m/%Y")
+    return [
+        "#profile-title: " + title,
+        "#profile-update-interval: 1",
+        "#support-url: https://github.com/XinZinVPN/XinZin-VPN",
+        "#profile-web-page-url: https://github.com/XinZinVPN/XinZin-VPN",
+        "#announce: " + str(total) + " servers · updated " + updated + " UTC",
+    ]
+
+
 def fit_announce(head, ranked, tail, limit):
     best = head + tail
     for size in range(1, len(ranked) + 1):
