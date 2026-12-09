@@ -81,3 +81,16 @@ def parse_error(link):
     except Exception as error:
         return scheme + ": " + type(error).__name__ + " " + str(error)[:60]
     return scheme + ": rejected by sanitizer"
+
+
+def link_name(link):
+    scheme = link.split("://", 1)[0].lower()
+    try:
+        if scheme == "vmess":
+            name = decode_vmess(link.split("://", 1)[1].split("#", 1)[0]).get("ps")
+            if name:
+                return str(name).strip()
+        fragment = link.split("#", 1)[1] if "#" in link else ""
+        return unquote(fragment).strip()
+    except Exception:
+        return ""
