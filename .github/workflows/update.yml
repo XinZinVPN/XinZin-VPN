@@ -45,7 +45,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add XinZinVPN_Servers.txt
+          git add XinZinVPN_Servers.txt XinZinVPN_RawServers.txt XinZinVPN_TCPServers.txt XinZinVPN_URLServers.txt
           for file in cache/ru_probe.json cache/first_seen.json cache/node_info.json; do
             if [ -f "$file" ]; then git add "$file"; fi
           done
