@@ -5,7 +5,7 @@ from pathlib import Path
 
 import yaml
 
-from parsers import parse_link, parse_error
+from parsers import parse_link, parse_error, link_name
 from sanitize import ALLOWED_SCHEMES, sanitize_link
 from ru_probe import probe_russia
 from asn import filter_by_asn
@@ -25,7 +25,7 @@ from infocache import load_info, get_fresh, put, save_info
 
 import sys
 
-from render import render, build_header
+from render import render, build_header, render_raw, build_simple_header
 from age import mark_new, save_ages
 from quality import quality_icon, QUALITY_ICONS
 from publish import count_published, validate, write_output
@@ -57,6 +57,14 @@ def get_lines(text):
         if line and not line.startswith("#"):
             lines.append(line)
     return lines
+
+
+def write_list(nodes, filename, title):
+    lines = render_raw(nodes)
+    if not lines:
+        return 0
+    write_output(build_simple_header(title, len(lines)) + lines, ROOT, filename)
+    return len(lines)
 
 
 def main():
@@ -111,6 +119,8 @@ def main():
                 continue
             node["link"] = clean
             node["ru_tested"] = bool(source.get("ru_tested"))
+            node["name"] = link_name(line)
+            node["source"] = name
             node["sources"] = {name}
             unique[key] = node
             added += 1
@@ -122,6 +132,7 @@ def main():
     protocols = Counter(node["protocol"] for node in unique.values())
     print(f"=== unique servers: {len(unique)} ===")
     note("Unique servers from sources", len(unique))
+    note("Written XinZinVPN_RawServers.txt", write_list(list(unique.values()), "XinZinVPN_RawServers.txt", "XinZinVPN Raw"))
     print(f"=== by protocol: {dict(protocols)} ===")
     print(f"=== dropped unsupported protocols: {dict(unsupported_protocols)} ===")
     if broken_samples:
@@ -138,6 +149,7 @@ def main():
     print(f"time: {duration} s")
     note("Alive by TCP", len(alive))
     alive_ids = {id(node) for node in alive + skipped}
+    note("Written XinZinVPN_TCPServers.txt", write_list(alive + skipped, "XinZinVPN_TCPServers.txt", "XinZinVPN TCP"))
     built = []
     xray_built = []
     not_converted = Counter()
@@ -192,6 +204,7 @@ def main():
     note("Passed URL test", len(passed))
     note("Passed URL test (Xray)", sum(1 for node in passed if node.get("engine") == "xray"))
     url_ids = {id(node) for node in passed}
+    note("Written XinZinVPN_URLServers.txt", write_list(passed, "XinZinVPN_URLServers.txt", "XinZinVPN URL"))
     for reason, count in reasons.most_common(10):
         print(f"  {count} x {reason}")
     passed_ids = {id(node) for node in passed}
