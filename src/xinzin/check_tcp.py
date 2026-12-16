@@ -15,7 +15,8 @@ def check_one(node, timeout):
 def check_tcp(nodes, timeout, parallel):
     to_check = [node for node in nodes if node["protocol"] not in UDP_PROTOCOLS]
     skipped = [node for node in nodes if node["protocol"] in UDP_PROTOCOLS]
+    endpoints = list(dict.fromkeys((node["address"], node["port"]) for node in to_check))
     with ThreadPoolExecutor(max_workers=parallel) as pool:
-        results = list(pool.map(lambda node: check_one(node, timeout), to_check))
-    alive = [node for node, ok in zip(to_check, results) if ok]
+        results = dict(zip(endpoints, pool.map(lambda endpoint: check_one({"address": endpoint[0], "port": endpoint[1]}, timeout), endpoints)))
+    alive = [node for node in to_check if results[(node["address"], node["port"])]]
     return alive, skipped
