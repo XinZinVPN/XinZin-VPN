@@ -106,6 +106,7 @@ def probe_russia(nodes, cache_path, settings):
     stats["udp or trusted, not probed"] = len(nodes) - len(targets)
     target_ids = {id(node) for node in targets}
     pending = [node for node in targets if now - cache.get(node["address"] + ":" + str(node["port"]), {"ts": 0})["ts"] >= ttl]
+    pending = list({node["address"] + ":" + str(node["port"]): node for node in pending}.values())
     pending.sort(key=lambda node: cache.get(node["address"] + ":" + str(node["port"]), {"ts": 0})["ts"])
     try:
         russian_nodes = get_russian_nodes(settings["ru_probe_nodes"])
