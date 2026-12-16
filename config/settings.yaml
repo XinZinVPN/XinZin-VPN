@@ -25,7 +25,7 @@ ru_asn_min_evidence: 10
 asn_lookup_parallel: 20
 tamper_check_enabled: true
 tamper_timeout_seconds: 5
-run_limit_seconds: 3000
+run_limit_seconds: 10000
 run_reserve_seconds: 300
 tamper_min_seconds: 180
 cache_country_hours: 24
