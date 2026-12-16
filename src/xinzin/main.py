@@ -5,7 +5,7 @@ from pathlib import Path
 
 import yaml
 
-from parsers import parse_link, parse_error, link_name
+from parsers import parse_link, parse_error, link_name, identity_key
 from sanitize import ALLOWED_SCHEMES, sanitize_link
 from ru_probe import probe_russia
 from asn import filter_by_asn
@@ -110,7 +110,7 @@ def main():
                 if len(source_samples) < 3:
                     source_samples.append(line[:90] + "  <- " + reason)
                 continue
-            key = (node["address"], node["port"])
+            key = identity_key(clean)
             if key in unique:
                 duplicates += 1
                 unique[key]["sources"].add(name)
