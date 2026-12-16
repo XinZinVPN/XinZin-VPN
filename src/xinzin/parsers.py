@@ -1,7 +1,7 @@
 import base64
 import json
 import re
-from urllib.parse import unquote, urlsplit
+from urllib.parse import parse_qsl, unquote, urlsplit
 
 VMESS_ALPHABET = re.compile(r"[A-Za-z0-9+/_=-]*")
 
@@ -94,3 +94,17 @@ def link_name(link):
         return unquote(fragment).strip()
     except Exception:
         return ""
+
+
+def identity_key(link):
+    scheme = link.split("://", 1)[0].lower()
+    if scheme == "hy2":
+        scheme = "hysteria2"
+    body = link.split("://", 1)[1].split("#", 1)[0]
+    if scheme == "vmess":
+        data = decode_vmess(body)
+        data.pop("ps", None)
+        return scheme + "://" + json.dumps(data, sort_keys=True, ensure_ascii=False, separators=(",", ":"))
+    head, _, query = body.partition("?")
+    pairs = sorted(parse_qsl(query, keep_blank_values=True))
+    return scheme + "://" + head.lower() + "?" + "&".join(key + "=" + value for key, value in pairs)
