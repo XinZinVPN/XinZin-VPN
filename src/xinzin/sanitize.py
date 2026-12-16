@@ -141,6 +141,13 @@ def sanitize_vmess(link):
     data = decode_vmess(link.split("://", 1)[1].split("#", 1)[0])
     security = str(data.get("scy") or "auto").strip().lower()
     data["scy"] = security if security in VMESS_SECURITY else "auto"
+    tls = str(data.get("tls") or "").strip().lower()
+    if tls in ("tls", "1", "true"):
+        data["tls"] = "tls"
+    elif tls in ("", "none", "0", "false"):
+        data["tls"] = "none" if tls else ""
+    else:
+        raise ValueError("vmess tls mode " + tls)
     encoded = base64.b64encode(json.dumps(data, ensure_ascii=False, separators=(",", ":")).encode("utf-8")).decode("ascii")
     return "vmess://" + encoded
 
