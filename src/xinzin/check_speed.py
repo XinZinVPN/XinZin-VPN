@@ -3,8 +3,8 @@ import urllib.request
 from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
 
-from runner import BASE_PORT, ProxyBatch, make_batches
-from log import crossed
+import log
+from runner import BASE_PORT, ProxyBatch, engine_of, make_batches
 
 SPEED_URL = "https://speed.cloudflare.com/__down?bytes="
 
@@ -33,23 +33,33 @@ def measure_download(port, size, timeout):
     return round(size * 8 / 1000000 / elapsed, 2), ""
 
 
-def run_batch(batch, size, timeout, parallel):
+def run_batch(batch, size, timeout, parallel, progress):
     with ProxyBatch(batch) as proxies:
         if not proxies.ready:
+            for _ in batch:
+                progress.tick(False)
             return [(0.0, proxies.name + " did not start")] * len(batch)
+
+        def work(index):
+            result = measure_download(BASE_PORT + index, size, timeout)
+            progress.tick(not result[1])
+            node = batch[index][0]
+            log.debug("speed " + node["protocol"] + " " + node["address"] + ":" + str(node["port"]) + " [" + str(node.get("source")) + "] " + (str(result[0]) + " Mbit/s" if not result[1] else result[1]))
+            return result
+
         with ThreadPoolExecutor(max_workers=parallel) as pool:
-            futures = [pool.submit(measure_download, BASE_PORT + index, size, timeout) for index in range(len(batch))]
-            return [future.result() for future in futures]
+            return list(pool.map(work, range(len(batch))))
 
 
-def check_speed(pairs, batch_size, size, timeout, parallel, min_mbps):
+def check_speed(pairs, batch_size, size, timeout, parallel, min_mbps, label="Speed test"):
     passed = []
     reasons = Counter()
     speeds = []
     batches = make_batches(pairs, batch_size)
-    total = len(batches)
-    for done, batch in enumerate(batches, 1):
-        for (node, outbound), (mbps, reason) in zip(batch, run_batch(batch, size, timeout, parallel)):
+    progress = log.Progress(label, len(pairs), "server", "downloaded")
+    for number, batch in enumerate(batches, 1):
+        started = time.time()
+        for (node, outbound), (mbps, reason) in zip(batch, run_batch(batch, size, timeout, parallel, progress)):
             node["speed"] = mbps
             if reason:
                 reasons[("[xray] " if node.get("engine") == "xray" else "") + reason] += 1
@@ -59,6 +69,6 @@ def check_speed(pairs, batch_size, size, timeout, parallel, min_mbps):
                 reasons["below minimum"] += 1
                 continue
             passed.append((node, outbound))
-        if crossed(done - 1, done, total):
-            print("  " + str(done * 100 // total) + "%: passed so far " + str(len(passed)), flush=True)
+        print("  batch " + str(number) + "/" + str(len(batches)) + " (" + engine_of(batch[0][0]) + ", " + log.plural(len(batch), "server") + "): " + str(round(time.time() - started)) + " s, passed the minimum so far " + str(len(passed)), flush=True)
+    progress.finish()
     return passed, reasons, speeds
