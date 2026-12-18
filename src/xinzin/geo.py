@@ -4,7 +4,7 @@ from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
 
 from runner import BASE_PORT, ProxyBatch, make_batches
-from log import crossed
+import log
 
 AGREE = 2
 
@@ -66,13 +66,22 @@ def decide(answers):
     return code
 
 
-def run_batch(batch, timeout):
+def run_batch(batch, timeout, progress):
     with ProxyBatch(batch) as proxies:
         if not proxies.ready:
+            for _ in batch:
+                progress.tick(False)
             return [{} for _ in batch]
+
+        def work(index):
+            answers = lookup_country(BASE_PORT + index, timeout)
+            progress.tick(bool(decide(answers)))
+            node = batch[index][0]
+            log.debug("country " + node["address"] + ":" + str(node["port"]) + " " + str(answers))
+            return answers
+
         with ThreadPoolExecutor(max_workers=len(batch)) as pool:
-            futures = [pool.submit(lookup_country, BASE_PORT + index, timeout) for index in range(len(batch))]
-            return [future.result() for future in futures]
+            return list(pool.map(work, range(len(batch))))
 
 
 def classify(answers):
@@ -89,16 +98,15 @@ def detect_countries(pairs, batch_size, timeout):
     stats = Counter()
     examples = []
     batches = make_batches(pairs, batch_size)
-    total = len(batches)
-    for done, batch in enumerate(batches, 1):
-        for (node, _), answers in zip(batch, run_batch(batch, timeout)):
+    progress = log.Progress("Country detection", len(pairs), "server", "country found")
+    for batch in batches:
+        for (node, _), answers in zip(batch, run_batch(batch, timeout, progress)):
             node["country"] = decide(answers)
             kind = classify(answers)
             stats[kind] += 1
             if kind == "sources disagree" and len(examples) < 15:
                 examples.append(node["address"] + " -> " + str(answers) + " => " + (node["country"] or "unknown"))
-        if crossed(done - 1, done, total):
-            print("  " + str(done * 100 // total) + "%", flush=True)
+    progress.finish()
     for example in examples:
         print("  split: " + example)
     return stats
