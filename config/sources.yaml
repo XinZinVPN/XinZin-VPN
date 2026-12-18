@@ -2,12 +2,15 @@ sources:
   - name: MyAppVPN_VLESS
     url: https://cdn.jsdelivr.net/gh/indelingDanil/MyAppVPN-subs@output/vless.txt
     priority: 1
+    ru_tested: true
   - name: MyAppVPN_REALITY
     url: https://cdn.jsdelivr.net/gh/indelingDanil/MyAppVPN-subs@output/reality.txt
     priority: 1
+    ru_tested: true
   - name: MyAppVPN_Mobile
     url: https://cdn.jsdelivr.net/gh/indelingDanil/MyAppVPN-subs@output/mobile.txt
     priority: 1
+    ru_tested: true
   - name: MyAppVPN_All
     url: https://cdn.jsdelivr.net/gh/indelingDanil/MyAppVPN-subs@output/all.txt
     priority: 1
@@ -66,9 +69,11 @@ sources:
   - name: Luxxuria_SpeedTested
     url: https://raw.githubusercontent.com/luxxuria/harvester/refs/heads/main/speed_tested.txt
     priority: 0
+    ru_tested: true
   - name: Luxxuria_PingTested
     url: https://raw.githubusercontent.com/luxxuria/harvester/refs/heads/main/ping_tested.txt
     priority: 0
+    ru_tested: true
   - name: FlareFeed_Top500
     url: https://raw.githubusercontent.com/svinakraft-maker/FlareFeed/refs/heads/main/public/Top500.txt
     priority: 1
