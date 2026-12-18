@@ -5,7 +5,7 @@ import urllib.request
 from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
 from urllib.parse import quote
-from log import crossed
+import log
 
 API = "https://check-host.net"
 UDP_PROTOCOLS = {"hysteria", "hysteria2", "tuic"}
@@ -85,7 +85,10 @@ def probe_host(address, port, nodes, wait_seconds):
 def load_cache(path):
     try:
         return json.loads(path.read_text(encoding="utf-8"))
-    except Exception:
+    except FileNotFoundError:
+        return {}
+    except Exception as error:
+        log.error("Russia probe", "cannot read " + path.name + ": " + type(error).__name__ + " " + str(error)[:100])
         return {}
 
 
@@ -117,11 +120,13 @@ def probe_russia(nodes, cache_path, settings):
             raise ProbeUnavailable("control host unreachable from probe nodes")
     except ProbeUnavailable as error:
         stats["probe unavailable: " + str(error)] = 1
+        log.error("Russia probe", "check-host.net is unavailable: " + str(error))
         pending = []
         russian_nodes = []
     deadline = now + settings["ru_probe_budget_seconds"]
     failures_in_row = 0
     parallel = settings["ru_probe_parallel"]
+    progress = log.Progress("Russia probe", len(pending), "server", "probed")
 
     def work(node):
         return probe_host(node["address"], node["port"], russian_nodes, settings["ru_probe_wait_seconds"])
@@ -129,6 +134,7 @@ def probe_russia(nodes, cache_path, settings):
     for start in range(0, len(pending), parallel * 4):
         if time.time() > deadline or failures_in_row >= 8:
             stats["not probed in this run"] = len(pending) - start
+            log.warn("Russia probe", "stopped early: " + ("time budget used" if time.time() > deadline else "8 errors in a row") + ", " + str(len(pending) - start) + " servers not probed")
             break
         chunk = pending[start:start + parallel * 4]
         with ThreadPoolExecutor(max_workers=parallel) as pool:
@@ -137,19 +143,23 @@ def probe_russia(nodes, cache_path, settings):
                 key = node["address"] + ":" + str(node["port"])
                 try:
                     answered, reachable = future.result()
-                except ProbeUnavailable:
+                except ProbeUnavailable as error:
                     failures_in_row += 1
                     stats["probe error"] += 1
+                    log.error("Russia probe", "request for " + key + " failed: " + str(error))
+                    progress.tick(False)
                     continue
                 failures_in_row = 0
                 if answered < 2:
                     stats["too few answers"] += 1
+                    progress.tick(False)
+                    log.debug("ru probe " + key + " too few answers (" + str(answered) + ")")
                     continue
                 cache[key] = {"ok": reachable > 0, "ts": time.time()}
                 stats["probed now"] += 1
-        done = min(start + len(chunk), len(pending))
-        if crossed(start, done, len(pending)):
-            print("  probed " + str(done) + " of " + str(len(pending)), flush=True)
+                progress.tick(True)
+                log.debug("ru probe " + key + " answered " + str(answered) + ", reachable " + str(reachable))
+    progress.finish()
     kept = []
     for node in nodes:
         entry = cache.get(node["address"] + ":" + str(node["port"]))
