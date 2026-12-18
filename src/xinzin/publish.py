@@ -1,12 +1,15 @@
 import urllib.request
 
+import log
+
 
 def count_published(url):
     try:
         request = urllib.request.Request(url, headers={"User-Agent": "XinZinVPN"})
         with urllib.request.urlopen(request, timeout=30) as response:
             text = response.read().decode("utf-8", errors="replace")
-    except Exception:
+    except Exception as error:
+        log.error("publish", "cannot download the previous published list: " + type(error).__name__ + " " + str(error)[:100])
         return None
     return len([line for line in text.splitlines() if "://" in line and not line.startswith("#")])
 
