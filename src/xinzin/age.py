@@ -1,6 +1,8 @@
 import json
 import time
 
+import log
+
 
 def node_key(node):
     return node["address"] + ":" + str(node["port"])
@@ -9,7 +11,10 @@ def node_key(node):
 def load_ages(path):
     try:
         return json.loads(path.read_text(encoding="utf-8"))
-    except Exception:
+    except FileNotFoundError:
+        return {}
+    except Exception as error:
+        log.error("cache", "cannot read " + path.name + ": " + type(error).__name__ + " " + str(error)[:100])
         return {}
 
 
