@@ -152,6 +152,31 @@ def sanitize_vmess(link):
     return "vmess://" + encoded
 
 
+def sanitize_ss(link):
+    rest = link.split("://", 1)[1].split("#", 1)[0]
+    main, _, query = rest.partition("?")
+    if "plugin=" in query:
+        raise ValueError("ss plugin")
+    main = unquote(main).strip().rstrip("/")
+    if "@" not in main:
+        main = base64.b64decode(fix_b64(main)).decode("utf-8")
+    userinfo, hostport = main.rsplit("@", 1)
+    if ":" not in userinfo:
+        userinfo = base64.b64decode(fix_b64(userinfo)).decode("utf-8")
+    method, password = userinfo.split(":", 1)
+    host, _, port = hostport.strip().rpartition(":")
+    method = method.strip()
+    if not method or not password or not host or not 0 < int(port) < 65536:
+        raise ValueError("ss incomplete")
+    encoded = base64.urlsafe_b64encode((method + ":" + password).encode("utf-8")).decode("ascii").rstrip("=")
+    return "ss://" + encoded + "@" + host.lower() + ":" + str(int(port))
+
+
+def fix_b64(text):
+    text = text.replace("-", "+").replace("_", "/")
+    return text + "=" * (-len(text) % 4)
+
+
 def sanitize_link(link):
     scheme = link.split("://", 1)[0].lower()
     if scheme == "hy2":
@@ -167,6 +192,8 @@ def sanitize_link(link):
             return sanitize_tuic(link)
         if scheme == "vmess":
             return sanitize_vmess(link)
+        if scheme == "ss":
+            return sanitize_ss(link)
         return link.split("#", 1)[0]
     except Exception:
         return None
