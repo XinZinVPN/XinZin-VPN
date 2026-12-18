@@ -9,15 +9,18 @@ from parsers import parse_link, parse_error, link_name, identity_key
 from sanitize import ALLOWED_SCHEMES, sanitize_link
 from ru_probe import probe_russia
 from asn import filter_by_asn
+import log
 from log import section, end_sections, note, write_summary
 
 import time
 
-from check_tcp import check_tcp
+from check_tcp import check_tcp, UDP_PROTOCOLS
 from outbounds import build_outbound, XrayOnly
 from xray import build_xray_outbound, filter_valid_xray
 from singbox import filter_valid
 from check_url import check_url
+from runner import VantageDown
+from vantage import find_vantage, tcp_via_vantage, verify_chain_config
 from geo import detect_countries
 from check_speed import check_speed
 from tamper import check_tampering
@@ -59,6 +62,22 @@ def get_lines(text):
     return lines
 
 
+def parse_nodes(text, source_name):
+    nodes = []
+    for line in get_lines(decode_if_base64(text)):
+        node = parse_link(line)
+        if node is None or node["protocol"] not in ALLOWED_SCHEMES:
+            continue
+        clean = sanitize_link(line)
+        if clean is None:
+            continue
+        node["link"] = clean
+        node["name"] = link_name(line)
+        node["source"] = source_name
+        nodes.append(node)
+    return nodes
+
+
 def write_list(nodes, filename, title):
     lines = render_raw(nodes)
     if not lines:
@@ -82,6 +101,7 @@ def main():
             text = decode_if_base64(download(source["url"]))
         except Exception as error:
             print(f"[FAIL] {name}: {error}")
+            log.error("sources", name + ": " + type(error).__name__ + " " + str(error)[:100])
             continue
         lines = get_lines(text)
         added = 0
@@ -140,16 +160,39 @@ def main():
         for sample in broken_samples:
             print(sample)
     settings = yaml.safe_load((ROOT / "config" / "settings.yaml").read_text(encoding="utf-8"))
+    log.set_debug(settings.get("debug_servers"))
+    vantage = None
+    section("Russian servers (test vantage)")
+    if settings.get("ru_vantage_enabled"):
+        started = time.time()
+        try:
+            ru_nodes = parse_nodes(download(settings["ru_vantage_url"]), "RU")
+            print(f"downloaded Russian list: {len(ru_nodes)} servers")
+            vantage, vantage_stats = find_vantage(ru_nodes, settings)
+            for reason, count in vantage_stats.items():
+                print(f"  {count} x {reason}")
+        except Exception:
+            log.error_traceback("Russian servers")
+        if vantage is None:
+            print("no good Russian server found: all checks run from the GitHub runner (US mode)")
+            note("Test mode", "US (no good Russian server)")
+        else:
+            best = vantage.current()
+            print(f"vantage: {vantage.name()}, {best['speed']} Mbit/s, {best['latency']} s; spare servers: {len(vantage.entries) - 1}")
+            note("Test mode", "Russia (TCP and URL through " + vantage.name() + ")")
+        print(f"time: {round(time.time() - started)} s")
+    else:
+        print("disabled in settings: all checks run from the GitHub runner (US mode)")
+        note("Test mode", "US (disabled in settings)")
     started = time.time()
+    section("TCP check")
     alive, skipped = check_tcp(list(unique.values()), settings["tcp_timeout_seconds"], settings["tcp_parallel"])
     duration = round(time.time() - started)
-    section("TCP check")
     print(f"checked: {len(unique) - len(skipped)}, alive: {len(alive)}, dead: {len(unique) - len(skipped) - len(alive)}, skipped (UDP protocols): {len(skipped)}")
     print(f"alive by protocol: {dict(Counter(node['protocol'] for node in alive))}")
     print(f"time: {duration} s")
-    note("Alive by TCP", len(alive))
-    alive_ids = {id(node) for node in alive + skipped}
-    note("Written XinZinVPN_TCPServers.txt", write_list(alive + skipped, "XinZinVPN_TCPServers.txt", "XinZinVPN TCP"))
+    note("Alive by TCP (from the runner)", len(alive))
+    ru_alive_ids = None
     built = []
     xray_built = []
     not_converted = Counter()
@@ -195,9 +238,60 @@ def main():
         node = xray_node_by_tag[outbound["tag"]]
         node["engine"] = "xray"
         pairs.append((node, outbound))
+    all_pairs = pairs
+    if vantage is not None:
+        ok, message = verify_chain_config(vantage, [outbound for _, outbound in pairs])
+        if not ok:
+            log.error("Russian servers", "sing-box rejected the chain config: " + message[:200])
+            vantage = None
+            note("Test mode", "US (chain config rejected by sing-box)")
+    if vantage is not None:
+        started = time.time()
+        section("TCP check through the Russian server")
+        try:
+            ru_alive, _, ru_stats = tcp_via_vantage([node for node, _ in pairs], vantage, settings)
+            ru_alive_ids = {id(node) for node in ru_alive}
+            for reason, count in ru_stats.items():
+                print(f"  {count} x {reason}")
+            print(f"reachable from the runner but not from Russia: {sum(1 for node, _ in pairs if node['protocol'] not in UDP_PROTOCOLS and id(node) not in ru_alive_ids)}")
+            print(f"time: {round(time.time() - started)} s")
+            note("Alive by TCP (from Russia)", len(ru_alive_ids))
+            pairs = [(node, outbound) for node, outbound in pairs if node["protocol"] in UDP_PROTOCOLS or id(node) in ru_alive_ids]
+        except Exception as error:
+            if not isinstance(error, VantageDown):
+                log.error_traceback("TCP via Russian server")
+            else:
+                log.error("TCP via Russian server", str(error))
+            print("falling back to US mode")
+            vantage = None
+            ru_alive_ids = None
+            note("Test mode", "US (the Russian server failed during the TCP check)")
+    tcp_final = alive + skipped if ru_alive_ids is None else [node for node in alive if id(node) in ru_alive_ids] + skipped
+    alive_ids = {id(node) for node in tcp_final}
+    note("Written XinZinVPN_TCPServers.txt", write_list(tcp_final, "XinZinVPN_TCPServers.txt", "XinZinVPN TCP"))
     started = time.time()
     section("URL test")
-    passed, reasons = check_url(pairs, settings["url_test_batch_size"], settings["url_test_timeout_seconds"], settings["url_test_retries"])
+    passed = None
+    if vantage is not None:
+        try:
+            passed, reasons = check_url(pairs, settings["url_test_batch_size"], settings["url_test_timeout_seconds"], settings["url_test_retries"], vantage, settings["ru_vantage_url_timeout_seconds"], settings["ru_vantage_url_parallel"], "URL test through the Russian server")
+            if len(passed) < settings["ru_vantage_min_pass"]:
+                log.error("URL test", f"only {len(passed)} servers passed through the Russian server (minimum {settings['ru_vantage_min_pass']}): the result is not trusted")
+                passed = None
+        except Exception as error:
+            if not isinstance(error, VantageDown):
+                log.error_traceback("URL test through the Russian server")
+            passed = None
+        if passed is None:
+            print("falling back to US mode: URL test from the runner")
+            vantage = None
+            pairs = all_pairs
+            ru_alive_ids = None
+            alive_ids = {id(node) for node in alive + skipped}
+            note("Test mode", "US (the Russian server result was not trusted)")
+            started = time.time()
+    if passed is None:
+        passed, reasons = check_url(pairs, settings["url_test_batch_size"], settings["url_test_timeout_seconds"], settings["url_test_retries"])
     print(f"tested: {len(pairs)}, passed: {len(passed)}, failed: {len(pairs) - len(passed)}, time: {round(time.time() - started)} s")
     print(f"passed by protocol: {dict(Counter(node['protocol'] for node in passed))}")
     print(f"Xray: tested {len(xray_good)}, passed {sum(1 for node in passed if node.get('engine') == 'xray')}")
@@ -245,27 +339,32 @@ def main():
     passed = [node for node in passed if node.get("country") != "RU"]
     print(f"removed servers with exit in RU: {before - len(passed)}")
     note("After removing RU exit", len(passed))
-    started = time.time()
-    section("ASN filter")
-    before = len(passed)
-    passed, asn_stats = filter_by_asn(passed, settings, info=info)
-    save_info(info_path, info)
-    print(f"time: {round(time.time() - started)} s, removed: {before - len(passed)}")
-    for reason, count in asn_stats.items():
-        print(f"  {count} x {reason}")
-    note("After ASN filter", len(passed))
-    started = time.time()
-    section("Russia probe")
-    before = len(passed)
-    time_left = settings["run_limit_seconds"] - (time.time() - run_started)
-    probe_budget = max(0, min(settings["ru_probe_budget_seconds"], time_left - settings["run_reserve_seconds"]))
-    probe_settings = dict(settings, ru_probe_budget_seconds=probe_budget, ru_probe_enabled=settings["ru_probe_enabled"] and probe_budget >= 60)
-    print(f"time left: {round(time_left)} s, probe budget: {round(probe_budget)} s")
-    passed, probe_stats = probe_russia(passed, ROOT / "cache" / "ru_probe.json", probe_settings)
-    print(f"time: {round(time.time() - started)} s, removed: {before - len(passed)}")
-    for reason, count in probe_stats.items():
-        print(f"  {count} x {reason}")
-    note("After Russia probe", len(passed))
+    if vantage is not None:
+        section("ASN filter and Russia probe")
+        print("skipped: TCP and URL checks were already made through a Russian server")
+        note("ASN filter / Russia probe", "skipped (real test from Russia)")
+    else:
+        started = time.time()
+        section("ASN filter")
+        before = len(passed)
+        passed, asn_stats = filter_by_asn(passed, settings, info=info)
+        save_info(info_path, info)
+        print(f"time: {round(time.time() - started)} s, removed: {before - len(passed)}")
+        for reason, count in asn_stats.items():
+            print(f"  {count} x {reason}")
+        note("After ASN filter", len(passed))
+        started = time.time()
+        section("Russia probe")
+        before = len(passed)
+        time_left = settings["run_limit_seconds"] - (time.time() - run_started)
+        probe_budget = max(0, min(settings["ru_probe_budget_seconds"], time_left - settings["run_reserve_seconds"]))
+        probe_settings = dict(settings, ru_probe_budget_seconds=probe_budget, ru_probe_enabled=settings["ru_probe_enabled"] and probe_budget >= 60)
+        print(f"time left: {round(time_left)} s, probe budget: {round(probe_budget)} s")
+        passed, probe_stats = probe_russia(passed, ROOT / "cache" / "ru_probe.json", probe_settings)
+        print(f"time: {round(time.time() - started)} s, removed: {before - len(passed)}")
+        for reason, count in probe_stats.items():
+            print(f"  {count} x {reason}")
+        note("After Russia probe", len(passed))
     time_left = settings["run_limit_seconds"] - (time.time() - run_started)
     if settings.get("tamper_check_enabled") and time_left >= settings["tamper_min_seconds"]:
         started = time.time()
@@ -330,6 +429,22 @@ def main():
         listed = counts["listed"][name]
         print(f"  {name}: listed {listed} > alive {counts['alive'][name]} > url {counts['url'][name]} > speed {counts['speed'][name]} > published {counts['published'][name]} ({round(counts['published'][name] * 100 / listed)}%), only here {exclusive[name]}")
     note("Run time (min)", round((time.time() - run_started) / 60, 1))
+    note("Runtime errors / warnings", str(len(log.errors)) + " / " + str(len(log.warnings)))
+    if log.errors or log.warnings:
+        section("Runtime errors and warnings")
+        for kind, items in (("ERROR", log.errors), ("WARN", log.warnings)):
+            for (stage, message), count in Counter((stage, message[:200]) for stage, message in items).most_common(40):
+                print(f"{kind} x{count} {stage}: {message}")
     end_sections()
     write_summary()
-main()
+
+
+try:
+    main()
+except SystemExit:
+    raise
+except BaseException:
+    log.error_traceback("main")
+    end_sections()
+    write_summary()
+    raise
