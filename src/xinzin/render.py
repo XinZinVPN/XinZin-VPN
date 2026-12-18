@@ -1,12 +1,20 @@
 import base64
 import json
 from collections import Counter
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from urllib.parse import quote
 
+import log
 from geo import flag
 from outbounds import fix_base64
 from quality import is_secure, quality_icon, quality_tier
+
+
+MSK = timezone(timedelta(hours=3))
+
+
+def moscow_time():
+    return datetime.now(MSK).strftime("%H:%M %d/%m/%Y")
 
 
 def clean_link(link):
@@ -55,8 +63,8 @@ def render(nodes, settings):
     for node in sorted(nodes, key=lambda item: sort_key(item, settings)):
         try:
             lines.append(rename_link(node["link"], build_name(node, settings)))
-        except Exception:
-            continue
+        except Exception as error:
+            log.error("render", "server " + node["address"] + ":" + str(node["port"]) + " [" + str(node.get("source")) + "] dropped: " + type(error).__name__ + " " + str(error)[:80])
     return lines
 
 
@@ -70,19 +78,19 @@ def render_raw(nodes):
     for node in nodes:
         try:
             lines.append(rename_link(node["link"], source_label(node)))
-        except Exception:
-            continue
+        except Exception as error:
+            log.error("render raw", "server " + node["address"] + ":" + str(node["port"]) + " dropped: " + type(error).__name__ + " " + str(error)[:80])
     return lines
 
 
 def build_simple_header(title, total):
-    updated = datetime.now(timezone.utc).strftime("%H:%M %d/%m/%Y")
+    updated = moscow_time()
     return [
         "#profile-title: " + title,
         "#profile-update-interval: 1",
         "#support-url: https://github.com/XinZinVPN/XinZin-VPN",
         "#profile-web-page-url: https://github.com/XinZinVPN/XinZin-VPN",
-        "#announce: " + str(total) + " servers · updated " + updated + " UTC",
+        "#announce: " + str(total) + " servers · updated " + updated + " MSK",
     ]
 
 
@@ -100,8 +108,8 @@ def fit_announce(head, ranked, tail, limit):
 def build_header(nodes, total):
     counts = Counter(node["country"] for node in nodes if node.get("country"))
     ranked = sorted(counts.items(), key=lambda item: (-item[1], item[0]))
-    updated = datetime.now(timezone.utc).strftime("%H:%M %d/%m/%Y")
-    announce = fit_announce(str(total) + " servers · " + str(len(counts)) + " countries", ranked, " · updated " + updated + " UTC", 200)
+    updated = moscow_time()
+    announce = fit_announce(str(total) + " servers · " + str(len(counts)) + " countries", ranked, " · updated " + updated + " MSK", 200)
     return [
         "#profile-title: 🌐XinZinVPN🌐",
         "#profile-update-interval: 1",
