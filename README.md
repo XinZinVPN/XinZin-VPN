@@ -12,70 +12,93 @@ XinZin VPN — это агрегированная VPN-подписка, объ�
 6. Luxxuria
 7. FastNodes
 8. ForceRun
-Подписка обновляется автоматически каждый час. Один цикл обновления занимает около 20–25 минут.
+9. MyAppVPN
+10. RJSXRD
+11. FLAT447
+Подписка обновляется автоматически каждый час. Один цикл обновления занимает около 20–30 минут.
 Как это работает?
 Для обеспечения качества и актуальности списка серверов используется несколько этапов сбора, фильтрации и проверки. Все проверки выполняются автоматически на серверах GitHub Actions.
 
 1. Сбор, нормализация и удаление дубликатов
 
-Серверы собираются из всех источников. Ссылки приводятся к единому виду, совместимому с клиентами: некорректные и неподдерживаемые параметры удаляются. Сохраняются только протоколы VLESS, Trojan, Shadowsocks, VMess, Hysteria2 и TUIC. HTTP и SOCKS не используются: они ненадёжны и плохо подходят для обхода блокировок в России.
+Серверы собираются из всех источников. Ссылки приводятся к единому виду, совместимому с клиентами: некорректные и неподдерживаемые параметры удаляются. Сохраняются только протоколы VLESS, Trojan, Shadowsocks, VMess, Hysteria2 и TUIC. HTTP и SOCKS не используются: они ненадёжны и плохо подходят для обхода блокировок в России. Ссылки Shadowsocks приводятся к стандартному виду (SIP002), мусорные параметры в них отбрасываются, поэтому одна и та же ссылка в разной записи считается одним сервером и клиенты (например, Throne) разбирают её без ошибок.
 
 Дубликаты определяются по паре «адрес + порт»: если один и тот же сервер встречается в нескольких источниках, остаётся первый вариант (порядок определяется приоритетом источников).
 
-2. TCP Ping
+2. Российский сервер как точка проверки
 
-Выполняется проверка TCP-соединения. Она позволяет предварительно оценить доступность серверов и отсеять неработающие или некорректные конфигурации. Серверы на UDP-протоколах (Hysteria2 и TUIC) таким способом проверить нельзя, поэтому они переходят к следующему этапу без этой проверки.
+Скачивается список российских серверов (https://raw.githubusercontent.com/3inker/v2ray-subscription/main/subs/all_ru.txt). Они проходят те же проверки (TCP, URL Test, Speed Test), что и остальные, но напрямую с GitHub. Затем у лучших из них проверяется IP-адрес выхода: сервер принимается, только если не менее двух сервисов геолокации подтверждают страну RU, потому что в списке могут оказаться и нероссийские серверы. Лучший (по скорости и отклику: не менее 2 Мбит/с и отклик не более 3 с) становится точкой проверки, ещё два остаются запасными. Серверы на UDP-протоколах и XHTTP в этой роли не используются.
 
-3. Проверка конфигурации sing-box и Xray
+Если подходящего российского сервера нет, все проверки выполняются как раньше, с серверов GitHub (режим США).
 
-Каждый сервер преобразуется в конфигурацию sing-box и проверяется на корректность. Серверы с транспортом XHTTP sing-box не поддерживает, поэтому они преобразуются в конфигурацию Xray-core и проверяются им. Серверы, которые не может запустить ни один из движков (например, из-за некорректных параметров), исключаются. Дальнейшие проверки (URL Test, Speed Test, определение страны, проверка подмены трафика) для серверов XHTTP выполняет Xray, для остальных sing-box.
+3. TCP Ping
 
-4. URL Test
+Сначала TCP-соединение проверяется с GitHub, так отсеивается заведомо мёртвое. Затем оставшиеся серверы проверяются из России: соединение с каждым сервером пытается установить выбранный российский сервер. Если он получает отказ или сброс соединения, сервер исключается. Если пакеты молча отбрасываются, окончательное решение принимает URL Test. Серверы на UDP-протоколах (Hysteria2 и TUIC) этим способом проверить нельзя, они переходят к следующему этапу.
 
-Через каждый сервер с помощью локального прокси sing-box загружается страница https://www.wikipedia.org/. Сервер проходит проверку, если за отведённое время (5 секунд, с одной повторной попыткой) возвращает корректный ответ с реальным содержимым страницы. В ходе проверки также измеряется время отклика.
+Если российский сервер оказался неисправным или результат выглядит недостоверным (например, почти все серверы «недоступны»), включается запасной российский сервер, а при неудаче режим США.
 
-5. Speed Test
+4. Проверка конфигурации sing-box и Xray
 
-После URL Test выполняется проверка скорости загрузки через сервер с использованием Cloudflare Speed Test: через локальный прокси sing-box загружается 1 МБ данных. По результатам определяется скорость в Mbps (Мбит/с). Серверы, не прошедшие проверку или показавшие скорость ниже установленного минимума (1 Мбит/с), исключаются из итогового списка.
+Каждый сервер преобразуется в конфигурацию sing-box и проверяется на корректность. Серверы с транспортом XHTTP sing-box не поддерживает, поэтому они преобразуются в конфигурацию Xray-core и проверяются им. Серверы, которые не может запустить ни один из движков, исключаются.
+
+5. URL Test
+
+Через каждый сервер загружается страница https://www.wikipedia.org/. Сервер проходит проверку, если за отведённое время возвращает корректный ответ с реальным содержимым страницы (5 секунд и одна повторная попытка; в российском режиме 8 секунд). Также измеряется время отклика.
+
+В российском режиме запрос идёт по цепочке: GitHub, российский сервер, проверяемый сервер, сайт (до 30 запросов одновременно). Сервер проходит проверку, только если он работает при подключении с российского IP, в том числе отсеиваются серверы, на которых трафик обрывается после первых ~16 КБ. Отклик в названии рассчитывается как время цепочки минус время самого российского сервера. Серверы на UDP-протоколах и XHTTP по цепочке не проверяются и тестируются напрямую с GitHub.
+
+Если через российский сервер прошло меньше 10 серверов или он перестал отвечать, а запасные тоже не помогли, этап повторяется в режиме США.
+
+6. Speed Test
+
+Скорость загрузки, страна и подмена трафика проверяются напрямую с GitHub. Через сервер загружается 1 МБ с Cloudflare Speed Test, по результату определяется скорость в Мбит/с. Серверы, не прошедшие проверку или показавшие скорость ниже 1 Мбит/с, исключаются из итогового списка.
 
 Это приблизительная оценка, а не точный замер скорости соединения.
 
-6. Определение местоположения
+7. Определение местоположения
 
 Страна определяется по IP-адресу, с которого сервер выходит в интернет: через сервер запрашиваются до пяти сервисов геолокации (Cloudflare, ip-api.com, ipwho.is, ipinfo.io, ipapi.co), и результаты сопоставляются. Для серверов, работающих через CDN, флаг показывает страну выхода трафика, а не физическое расположение сервера.
 
 Если определить местоположение не удаётся, вместо флага отображается 🇽🇽.
 
-7. Исключение серверов с выходом в России
+8. Исключение серверов с выходом в России
 
 Серверы, у которых выходной IP-адрес находится в России, исключаются из списка.
 
-8. Проверка с российских узлов
+9. Проверка с российских узлов
+
+Эта проверка выполняется только в режиме США. В российском режиме её заменяет реальная проверка через российский сервер (этапы 3 и 5).
 
 Доступность каждого сервера по TCP дополнительно проверяется с нескольких российских узлов сервиса check-host.net. Сервер исключается только в том случае, если он недоступен со всех ответивших узлов (ответить должны не менее двух). Результаты сохраняются на 12 часов.
 
-Эта проверка не применяется к серверам на UDP-протоколах и к серверам из списков IgareckVPN и AetrisVPN, ориентированных на Россию. Если сервис проверки недоступен, этап пропускается и серверы не исключаются.
+Эта проверка не применяется к серверам на UDP-протоколах и к серверам из списков IgareckVPN, AetrisVPN, MyAppVPN и Luxxuria, ориентированных на Россию. Если сервис проверки недоступен, этап пропускается и серверы не исключаются.
 
-Перед проверкой с российских узлов применяется фильтр по диапазонам IP. В России зарубежный трафик к целым диапазонам IP ряда хостингов и CDN обрывается после первых ~16 КБ: соединение устанавливается, но данные перестают идти. Такие серверы проходят все проверки из облака, но не работают. Поэтому у каждого сервера определяется автономная система (ASN) через бесплатный DNS-сервис Team Cymru. Серверы из источников, которые их авторы проверяют из России (IgareckVPN, AetrisVPN), считаются подтверждёнными. Остальные серверы остаются, только если их подсеть /24 или их ASN (не менее двух подтверждённых серверов, значение настраивается) есть среди подтверждённых. Если определить ASN не удалось или подтверждённых серверов слишком мало, фильтр не применяется.
+Перед проверкой с российских узлов применяется фильтр по диапазонам IP. В России зарубежный трафик к целым диапазонам IP ряда хостингов и CDN обрывается после первых ~16 КБ: соединение устанавливается, но данные перестают идти. Такие серверы проходят все проверки из облака, но не работают. Поэтому у каждого сервера определяется автономная система (ASN) через бесплатный DNS-сервис Team Cymru. Серверы из источников, которые их авторы проверяют из России (IgareckVPN, AetrisVPN, MyAppVPN, Luxxuria), считаются подтверждёнными. Остальные серверы остаются, только если их подсеть /24 или их ASN (не менее двух подтверждённых серверов, значение настраивается) есть среди подтверждённых. Если определить ASN не удалось или подтверждённых серверов слишком мало, фильтр не применяется.
 
-9. Проверка подмены трафика
+10. Проверка подмены трафика
 
 Через каждый сервер запрашиваются две служебные страницы по обычному HTTP с заранее известным содержимым (те, что используют браузеры для проверки интернета). Если ответ отличается или идёт перенаправление, сервер подменяет трафик (так обычно внедряют рекламу), и он помечается как небезопасный (🔓).
 
-10. Публикация
+11. Публикация
 
-Серверы переименовываются в формат «🇩🇪|🌩️|🆗|🔒 XinZinVPN». Серверы сгруппированы по странам (по алфавиту кода страны), а внутри страны отсортированы: сначала лучшие по качеству, затем новые (🆕), затем безопасные (🔒), затем более быстрые. Пинг и сортировку по нему при желании выполняет сам клиент (например, Throne).
+Серверы переименовываются в формат «🇩🇪|🌩️|🕰️|🔒 XinZinVPN». Серверы сгруппированы по странам (по алфавиту кода страны), а внутри страны отсортированы: сначала лучшие по качеству, затем новые (🆕), затем безопасные (🔒), затем более быстрые. Пинг и сортировку по нему при желании выполняет сам клиент (например, Throne).
 
 Значки в названии:
 - 🇩🇪 флаг: страна выхода сервера (если страну определить не удалось, показывается другой значок вместо флага).
 - Качество по скорости загрузки и отклику, измеренным при проверке, с поправкой на то, что сервер бесплатный: ☁️ обычный, 🌧️ неплохой, 🌩️ хороший, ⛈️ лучший.
-- Возраст: 🆕 сервер в подписке меньше суток; 🆗 сутки и больше.
+- Возраст: 🆕 сервер в подписке меньше суток; 🕰️ сутки и больше.
 - Безопасность: 🔒 трафик защищён TLS или Reality; 🔓 шифрования TLS нет, отключена проверка сертификата или сервер подменяет содержимое страниц (клиенты вроде Throne помечают такие серверы как небезопасные).
 Ограничений на количество серверов нет: публикуются все серверы, прошедшие проверки, даже если их стало меньше, чем в прошлый раз. Если новый список оказался совсем пустым (например, все источники были недоступны), он не публикуется, и остаётся предыдущая версия.
 
 В начало подписки добавляются служебные данные (название, ссылки и объявление со сводкой по количеству серверов и стран). Они отображаются в клиентах, которые поддерживают такую информацию, например в Throne.
 
-Кэш и лимит времени. Определение страны и ASN сохраняется на 24 часа, а результат проверки подмены трафика на 12 часов (файл cache/node_info.json), поэтому каждый час заново проверяются в основном только новые серверы. Чтобы запуск гарантированно укладывался в лимит GitHub Actions (60 минут), проверка из российских узлов и проверка подмены трафика получают только то время, которое осталось от общего бюджета запуска (50 минут): если времени не хватает, проверка из России сокращается или пропускается. Подписка публикуется в любом случае. Транспорт XHTTP публикуется только для серверов VLESS, потому что для остальных протоколов клиенты (например, Throne) его не поддерживают.
+
+Кроме основной подписки в репозитории публикуются промежуточные списки: XinZinVPN_RawServers.txt (все серверы после удаления дубликатов), XinZinVPN_TCPServers.txt (прошли TCP) и XinZinVPN_URLServers.txt (прошли URL Test).
+
+Время обновления в заголовке подписки указано по Москве (МСК) и означает момент публикации, то есть конец запуска.
+
+Кэш и лимит времени. Определение страны и ASN сохраняется на 24 часа, а результат проверки подмены трафика на 12 часов (файл cache/node_info.json), поэтому каждый час заново проверяются в основном только новые серверы. Общий бюджет запуска составляет около 166 минут (10 000 секунд): проверка из российских узлов и проверка подмены трафика получают только то время, которое осталось от бюджета, а если его не хватает, они сокращаются или пропускаются. Подписка публикуется в любом случае. Транспорт XHTTP публикуется только для серверов VLESS, потому что для остальных протоколов клиенты (например, Throne) его не поддерживают. В журнале запуска (Actions) выводится прогресс по каждому проценту, ошибки времени выполнения собраны в итоговой таблице; при ручном запуске можно включить подробный режим (debug) с результатом по каждому серверу.
+
 Как пользоваться подпиской?
 XinZin VPN — это стандартная подписка в виде списка ссылок (vless://, vmess://, ss:// и т. д.), поддерживаемая клиентами, которые умеют импортировать подписки по URL, включая Throne, NekoBox и HAPP. Работа в Throne проверена, в остальных клиентах подписка должна импортироваться так же, но проверена не везде.
 
@@ -105,7 +128,7 @@ XinZin VPN зависит от сторонних проектов и испол
 
 Серверы могут переставать работать, удаляться или изменяться без предварительного уведомления. Результаты TCP Ping, URL Test и Speed Test также не гарантируют дальнейшую работоспособность сервера или сохранение измеренной скорости.
 
-Все проверки выполняются на серверах GitHub за пределами России, поэтому сервер, успешно прошедший проверки, может не работать у вас, например из-за блокировок со стороны провайдера. Проверка с российских узлов лишь частично снижает этот риск: она проверяет только доступность по TCP и не выявляет блокировку по содержимому трафика (DPI).
+Проверки TCP и URL Test выполняются через российский сервер-посредник, если такой найден, остальные проверки выполняются на серверах GitHub за пределами России. Российский сервер расположен в дата-центре, а не у домашнего интернет-провайдера, поэтому результат ближе к реальности, но не гарантирует работу у вас, например из-за блокировок со стороны вашего провайдера. В режиме США проверка с российских узлов лишь частично снижает этот риск: она проверяет только доступность по TCP и не выявляет блокировку по содержимому трафика (DPI).
 
 Определение географического местоположения серверов может быть неточным. Отображаемые флаги стран не всегда соответствуют фактическому расположению серверов.
 Примечания
@@ -124,6 +147,9 @@ P.S.
 - Luxxuria: https://github.com/luxxuria/harvester
 - FastNodes: https://github.com/rtwo2/FastNodes
 - ForceRun: https://github.com/F0rc3Run/F0rc3Run
+- MyAppVPN: https://github.com/indelingDanil/MyAppVPN-subs
+- RJSXRD: https://github.com/whoahaow/rjsxrd
+- FLAT447: https://github.com/FLAT447/v2ray-lists
 🇬🇧 English (En)
 About the Project
 XinZin VPN is an aggregated VPN subscription that combines servers from several popular public VPN configurations:
@@ -135,70 +161,93 @@ XinZin VPN is an aggregated VPN subscription that combines servers from several 
 6. Luxxuria
 7. FastNodes
 8. ForceRun
-The subscription is updated automatically every hour. One update cycle takes about 20–25 minutes.
+9. MyAppVPN
+10. RJSXRD
+11. FLAT447
+The subscription is updated automatically every hour. One update cycle takes about 20–30 minutes.
 How does it work?
 To maintain the quality and availability of the server list, several collection, filtering and testing stages are performed. All checks run automatically on GitHub Actions servers.
 
 1. Collection, normalization and duplicate removal
 
-Servers are collected from all sources. Links are normalized into a form that clients accept: invalid and unsupported parameters are removed. Only the VLESS, Trojan, Shadowsocks, VMess, Hysteria2 and TUIC protocols are kept. HTTP and SOCKS are not used: they are unreliable and poorly suited to bypassing blocks in Russia.
+Servers are collected from all sources. Links are normalized into a form that clients accept: invalid and unsupported parameters are removed. Only the VLESS, Trojan, Shadowsocks, VMess, Hysteria2 and TUIC protocols are kept. HTTP and SOCKS are not used: they are unreliable and poorly suited to bypassing blocks in Russia. Shadowsocks links are converted to the standard SIP002 form and junk parameters are dropped, so the same server written in different ways counts as one and clients (for example, Throne) can parse it without errors.
 
 Duplicates are detected by the "address + port" pair: if the same server appears in several sources, the first variant is kept (the order is defined by source priority).
 
-2. TCP Ping
+2. Russian server as a test vantage point
 
-A TCP connection test is performed to check basic server accessibility and filter out unavailable or incomplete configurations. Servers that use UDP-based protocols (Hysteria2 and TUIC) cannot be checked this way, so they move on to the next stage without this check.
+The list of Russian servers (https://raw.githubusercontent.com/3inker/v2ray-subscription/main/subs/all_ru.txt) is downloaded. They go through the same checks (TCP, URL Test, Speed Test) as the others, but directly from GitHub. Then the exit IP of the best ones is checked: a server is accepted only if at least two geolocation services confirm the country RU, because the list may also contain non-Russian servers. The best one (by speed and response time: at least 2 Mbit/s and at most 3 s) becomes the test vantage point, two more are kept as spares. UDP-based and XHTTP servers are not used in this role.
 
-3. sing-box and Xray Configuration Check
+If there is no suitable Russian server, all checks run as before, from GitHub servers (US mode).
 
-Each server is converted into a sing-box configuration and validated. sing-box does not support the XHTTP transport, so such servers are converted into an Xray-core configuration and validated by Xray instead. Servers that neither engine can run (for example, because of invalid parameters) are excluded. The later checks (URL Test, Speed Test, country detection, traffic tampering check) are run by Xray for XHTTP servers and by sing-box for the rest.
+3. TCP Ping
 
-4. URL Test
+First the TCP connection is checked from GitHub, which drops the obviously dead servers. Then the remaining servers are checked from Russia: the selected Russian server tries to open the connection to each server. If it gets a refusal or a reset, the server is removed. If packets are silently dropped, the final decision is made by the URL Test. Servers on UDP protocols (Hysteria2 and TUIC) cannot be checked this way and go on to the next stage.
 
-Through each server, via a local sing-box proxy, the page https://www.wikipedia.org/ is downloaded. A server passes if it returns a valid response with the real page content within the time limit (5 seconds, with one retry). The response time is also measured during the check.
+If the Russian server turns out to be faulty or the result looks untrustworthy (for example, almost all servers appear unreachable), a spare Russian server is used, and if that fails too, US mode.
 
-5. Speed Test
+4. sing-box and Xray configuration check
 
-After the URL Test, a download speed test is performed through each server using Cloudflare Speed Test: 1 MB of data is downloaded through a local sing-box proxy. The speed is measured in Mbps. Servers that fail the test or do not meet the minimum speed threshold (1 Mbps) are excluded from the final list.
+Each server is converted into a sing-box configuration and checked for validity. Servers with the XHTTP transport are not supported by sing-box, so they are converted into an Xray-core configuration and checked by it. Servers that neither engine can start are removed.
 
-This is an approximate estimate, not a precise measurement of connection speed.
+5. URL Test
 
-6. Geolocation
+The page https://www.wikipedia.org/ is loaded through each server. A server passes if it returns a correct response with real page content in the allowed time (5 seconds and one retry; 8 seconds in Russian mode). The response time is also measured.
+
+In Russian mode the request goes through a chain: GitHub, Russian server, tested server, website (up to 30 requests at a time). A server passes only if it works when connected from a Russian IP, which also removes servers where traffic is cut after the first ~16 KB. The response time in the name is the chain time minus the time of the Russian server itself. UDP-based and XHTTP servers are not tested through the chain and are tested directly from GitHub.
+
+If fewer than 10 servers passed through the Russian server, or it stopped responding and the spares did not help either, the stage is repeated in US mode.
+
+6. Speed Test
+
+Download speed, country and traffic tampering are checked directly from GitHub. 1 MB is downloaded through the server from Cloudflare Speed Test and the speed in Mbit/s is calculated. Servers that fail or are slower than 1 Mbit/s are removed from the final list.
+
+This is an approximate estimate, not a precise measurement of your connection speed.
+
+7. Geolocation
 
 The country is determined by the IP address from which the server reaches the internet: up to five geolocation services (Cloudflare, ip-api.com, ipwho.is, ipinfo.io, ipapi.co) are queried through the server, and their answers are compared. For servers running behind a CDN, the flag shows the country where the traffic exits, not the physical location of the server.
 
 If the location cannot be determined, a 🇽🇽 icon is displayed instead.
 
-7. Removal of servers exiting in Russia
+8. Removal of servers exiting in Russia
 
 Servers whose exit IP address is located in Russia are removed from the list.
 
-8. Check from Russian nodes
+9. Check from Russian nodes
+
+This check runs only in US mode. In Russian mode it is replaced by the real check through the Russian server (stages 3 and 5).
 
 TCP reachability of each server is additionally checked from several Russian nodes of the check-host.net service. A server is removed only if it is unreachable from all nodes that responded (at least two must respond). Results are cached for 12 hours.
 
-This check is not applied to servers using UDP-based protocols or to servers from the Russia-oriented IgareckVPN and AetrisVPN lists. If the checking service is unavailable, the stage is skipped and no servers are removed.
+This check is not applied to servers using UDP-based protocols or to servers from the Russia-oriented IgareckVPN, AetrisVPN, MyAppVPN and Luxxuria lists. If the checking service is unavailable, the stage is skipped and no servers are removed.
 
-Before the check from Russian nodes, a filter by IP ranges is applied. In Russia, foreign traffic to whole IP ranges of a number of hosting providers and CDNs is cut off after the first ~16 KB: the connection is established, but data stops flowing. Such servers pass every check from the cloud but do not work. So the autonomous system (ASN) of every server is determined through the free Team Cymru DNS service. Servers from sources that their authors verify from Russia (IgareckVPN, AetrisVPN) count as proven. Other servers are kept only if their /24 subnet or their ASN (at least two proven servers, configurable) appears among the proven ones. If the ASN cannot be determined or there are too few proven servers, the filter is not applied.
+Before the check from Russian nodes, a filter by IP ranges is applied. In Russia, foreign traffic to whole IP ranges of a number of hosting providers and CDNs is cut off after the first ~16 KB: the connection is established, but data stops flowing. Such servers pass every check from the cloud but do not work. So the autonomous system (ASN) of every server is determined through the free Team Cymru DNS service. Servers from sources that their authors verify from Russia (IgareckVPN, AetrisVPN, MyAppVPN, Luxxuria) count as proven. Other servers are kept only if their /24 subnet or their ASN (at least two proven servers, configurable) appears among the proven ones. If the ASN cannot be determined or there are too few proven servers, the filter is not applied.
 
-9. Traffic tampering check
+10. Traffic tampering check
 
-Two service pages with known content (the ones browsers use for connectivity checks) are requested over plain HTTP through every server. If the response differs or is redirected, the server modifies traffic (which is how ads are usually injected) and it is marked as insecure (🔓).
+Two service pages with known content are requested through each server over plain HTTP (the ones browsers use to test connectivity). If the response differs or is redirected, the server tampers with traffic (this is how ads are usually injected) and is marked as insecure (🔓).
 
-10. Publishing
+11. Publishing
 
-Servers are renamed to the "🇩🇪|🌩️|🆗|🔒 XinZinVPN" format. Servers are grouped by country (alphabetically by country code) and sorted within each country: best quality first, then new (🆕), then secure (🔒), then faster ones. The client (for example, Throne) can still do its own ping sorting.
+Servers are renamed to the "🇩🇪|🌩️|🕰️|🔒 XinZinVPN" format. Servers are grouped by country (alphabetically by country code) and sorted within each country: best quality first, then new (🆕), then secure (🔒), then faster ones. The client (for example, Throne) can still do its own ping sorting.
 
 Icons in the name:
 - 🇩🇪 flag: the country of the server's exit (if the country could not be determined, another icon is shown instead of a flag).
 - Quality, based on the download speed and response time measured during the checks, judged as a free server: ☁️ basic, 🌧️ decent, 🌩️ good, ⛈️ best.
-- Age: 🆕 the server has been in the subscription for less than a day; 🆗 a day or more.
+- Age: 🆕 the server has been in the subscription for less than a day; 🕰️ a day or more.
 - Security: 🔒 traffic is protected by TLS or Reality; 🔓 there is no TLS encryption, certificate verification is disabled, or the server modifies page content (clients such as Throne mark these servers as insecure).
 There is no limit on the number of servers: every server that passes the checks is published, even if there are fewer than last time. If the new list turns out to be completely empty (for example, all sources were unreachable), it is not published and the previous version is kept.
 
 Service information (title, links and an announcement with the number of servers and countries) is added at the top of the subscription. It is displayed by clients that support such information, for example Throne.
 
-Cache and time limit. Country and ASN detection results are kept for 24 hours and the tampering check result for 12 hours (file cache/node_info.json), so every hour mostly only new servers are checked again. To make sure a run fits into the GitHub Actions limit (60 minutes), the check from Russian nodes and the tampering check get only the time left in the overall run budget (50 minutes): if time is short, the check from Russia is shortened or skipped. The subscription is published in any case. The XHTTP transport is published only for VLESS servers, because clients (for example, Throne) do not support it for other protocols.
+
+Besides the main subscription, the repository publishes intermediate lists: XinZinVPN_RawServers.txt (all servers after deduplication), XinZinVPN_TCPServers.txt (passed TCP) and XinZinVPN_URLServers.txt (passed URL Test).
+
+The update time in the subscription header is given in Moscow time (MSK) and is the moment of publishing, i.e. the end of the run.
+
+Cache and time limit. Country and ASN detection results are kept for 24 hours and the tampering check result for 12 hours (file cache/node_info.json), so every hour mostly only new servers are checked again. The total run budget is about 166 minutes (10,000 seconds): the check from Russian nodes and the tampering check get only the time left in the budget, and if it is not enough they are shortened or skipped. The subscription is published in any case. The XHTTP transport is published only for VLESS servers, because clients (for example, Throne) do not support it for other protocols. The run log (Actions) prints progress for every percent, runtime errors are collected in a summary table, and a manual run can enable a debug mode with the result for every server.
+
 How to use the subscription
 XinZin VPN is a standard subscription in the form of a list of links (vless://, vmess://, ss://, etc.), supported by clients that can import subscriptions by URL, including Throne, NekoBox and HAPP. It has been tested in Throne; other clients should import it the same way, but this has not been verified everywhere.
 
@@ -228,7 +277,7 @@ XinZin VPN depends on third-party projects and their server sources. Therefore, 
 
 Servers may stop working, be removed or change without prior notice. TCP Ping, URL Test and Speed Test results do not guarantee continued server availability or that the measured speed will remain unchanged.
 
-All checks run on GitHub servers outside Russia, so a server that passes the checks may still not work for you, for example because of blocking by your ISP. The check from Russian nodes only partially reduces this risk: it verifies TCP reachability only and does not detect blocking based on traffic content (DPI).
+The TCP and URL checks run through a Russian intermediary server when one is found; the other checks run on GitHub servers outside Russia. The Russian server sits in a data center, not at a home ISP, so the result is closer to reality but does not guarantee that the server works for you, for example because of blocking by your provider. In US mode the check from Russian nodes only partially reduces this risk: it checks TCP reachability only and does not detect blocking based on traffic content (DPI).
 
 Server geolocation may also be inaccurate. Displayed country flags may not always reflect the actual server location.
 Notes
@@ -247,6 +296,9 @@ Source repositories:
 - Luxxuria: https://github.com/luxxuria/harvester
 - FastNodes: https://github.com/rtwo2/FastNodes
 - ForceRun: https://github.com/F0rc3Run/F0rc3Run
+- MyAppVPN: https://github.com/indelingDanil/MyAppVPN-subs
+- RJSXRD: https://github.com/whoahaow/rjsxrd
+- FLAT447: https://github.com/FLAT447/v2ray-lists
 🇮🇷 فارسی (Fa)
 درباره پروژه
 XinZin VPN یک اشتراک تجمیعی VPN است که سرورهای چندین کانفیگ عمومی و محبوب را در یک مجموعه گردآوری می‌کند:
@@ -258,66 +310,93 @@ XinZin VPN یک اشتراک تجمیعی VPN است که سرورهای چند�
 6. Luxxuria
 7. FastNodes
 8. ForceRun
-این اشتراک به‌صورت خودکار هر ساعت به‌روزرسانی می‌شود. هر چرخه به‌روزرسانی حدود ۲۰ تا ۲۵ دقیقه طول می‌کشد.
+۹. MyAppVPN
+۱۰. RJSXRD
+۱۱. FLAT447
+این اشتراک به‌صورت خودکار هر ساعت به‌روزرسانی می‌شود. هر چرخه به‌روزرسانی حدود ۲۰ تا ۳۰ دقیقه طول می‌کشد.
 این پروژه چگونه کار می‌کند؟
 برای حفظ کیفیت و به‌روز بودن فهرست سرورها، چند مرحله گردآوری، فیلتر و آزمایش انجام می‌شود. تمام بررسی‌ها به‌صورت خودکار روی سرورهای GitHub Actions اجرا می‌شوند.
 
 ۱. گردآوری، یکسان‌سازی و حذف موارد تکراری
 
-سرورها از تمام منابع جمع‌آوری می‌شوند. لینک‌ها به شکلی سازگار با کلاینت‌ها تبدیل می‌شوند و پارامترهای نامعتبر یا پشتیبانی‌نشده حذف می‌شوند. فقط پروتکل‌های VLESS، Trojan، Shadowsocks، VMess، Hysteria2 و TUIC نگه داشته می‌شوند. از HTTP و SOCKS استفاده نمی‌شود، چون قابل اعتماد نیستند و برای دور زدن محدودیت‌ها در روسیه مناسب نیستند.
+سرورها از تمام منابع جمع‌آوری می‌شوند. لینک‌ها به شکلی سازگار با کلاینت‌ها تبدیل می‌شوند و پارامترهای نامعتبر یا پشتیبانی‌نشده حذف می‌شوند. فقط پروتکل‌های VLESS، Trojan، Shadowsocks، VMess، Hysteria2 و TUIC نگه داشته می‌شوند. از HTTP و SOCKS استفاده نمی‌شود، چون قابل اعتماد نیستند و برای دور زدن محدودیت‌ها در روسیه مناسب نیستند. لینک‌های Shadowsocks به شکل استاندارد SIP002 تبدیل و پارامترهای زائد حذف می‌شوند؛ بنابراین یک سرور با نوشتارهای مختلف یکی حساب می‌شود و کلاینت‌ها (مانند Throne) آن را بدون خطا می‌خوانند.
 
 موارد تکراری بر اساس جفت «آدرس + پورت» شناسایی می‌شوند: اگر یک سرور در چند منبع وجود داشته باشد، نخستین نسخه نگه داشته می‌شود (ترتیب بر اساس اولویت منابع تعیین می‌شود).
 
-۲. TCP Ping
+۲. سرور روسی به‌عنوان نقطه آزمایش
 
-اتصال TCP بررسی می‌شود تا دسترسی اولیه به سرورها ارزیابی و کانفیگ‌های غیرفعال یا ناقص حذف شوند. سرورهای مبتنی بر پروتکل‌های UDP (یعنی Hysteria2 و TUIC) را نمی‌توان به این روش بررسی کرد، بنابراین بدون این بررسی به مرحله بعد می‌روند.
+فهرست سرورهای روسیه (https://raw.githubusercontent.com/3inker/v2ray-subscription/main/subs/all_ru.txt) دریافت می‌شود. این سرورها همان بررسی‌ها (TCP، URL Test و Speed Test) را مستقیماً از GitHub پشت سر می‌گذارند. سپس IP خروجی بهترین‌ها بررسی می‌شود: سرور فقط وقتی پذیرفته می‌شود که دست‌کم دو سرویس موقعیت‌یابی کشور RU را تأیید کنند، زیرا ممکن است در فهرست سرورهای غیرروسی هم باشد. بهترین سرور (دست‌کم ۲ مگابیت بر ثانیه و زمان پاسخ حداکثر ۳ ثانیه) نقطه آزمایش می‌شود و دو سرور دیگر به‌عنوان یدک می‌مانند. سرورهای UDP و XHTTP برای این نقش استفاده نمی‌شوند.
 
-۳. بررسی پیکربندی sing-box
+اگر سرور روسی مناسبی نباشد، همه بررسی‌ها مانند قبل از سرورهای GitHub انجام می‌شود (حالت آمریکا).
 
-هر سرور به پیکربندی sing-box تبدیل و از نظر صحت بررسی می‌شود. سرورهایی که sing-box نمی‌تواند اجرا کند (مثلاً به‌دلیل ترنسپورت پشتیبانی‌نشده یا پارامترهای نامعتبر) حذف می‌شوند.
+۳. TCP Ping
 
-۴. URL Test
+ابتدا اتصال TCP از GitHub بررسی می‌شود تا سرورهای آشکارا مرده حذف شوند. سپس بقیه از روسیه بررسی می‌شوند: سرور روسی انتخاب‌شده تلاش می‌کند به هر سرور وصل شود. اگر اتصال رد یا قطع شود، سرور حذف می‌شود. اگر بسته‌ها بی‌صدا دور ریخته شوند، تصمیم نهایی با URL Test است. سرورهای UDP (Hysteria2 و TUIC) را نمی‌توان اینگونه بررسی کرد و به مرحله بعد می‌روند.
 
-از طریق هر سرور و با استفاده از یک پروکسی محلی sing-box، صفحه https://www.wikipedia.org/ دانلود می‌شود. سرور در صورتی قبول می‌شود که در زمان تعیین‌شده (۵ ثانیه، با یک تلاش مجدد) پاسخ درستی با محتوای واقعی صفحه برگرداند. زمان پاسخ‌گویی نیز در این مرحله اندازه‌گیری می‌شود.
+اگر سرور روسی معیوب باشد یا نتیجه قابل اعتماد نباشد (مثلاً تقریباً همه سرورها «در دسترس نیستند»)، سرور روسی یدک و در صورت شکست، حالت آمریکا استفاده می‌شود.
 
-۵. Speed Test
+۴. بررسی پیکربندی sing-box و Xray
 
-پس از URL Test، سرعت دانلود از طریق هر سرور با استفاده از Cloudflare Speed Test بررسی می‌شود: یک مگابایت داده از طریق پروکسی محلی sing-box دانلود می‌شود. سرعت بر حسب Mbps اندازه‌گیری می‌شود. سرورهایی که در آزمایش ناموفق باشند یا سرعت آن‌ها کمتر از حداقل مقدار تعیین‌شده (۱ Mbps) باشد، از فهرست نهایی حذف می‌شوند.
+هر سرور به پیکربندی sing-box تبدیل و از نظر درستی بررسی می‌شود. sing-box از انتقال XHTTP پشتیبانی نمی‌کند، پس این سرورها به پیکربندی Xray-core تبدیل و با آن بررسی می‌شوند. سرورهایی که هیچ‌یک از دو موتور نتواند اجرا کند حذف می‌شوند.
 
-این مقدار فقط یک برآورد تقریبی است و اندازه‌گیری دقیق سرعت اتصال نیست.
+۵. URL Test
 
-۶. تشخیص موقعیت جغرافیایی
+صفحه https://www.wikipedia.org/ از طریق هر سرور بارگیری می‌شود. سرور وقتی قبول می‌شود که در زمان مجاز (۵ ثانیه و یک تلاش مجدد؛ در حالت روسی ۸ ثانیه) پاسخ درست با محتوای واقعی صفحه بدهد. زمان پاسخ نیز اندازه‌گیری می‌شود.
+
+در حالت روسی درخواست از یک زنجیره عبور می‌کند: GitHub، سرور روسی، سرور مورد آزمایش، وب‌سایت (تا ۳۰ درخواست همزمان). سرور فقط در صورتی قبول می‌شود که با اتصال از IP روسی کار کند؛ سرورهایی که ترافیکشان پس از حدود ۱۶ کیلوبایت اول قطع می‌شود هم حذف می‌شوند. زمان پاسخ در نام سرور برابر زمان زنجیره منهای زمان خود سرور روسی است. سرورهای UDP و XHTTP از زنجیره بررسی نمی‌شوند و مستقیماً از GitHub آزمایش می‌شوند.
+
+اگر کمتر از ۱۰ سرور از سرور روسی عبور کنند یا پاسخ‌دهی آن قطع شود و یدک‌ها هم کمک نکنند، این مرحله در حالت آمریکا تکرار می‌شود.
+
+۶. Speed Test
+
+سرعت دانلود، کشور و دستکاری ترافیک مستقیماً از GitHub بررسی می‌شوند. یک مگابایت از Cloudflare Speed Test از طریق سرور دانلود و سرعت به مگابیت بر ثانیه محاسبه می‌شود. سرورهایی که رد شوند یا کندتر از ۱ مگابیت بر ثانیه باشند از فهرست نهایی حذف می‌شوند.
+
+این فقط یک برآورد تقریبی است، نه اندازه‌گیری دقیق سرعت اتصال شما.
+
+۷. تشخیص موقعیت جغرافیایی
 
 کشور بر اساس آدرس IP‌ای تعیین می‌شود که سرور با آن به اینترنت وصل می‌شود: از طریق سرور، حداکثر پنج سرویس موقعیت‌یابی (Cloudflare، ip-api.com، ipwho.is، ipinfo.io و ipapi.co) پرسیده شده و پاسخ‌ها با هم مقایسه می‌شوند. برای سرورهایی که پشت CDN کار می‌کنند، پرچم کشوری را نشان می‌دهد که ترافیک از آن خارج می‌شود، نه موقعیت فیزیکی سرور.
 
 اگر موقعیت سرور قابل تشخیص نباشد، به‌جای پرچم از نماد 🇽🇽 استفاده می‌شود.
 
-۷. حذف سرورهای دارای خروجی در روسیه
+۸. حذف سرورهای دارای خروجی در روسیه
 
 سرورهایی که آدرس IP خروجی آن‌ها در روسیه است از فهرست حذف می‌شوند.
 
-۸. بررسی از گره‌های روسیه
+۹. بررسی از گره‌های روسیه
+
+این بررسی فقط در حالت آمریکا انجام می‌شود. در حالت روسی، بررسی واقعی از طریق سرور روسی (مراحل ۳ و ۵) جای آن را می‌گیرد.
 
 دسترسی TCP هر سرور علاوه بر این از چند گره روسیه‌ای سرویس check-host.net نیز بررسی می‌شود. سرور فقط زمانی حذف می‌شود که از همه گره‌های پاسخ‌دهنده در دسترس نباشد (دست‌کم دو گره باید پاسخ دهند). نتایج به مدت ۱۲ ساعت ذخیره می‌شوند.
 
-این بررسی روی سرورهای مبتنی بر پروتکل‌های UDP و سرورهای فهرست‌های IgareckVPN و AetrisVPN که برای روسیه تهیه شده‌اند اعمال نمی‌شود. اگر سرویس بررسی در دسترس نباشد، این مرحله رد می‌شود و هیچ سروری حذف نمی‌شود.
+این بررسی روی سرورهای مبتنی بر پروتکل‌های UDP و سرورهای فهرست‌های IgareckVPN، AetrisVPN، MyAppVPN و Luxxuria که برای روسیه تهیه شده‌اند اعمال نمی‌شود. اگر سرویس بررسی در دسترس نباشد، این مرحله رد می‌شود و هیچ سروری حذف نمی‌شود.
 
-پیش از بررسی از گره‌های روسیه، فیلتری بر اساس محدوده‌های IP اعمال می‌شود. در روسیه ترافیک خارجی به کل محدوده‌های IP برخی هاستینگ‌ها و CDNها پس از حدود ۱۶ کیلوبایت اول قطع می‌شود: اتصال برقرار می‌شود اما داده‌ای عبور نمی‌کند. چنین سرورهایی همه بررسی‌های ابری را رد می‌کنند اما کار نمی‌کنند. به همین دلیل سیستم خودمختار (ASN) هر سرور از طریق سرویس رایگان DNS به نام Team Cymru تعیین می‌شود. سرورهای منابعی که سازندگانشان آن‌ها را از روسیه بررسی می‌کنند (IgareckVPN و AetrisVPN) تأییدشده محسوب می‌شوند. سایر سرورها فقط در صورتی می‌مانند که زیرشبکه /24 یا ASN آن‌ها (دست‌کم دو سرور تأییدشده، قابل تنظیم) میان تأییدشده‌ها باشد. اگر تعیین ASN ممکن نباشد یا سرور تأییدشده کم باشد، فیلتر اعمال نمی‌شود.
+پیش از بررسی از گره‌های روسیه، فیلتری بر اساس محدوده‌های IP اعمال می‌شود. در روسیه ترافیک خارجی به کل محدوده‌های IP برخی هاستینگ‌ها و CDNها پس از حدود ۱۶ کیلوبایت اول قطع می‌شود: اتصال برقرار می‌شود اما داده‌ای عبور نمی‌کند. چنین سرورهایی همه بررسی‌های ابری را رد می‌کنند اما کار نمی‌کنند. به همین دلیل سیستم خودمختار (ASN) هر سرور از طریق سرویس رایگان DNS به نام Team Cymru تعیین می‌شود. سرورهای منابعی که سازندگانشان آن‌ها را از روسیه بررسی می‌کنند (IgareckVPN، AetrisVPN، MyAppVPN و Luxxuria) تأییدشده محسوب می‌شوند. سایر سرورها فقط در صورتی می‌مانند که زیرشبکه /24 یا ASN آن‌ها (دست‌کم دو سرور تأییدشده، قابل تنظیم) میان تأییدشده‌ها باشد. اگر تعیین ASN ممکن نباشد یا سرور تأییدشده کم باشد، فیلتر اعمال نمی‌شود.
 
-۹. انتشار
+۱۰. بررسی دستکاری ترافیک
 
-نام سرورها به قالب «🇩🇪|🌩️|🆗|🔒 XinZinVPN» تغییر می‌کند. سرورها بر اساس کشور (به ترتیب الفبایی کد کشور) گروه‌بندی می‌شوند و در هر کشور مرتب می‌شوند: ابتدا بهترین کیفیت، سپس جدیدها (🆕)، سپس امن‌ها (🔒) و بعد سریع‌ترها. کلاینت (مثلاً Throne) همچنان می‌تواند پینگ را مرتب کند.
+از طریق هر سرور دو صفحه سرویس با محتوای مشخص (همان‌هایی که مرورگرها برای بررسی اینترنت استفاده می‌کنند) با HTTP ساده درخواست می‌شود. اگر پاسخ متفاوت باشد یا هدایت شود، سرور ترافیک را دستکاری می‌کند (معمولاً برای تزریق تبلیغات) و ناامن (🔓) علامت می‌خورد.
+
+۱۱. انتشار
+
+نام سرورها به قالب «🇩🇪|🌩️|🕰️|🔒 XinZinVPN» تغییر می‌کند. سرورها بر اساس کشور (به ترتیب الفبایی کد کشور) گروه‌بندی می‌شوند و در هر کشور مرتب می‌شوند: ابتدا بهترین کیفیت، سپس جدیدها (🆕)، سپس امن‌ها (🔒) و بعد سریع‌ترها. کلاینت (مثلاً Throne) همچنان می‌تواند پینگ را مرتب کند.
 
 نمادهای نام سرور:
 - 🇩🇪 پرچم: کشور خروجی سرور (اگر کشور مشخص نشود، به‌جای پرچم نماد دیگری نمایش داده می‌شود).
 - کیفیت بر اساس سرعت دانلود و زمان پاسخ اندازه‌گیری‌شده در بررسی‌ها، با در نظر گرفتن رایگان بودن سرور: ☁️ معمولی، 🌧️ نسبتاً خوب، 🌩️ خوب، ⛈️ بهترین.
 - امنیت: 🔒 ترافیک با TLS یا Reality محافظت می‌شود؛ 🔓 رمزنگاری TLS وجود ندارد یا بررسی گواهی غیرفعال است (کلاینت‌هایی مانند Throne این سرورها را ناامن علامت‌گذاری می‌کنند).
-- سن: 🆕 سرور کمتر از یک روز در اشتراک بوده است؛ 🆗 یک روز یا بیشتر.
+- سن: 🆕 سرور کمتر از یک روز در اشتراک بوده است؛ 🕰️ یک روز یا بیشتر.
 محدودیتی برای تعداد سرورها وجود ندارد: همه سرورهایی که از بررسی‌ها عبور کنند منتشر می‌شوند، حتی اگر کمتر از دفعه قبل باشند. اگر فهرست جدید کاملاً خالی باشد (مثلاً همه منابع در دسترس نباشند)، منتشر نمی‌شود و نسخه قبلی باقی می‌ماند.
 
 اطلاعات سرویس (عنوان، لینک‌ها و یک اعلان شامل تعداد سرورها و کشورها) در ابتدای اشتراک اضافه می‌شود. این اطلاعات در کلاینت‌هایی که از آن پشتیبانی می‌کنند، مانند Throne، نمایش داده می‌شود.
 
-حافظه نهان و محدودیت زمان. نتیجه تشخیص کشور و ASN به مدت ۲۴ ساعت و نتیجه بررسی دستکاری ترافیک به مدت ۱۲ ساعت نگهداری می‌شود (فایل cache/node_info.json)، بنابراین هر ساعت عمدتاً فقط سرورهای جدید دوباره بررسی می‌شوند. برای اینکه اجرا حتماً در محدودیت GitHub Actions (۶۰ دقیقه) بگنجد، بررسی از گره‌های روسیه و بررسی دستکاری ترافیک فقط از زمان باقی‌مانده بودجه کلی اجرا (۵۰ دقیقه) استفاده می‌کنند: اگر زمان کم باشد، بررسی از روسیه کوتاه یا رد می‌شود. اشتراک در هر حال منتشر می‌شود. ترنسپورت XHTTP فقط برای سرورهای VLESS منتشر می‌شود، زیرا کلاینت‌ها (مثلاً Throne) آن را برای پروتکل‌های دیگر پشتیبانی نمی‌کنند.
+
+علاوه بر اشتراک اصلی، فهرست‌های میانی هم در مخزن منتشر می‌شوند: XinZinVPN_RawServers.txt (همه سرورها پس از حذف تکراری‌ها)، XinZinVPN_TCPServers.txt (عبور از TCP) و XinZinVPN_URLServers.txt (عبور از URL Test).
+
+زمان به‌روزرسانی در سرآیند اشتراک به وقت مسکو (MSK) است و لحظه انتشار، یعنی پایان اجرا را نشان می‌دهد.
+
+حافظه نهان و محدودیت زمان. نتیجه تشخیص کشور و ASN به مدت ۲۴ ساعت و نتیجه بررسی دستکاری ترافیک به مدت ۱۲ ساعت نگهداری می‌شود (فایل cache/node_info.json)، بنابراین هر ساعت عمدتاً فقط سرورهای جدید دوباره بررسی می‌شوند. بودجه کل اجرا حدود ۱۶۶ دقیقه (۱۰٬۰۰۰ ثانیه) است: بررسی از گره‌های روسیه و بررسی دستکاری ترافیک فقط زمان باقی‌مانده را می‌گیرند و در صورت کمبود کوتاه یا رد می‌شوند. اشتراک در هر حال منتشر می‌شود. انتقال XHTTP فقط برای سرورهای VLESS منتشر می‌شود، چون کلاینت‌ها (مانند Throne) آن را برای پروتکل‌های دیگر پشتیبانی نمی‌کنند. گزارش اجرا (Actions) پیشرفت را به‌ازای هر درصد نشان می‌دهد، خطاهای زمان اجرا در جدول پایانی جمع می‌شوند و در اجرای دستی می‌توان حالت اشکال‌زدایی (debug) را با نتیجه هر سرور فعال کرد.
+
 چگونه از اشتراک استفاده کنیم؟
 XinZin VPN یک اشتراک استاندارد به‌شکل فهرستی از لینک‌ها (vless://، vmess://، ss:// و غیره) است و با کلاینت‌هایی که امکان وارد کردن اشتراک از طریق URL را دارند، از جمله Throne، NekoBox و HAPP، سازگار است. کارکرد آن در Throne آزمایش شده است؛ در سایر کلاینت‌ها نیز باید به همین شکل وارد شود، اما همه‌جا بررسی نشده است.
 
@@ -349,7 +428,7 @@ XinZin VPN به پروژه‌های شخص ثالث و منابع سرور آن�
 
 سرورها ممکن است بدون اطلاع قبلی از کار بیفتند، حذف شوند یا تغییر کنند. نتایج TCP Ping، URL Test و Speed Test نیز عملکرد مداوم سرورها یا ثابت ماندن سرعت اندازه‌گیری‌شده را تضمین نمی‌کنند.
 
-تمام بررسی‌ها روی سرورهای GitHub خارج از روسیه انجام می‌شوند؛ بنابراین ممکن است سروری که بررسی‌ها را با موفقیت پشت سر گذاشته، برای شما کار نکند، مثلاً به‌دلیل مسدودسازی از سوی ارائه‌دهنده اینترنت. بررسی از گره‌های روسیه این خطر را فقط تا حدی کاهش می‌دهد: این بررسی تنها دسترسی TCP را می‌سنجد و مسدودسازی بر اساس محتوای ترافیک (DPI) را تشخیص نمی‌دهد.
+بررسی‌های TCP و URL Test در صورت یافتن سرور روسی از طریق آن انجام می‌شوند و بقیه بررسی‌ها روی سرورهای GitHub خارج از روسیه اجرا می‌شوند. سرور روسی در دیتاسنتر است نه در اینترنت خانگی، پس نتیجه به واقعیت نزدیک‌تر است اما کار کردن سرور برای شما را تضمین نمی‌کند، مثلاً به‌دلیل مسدودسازی از سوی ارائه‌دهنده شما. در حالت آمریکا بررسی از گره‌های روسیه این خطر را فقط تا حدی کاهش می‌دهد: فقط دسترسی TCP را می‌سنجد و مسدودسازی بر پایه محتوای ترافیک (DPI) را تشخیص نمی‌دهد.
 
 تشخیص موقعیت جغرافیایی سرورها ممکن است دقیق نباشد و پرچم‌های نمایش‌داده‌شده همیشه نشان‌دهنده موقعیت واقعی سرورها نیستند.
 یادداشت‌ها
@@ -368,6 +447,9 @@ P.S.
 - Luxxuria: https://github.com/luxxuria/harvester
 - FastNodes: https://github.com/rtwo2/FastNodes
 - ForceRun: https://github.com/F0rc3Run/F0rc3Run
+- MyAppVPN: https://github.com/indelingDanil/MyAppVPN-subs
+- RJSXRD: https://github.com/whoahaow/rjsxrd
+- FLAT447: https://github.com/FLAT447/v2ray-lists
 🇹🇷 Türkçe (Tr)
 Proje Hakkında
 XinZin VPN, birçok popüler ve herkese açık VPN yapılandırmasındaki sunucuları tek bir abonelikte birleştiren bir VPN projesidir.
@@ -381,66 +463,93 @@ Kullanılan kaynaklar:
 6. Luxxuria
 7. FastNodes
 8. ForceRun
-Abonelik her saat otomatik olarak güncellenir. Bir güncelleme döngüsü yaklaşık 20–25 dakika sürer.
+9. MyAppVPN
+10. RJSXRD
+11. FLAT447
+Abonelik her saat otomatik olarak güncellenir. Bir güncelleme döngüsü yaklaşık 20–30 dakika sürer.
 Nasıl çalışır?
 Sunucu listesinin kalitesini ve güncelliğini korumak için birkaç toplama, filtreleme ve test aşaması uygulanır. Tüm kontroller GitHub Actions sunucularında otomatik olarak çalışır.
 
 1. Toplama, Normalleştirme ve Yinelenen Sunucuların Kaldırılması
 
-Sunucular tüm kaynaklardan toplanır. Bağlantılar istemcilerle uyumlu tek bir biçime getirilir: geçersiz ve desteklenmeyen parametreler kaldırılır. Yalnızca VLESS, Trojan, Shadowsocks, VMess, Hysteria2 ve TUIC protokolleri korunur. HTTP ve SOCKS kullanılmaz: güvenilir değildir ve Rusya'daki engellemeleri aşmak için uygun değildir.
+Sunucular tüm kaynaklardan toplanır. Bağlantılar istemcilerle uyumlu tek bir biçime getirilir: geçersiz ve desteklenmeyen parametreler kaldırılır. Yalnızca VLESS, Trojan, Shadowsocks, VMess, Hysteria2 ve TUIC protokolleri korunur. HTTP ve SOCKS kullanılmaz: güvenilir değildir ve Rusya'daki engellemeleri aşmak için uygun değildir. Shadowsocks bağlantıları standart SIP002 biçimine dönüştürülür ve gereksiz parametreler atılır; böylece aynı sunucu farklı yazımlarla tek sayılır ve istemciler (örneğin Throne) hatasız ayrıştırır.
 
 Yinelenenler "adres + port" çiftine göre belirlenir: aynı sunucu birden fazla kaynakta varsa ilk sürüm korunur (sıra, kaynakların önceliğine göre belirlenir).
 
-2. TCP Ping
+2. Test noktası olarak Rus sunucu
 
-Sunucuların temel bağlantı durumu kontrol edilir. Bu işlem, erişilemeyen veya eksik yapılandırmalara sahip sunucuların elenmesini sağlar. UDP tabanlı protokolleri kullanan sunucular (Hysteria2 ve TUIC) bu yöntemle kontrol edilemez, bu nedenle bu kontrol yapılmadan bir sonraki aşamaya geçerler.
+Rus sunucuların listesi (https://raw.githubusercontent.com/3inker/v2ray-subscription/main/subs/all_ru.txt) indirilir. Bu sunucular diğerleriyle aynı kontrollerden (TCP, URL Test, Speed Test) doğrudan GitHub'dan geçer. Ardından en iyilerin çıkış IP'si kontrol edilir: sunucu yalnızca en az iki coğrafi konum servisi RU ülkesini doğrularsa kabul edilir, çünkü listede Rus olmayan sunucular da olabilir. En iyisi (en az 2 Mbit/s ve en fazla 3 sn yanıt süresi) test noktası olur, iki sunucu yedek kalır. UDP tabanlı ve XHTTP sunucular bu rolde kullanılmaz.
 
-3. sing-box Yapılandırma Kontrolü
+Uygun bir Rus sunucu yoksa tüm kontroller eskisi gibi GitHub sunucularından yapılır (ABD modu).
 
-Her sunucu bir sing-box yapılandırmasına dönüştürülür ve doğruluğu kontrol edilir. sing-box'ın çalıştıramadığı sunucular (örneğin desteklenmeyen bir taşıma yöntemi veya geçersiz parametreler nedeniyle) listeden çıkarılır.
+3. TCP Ping
 
-4. URL Test
+Önce TCP bağlantısı GitHub'dan kontrol edilir; açıkça ölü sunucular elenir. Ardından kalanlar Rusya'dan kontrol edilir: seçilen Rus sunucu her sunucuya bağlanmayı dener. Bağlantı reddedilir veya sıfırlanırsa sunucu çıkarılır. Paketler sessizce düşürülüyorsa nihai karar URL Test'e aittir. UDP protokollü sunucular (Hysteria2 ve TUIC) bu şekilde kontrol edilemez ve sonraki aşamaya geçer.
 
-Her sunucu üzerinden, yerel bir sing-box proxy aracılığıyla https://www.wikipedia.org/ sayfası indirilir. Sunucu, belirlenen süre içinde (5 saniye, bir yeniden deneme hakkıyla) sayfanın gerçek içeriğini içeren geçerli bir yanıt döndürürse testi geçer. Kontrol sırasında yanıt süresi de ölçülür.
+Rus sunucu arızalıysa veya sonuç güvenilir görünmüyorsa (örneğin neredeyse tüm sunucular erişilemez görünüyorsa) yedek Rus sunucu, o da başarısız olursa ABD modu kullanılır.
 
-5. Speed Test
+4. sing-box ve Xray yapılandırma kontrolü
 
-URL Test'in ardından, Cloudflare Speed Test kullanılarak her sunucunun indirme hızı ölçülür: yerel bir sing-box proxy üzerinden 1 MB veri indirilir. Hız Mbps cinsinden ölçülür. Testi geçemeyen veya belirlenen minimum hız sınırının (1 Mbps) altında kalan sunucular nihai listeden çıkarılır.
+Her sunucu sing-box yapılandırmasına dönüştürülür ve doğruluğu kontrol edilir. sing-box XHTTP aktarımını desteklemediği için bu sunucular Xray-core yapılandırmasına dönüştürülüp onunla kontrol edilir. İki motorun da çalıştıramadığı sunucular çıkarılır.
 
-Bu, bağlantı hızının kesin ölçümü değil, yaklaşık bir tahmindir.
+5. URL Test
 
-6. Coğrafi Konum Belirleme
+Her sunucu üzerinden https://www.wikipedia.org/ sayfası yüklenir. Sunucu, izin verilen sürede (5 saniye ve bir yeniden deneme; Rus modunda 8 saniye) sayfanın gerçek içeriğiyle doğru yanıt verirse geçer. Yanıt süresi de ölçülür.
+
+Rus modunda istek bir zincirden geçer: GitHub, Rus sunucu, test edilen sunucu, web sitesi (aynı anda en fazla 30 istek). Sunucu yalnızca Rus IP'sinden bağlanıldığında çalışıyorsa geçer; trafiğin ilk ~16 KB'dan sonra kesildiği sunucular da elenir. Addaki yanıt süresi, zincir süresinden Rus sunucunun kendi süresinin çıkarılmasıyla bulunur. UDP tabanlı ve XHTTP sunucular zincirle test edilmez, doğrudan GitHub'dan test edilir.
+
+Rus sunucu üzerinden 10'dan az sunucu geçerse veya yanıt vermeyi bırakır ve yedekler de yardımcı olmazsa bu aşama ABD modunda tekrarlanır.
+
+6. Speed Test
+
+İndirme hızı, ülke ve trafik müdahalesi doğrudan GitHub'dan kontrol edilir. Sunucu üzerinden Cloudflare Speed Test'ten 1 MB indirilir ve hız Mbit/s olarak hesaplanır. Kontrolü geçemeyen veya 1 Mbit/s'den yavaş olan sunucular nihai listeden çıkarılır.
+
+Bu yaklaşık bir tahmindir, bağlantı hızınızın kesin ölçümü değildir.
+
+7. Coğrafi Konum Belirleme
 
 Ülke, sunucunun internete çıktığı IP adresine göre belirlenir: sunucu üzerinden en fazla beş coğrafi konum servisine (Cloudflare, ip-api.com, ipwho.is, ipinfo.io, ipapi.co) sorgu yapılır ve yanıtlar karşılaştırılır. CDN arkasında çalışan sunucularda bayrak, trafiğin çıktığı ülkeyi gösterir; sunucunun fiziksel konumunu göstermez.
 
 Konum belirlenemezse ülke bayrağı yerine 🇽🇽 simgesi gösterilir.
 
-7. Rusya Çıkışlı Sunucuların Kaldırılması
+8. Rusya Çıkışlı Sunucuların Kaldırılması
 
 Çıkış IP adresi Rusya'da bulunan sunucular listeden çıkarılır.
 
-8. Rusya Düğümlerinden Kontrol
+9. Rusya Düğümlerinden Kontrol
+
+Bu kontrol yalnızca ABD modunda yapılır. Rus modunda yerini Rus sunucu üzerinden yapılan gerçek kontrol (3. ve 5. aşamalar) alır.
 
 Her sunucunun TCP erişilebilirliği ayrıca check-host.net servisinin birkaç Rusya düğümünden kontrol edilir. Sunucu yalnızca yanıt veren tüm düğümlerden erişilemiyorsa kaldırılır (en az iki düğümün yanıt vermesi gerekir). Sonuçlar 12 saat boyunca saklanır.
 
-Bu kontrol, UDP tabanlı protokolleri kullanan sunuculara ve Rusya odaklı IgareckVPN ile AetrisVPN listelerindeki sunuculara uygulanmaz. Kontrol servisi kullanılamıyorsa bu aşama atlanır ve hiçbir sunucu kaldırılmaz.
+Bu kontrol, UDP tabanlı protokolleri kullanan sunuculara ve Rusya odaklı IgareckVPN, AetrisVPN, MyAppVPN ve Luxxuria listelerindeki sunuculara uygulanmaz. Kontrol servisi kullanılamıyorsa bu aşama atlanır ve hiçbir sunucu kaldırılmaz.
 
-Rusya düğümlerinden yapılan kontrolden önce IP aralıklarına göre bir filtre uygulanır. Rusya'da bazı barındırma sağlayıcılarının ve CDN'lerin tüm IP aralıklarına giden yurt dışı trafiği ilk ~16 KB'tan sonra kesilir: bağlantı kurulur ama veri akmaz. Bu tür sunucular buluttaki tüm kontrolleri geçer ama çalışmaz. Bu nedenle her sunucunun otonom sistemi (ASN) ücretsiz Team Cymru DNS hizmetiyle belirlenir. Yazarlarının Rusya'dan doğruladığı kaynaklardaki (IgareckVPN, AetrisVPN) sunucular doğrulanmış sayılır. Diğer sunucular yalnızca /24 alt ağı veya ASN'si (en az iki doğrulanmış sunucu, ayarlanabilir) doğrulananlar arasındaysa kalır. ASN belirlenemezse veya doğrulanmış sunucu çok azsa filtre uygulanmaz.
+Rusya düğümlerinden yapılan kontrolden önce IP aralıklarına göre bir filtre uygulanır. Rusya'da bazı barındırma sağlayıcılarının ve CDN'lerin tüm IP aralıklarına giden yurt dışı trafiği ilk ~16 KB'tan sonra kesilir: bağlantı kurulur ama veri akmaz. Bu tür sunucular buluttaki tüm kontrolleri geçer ama çalışmaz. Bu nedenle her sunucunun otonom sistemi (ASN) ücretsiz Team Cymru DNS hizmetiyle belirlenir. Yazarlarının Rusya'dan doğruladığı kaynaklardaki (IgareckVPN, AetrisVPN, MyAppVPN, Luxxuria) sunucular doğrulanmış sayılır. Diğer sunucular yalnızca /24 alt ağı veya ASN'si (en az iki doğrulanmış sunucu, ayarlanabilir) doğrulananlar arasındaysa kalır. ASN belirlenemezse veya doğrulanmış sunucu çok azsa filtre uygulanmaz.
 
-9. Yayınlama
+10. Trafik müdahalesi kontrolü
 
-Sunucular "🇩🇪|🌩️|🆗|🔒 XinZinVPN" biçiminde yeniden adlandırılır. Sunucular ülkeye göre (ülke kodunun alfabetik sırasına göre) gruplanır ve her ülkenin içinde şöyle sıralanır: önce en iyi kalite, sonra yeniler (🆕), sonra güvenli olanlar (🔒), sonra daha hızlı olanlar. İstemci (örneğin Throne) isterse kendi ping sıralamasını yapabilir.
+Her sunucu üzerinden, içeriği önceden bilinen iki servis sayfası (tarayıcıların bağlantı testinde kullandıkları) düz HTTP ile istenir. Yanıt farklıysa veya yönlendirme varsa sunucu trafiğe müdahale ediyordur (genellikle reklam enjekte etmek için) ve güvensiz (🔓) olarak işaretlenir.
+
+11. Yayınlama
+
+Sunucular "🇩🇪|🌩️|🕰️|🔒 XinZinVPN" biçiminde yeniden adlandırılır. Sunucular ülkeye göre (ülke kodunun alfabetik sırasına göre) gruplanır ve her ülkenin içinde şöyle sıralanır: önce en iyi kalite, sonra yeniler (🆕), sonra güvenli olanlar (🔒), sonra daha hızlı olanlar. İstemci (örneğin Throne) isterse kendi ping sıralamasını yapabilir.
 
 Adın içindeki simgeler:
 - 🇩🇪 bayrak: sunucunun çıkış ülkesi (ülke belirlenemezse bayrak yerine başka bir simge gösterilir).
 - Kalite, kontroller sırasında ölçülen indirme hızına ve yanıt süresine göre, ücretsiz bir sunucu olduğu göz önünde bulundurularak: ☁️ sıradan, 🌧️ fena değil, 🌩️ iyi, ⛈️ en iyi.
 - Güvenlik: 🔒 trafik TLS veya Reality ile korunur; 🔓 TLS şifrelemesi yoktur veya sertifika doğrulaması kapalıdır (Throne gibi istemciler bu sunucuları güvensiz olarak işaretler).
-- Yaş: 🆕 sunucu abonelikte bir günden kısa süredir bulunuyor; 🆗 bir gün veya daha uzun.
+- Yaş: 🆕 sunucu abonelikte bir günden kısa süredir bulunuyor; 🕰️ bir gün veya daha uzun.
 Sunucu sayısına sınır yoktur: kontrolleri geçen tüm sunucular, önceki seferden az olsalar bile yayınlanır. Yeni liste tamamen boş çıkarsa (örneğin tüm kaynaklara erişilemediyse) yayınlanmaz ve önceki sürüm korunur.
 
 Aboneliğin başına hizmet bilgileri (başlık, bağlantılar ve sunucu ile ülke sayısını içeren bir duyuru) eklenir. Bu bilgiler, bunu destekleyen istemcilerde (örneğin Throne) görüntülenir.
 
-Önbellek ve süre sınırı. Ülke ve ASN tespit sonuçları 24 saat, trafik müdahalesi kontrolü sonucu 12 saat saklanır (cache/node_info.json dosyası); böylece her saat çoğunlukla yalnızca yeni sunucular yeniden kontrol edilir. Çalışmanın GitHub Actions sınırına (60 dakika) kesin olarak sığması için Rusya düğümlerinden yapılan kontrol ve trafik müdahalesi kontrolü yalnızca toplam çalışma bütçesinden (50 dakika) kalan süreyi kullanır: süre azsa Rusya kontrolü kısaltılır veya atlanır. Abonelik her durumda yayınlanır. XHTTP aktarımı yalnızca VLESS sunucuları için yayınlanır, çünkü istemciler (örneğin Throne) bunu diğer protokoller için desteklemez.
+
+Ana aboneliğe ek olarak depoda ara listeler de yayınlanır: XinZinVPN_RawServers.txt (yinelenenler kaldırıldıktan sonra tüm sunucular), XinZinVPN_TCPServers.txt (TCP'yi geçenler) ve XinZinVPN_URLServers.txt (URL Test'i geçenler).
+
+Abonelik başlığındaki güncelleme saati Moskova saatiyle (MSK) verilir ve yayın anını, yani çalışmanın bitişini gösterir.
+
+Önbellek ve süre sınırı. Ülke ve ASN tespiti 24 saat, trafik müdahalesi kontrol sonucu 12 saat saklanır (cache/node_info.json dosyası); bu yüzden her saat çoğunlukla yalnızca yeni sunucular yeniden kontrol edilir. Toplam çalışma bütçesi yaklaşık 166 dakikadır (10.000 saniye): Rus düğümlerinden kontrol ve trafik müdahalesi kontrolü yalnızca bütçeden kalan süreyi alır, süre yetmezse kısaltılır veya atlanır. Abonelik her durumda yayınlanır. XHTTP aktarımı yalnızca VLESS sunucuları için yayınlanır; çünkü istemciler (örneğin Throne) diğer protokoller için desteklemez. Çalışma günlüğü (Actions) her yüzde için ilerlemeyi yazar, çalışma zamanı hataları özet tabloda toplanır; elle çalıştırmada her sunucunun sonucunu içeren ayrıntılı mod (debug) açılabilir.
+
 Abonelik nasıl kullanılır?
 XinZin VPN, bağlantı listesi biçiminde (vless://, vmess://, ss:// vb.) standart bir aboneliktir ve URL üzerinden abonelik içe aktarabilen Throne, NekoBox ve HAPP gibi istemcilerle uyumludur. Throne'da çalıştığı test edilmiştir; diğer istemcilerde de aynı şekilde içe aktarılması gerekir, ancak her yerde doğrulanmamıştır.
 
@@ -470,7 +579,7 @@ XinZin VPN, üçüncü taraf projelere ve onların sunucu kaynaklarına bağlıd
 
 Sunucular önceden haber verilmeksizin çalışmayı durdurabilir, kaldırılabilir veya değiştirilebilir. TCP Ping, URL Test ve Speed Test sonuçları sunucuların sürekli çalışacağını veya ölçülen hızın değişmeden kalacağını garanti etmez.
 
-Tüm kontroller Rusya dışındaki GitHub sunucularında yapılır; bu nedenle kontrolleri geçen bir sunucu sizin için yine de çalışmayabilir, örneğin internet sağlayıcınızın engellemeleri nedeniyle. Rusya düğümlerinden yapılan kontrol bu riski yalnızca kısmen azaltır: yalnızca TCP erişilebilirliğini kontrol eder ve trafik içeriğine dayalı engellemeyi (DPI) tespit etmez.
+TCP ve URL Test kontrolleri, bulunursa Rus aracı sunucu üzerinden yapılır; diğer kontroller Rusya dışındaki GitHub sunucularında çalışır. Rus sunucu ev tipi bir internet sağlayıcısında değil, veri merkezindedir; bu yüzden sonuç gerçeğe daha yakındır ancak sunucunun sizde çalışacağını garanti etmez, örneğin sağlayıcınızın engellemesi nedeniyle. ABD modunda Rus düğümlerinden kontrol bu riski yalnızca kısmen azaltır: yalnızca TCP erişilebilirliğini kontrol eder ve trafik içeriğine dayalı engellemeyi (DPI) tespit etmez.
 
 Sunucuların coğrafi konumları yanlış tespit edilebilir. Gösterilen ülke bayrakları her zaman sunucuların gerçek konumunu yansıtmayabilir.
 Notlar
@@ -489,6 +598,9 @@ Kullanılan aboneliklerin kaynak depoları:
 - Luxxuria: https://github.com/luxxuria/harvester
 - FastNodes: https://github.com/rtwo2/FastNodes
 - ForceRun: https://github.com/F0rc3Run/F0rc3Run
+- MyAppVPN: https://github.com/indelingDanil/MyAppVPN-subs
+- RJSXRD: https://github.com/whoahaow/rjsxrd
+- FLAT447: https://github.com/FLAT447/v2ray-lists
 🇨🇳 简体中文 (Zh-CN)
 关于项目
 XinZin VPN 是一个聚合型 VPN 订阅项目，将多个热门公开配置中的服务器整合到一个订阅中。
@@ -502,45 +614,62 @@ XinZin VPN 是一个聚合型 VPN 订阅项目，将多个热门公开配置中�
 6. Luxxuria
 7. FastNodes
 8. ForceRun
-订阅每小时自动更新一次，一个更新周期大约需要 20–25 分钟。
+9. MyAppVPN
+10. RJSXRD
+11. FLAT447
+订阅每小时自动更新一次，一个更新周期大约需要 20–30 分钟。
 工作原理
 为了保证服务器列表的质量和可用性，项目会执行多个收集、筛选和测试步骤。所有检测都在 GitHub Actions 服务器上自动运行。
 
 1. 收集、规范化与去重
 
-首先从所有来源收集服务器。链接会被整理为客户端可以接受的统一格式，无效或不受支持的参数会被删除。仅保留 VLESS、Trojan、Shadowsocks、VMess、Hysteria2 和 TUIC 协议。不使用 HTTP 和 SOCKS：它们不可靠，也不适合用于绕过俄罗斯的封锁。
+首先从所有来源收集服务器。链接会被整理为客户端可以接受的统一格式，无效或不受支持的参数会被删除。仅保留 VLESS、Trojan、Shadowsocks、VMess、Hysteria2 和 TUIC 协议。不使用 HTTP 和 SOCKS：它们不可靠，也不适合用于绕过俄罗斯的封锁。 Shadowsocks 链接会被转换为标准 SIP002 格式并丢弃无用参数，因此同一服务器的不同写法只算一个，客户端（例如 Throne）也能无错误地解析。
 
 去重依据“地址 + 端口”：如果同一台服务器出现在多个来源中，则保留第一个版本（顺序由来源的优先级决定）。
 
-2. TCP Ping
+2. 将俄罗斯服务器作为检测起点
 
-随后进行 TCP 连接测试，初步检查服务器的可访问性，并筛除不可用或配置不完整的节点。基于 UDP 的协议（Hysteria2 和 TUIC）无法用这种方式检测，因此它们会跳过此检测，直接进入下一步。
+项目会下载俄罗斯服务器列表（https://raw.githubusercontent.com/3inker/v2ray-subscription/main/subs/all_ru.txt）。这些服务器先从 GitHub 直接接受与其他服务器相同的检测（TCP、URL Test、Speed Test）。随后检查其中最佳服务器的出口 IP：只有至少两个地理位置服务确认国家为 RU 才会被接受，因为列表中可能混有非俄罗斯服务器。最佳的一个（速度不低于 2 Mbit/s，响应时间不超过 3 秒）成为检测起点，另外两个作为备用。基于 UDP 的服务器和 XHTTP 服务器不会担任此角色。
 
-3. sing-box 配置检查
+如果没有合适的俄罗斯服务器，所有检测与以前一样从 GitHub 服务器进行（美国模式）。
 
-每台服务器都会被转换为 sing-box 配置并检查其有效性。sing-box 无法运行的服务器（例如由于传输方式不受支持或参数无效）会被排除。
+3. TCP Ping
 
-4. URL Test
+首先从 GitHub 检测 TCP 连接，剔除明显失效的服务器。然后从俄罗斯检测其余服务器：由选定的俄罗斯服务器尝试连接每个服务器。若连接被拒绝或被重置，该服务器会被排除。若数据包被静默丢弃，则由 URL Test 做最终判断。UDP 协议的服务器（Hysteria2 和 TUIC）无法用这种方式检测，会直接进入下一阶段。
 
-通过每台服务器，使用本地 sing-box 代理下载页面 https://www.wikipedia.org/。如果服务器在规定时间内（5 秒，可重试一次）返回包含真实页面内容的有效响应，则通过测试。检测过程中还会测量响应时间。
+如果俄罗斯服务器本身有故障，或结果不可信（例如几乎所有服务器都显示不可达），会改用备用俄罗斯服务器，仍失败则切换到美国模式。
 
-5. Speed Test
+4. sing-box 与 Xray 配置检查
 
-完成 URL Test 后，使用 Cloudflare Speed Test 测试每台服务器的下载速度：通过本地 sing-box 代理下载 1 MB 数据。速度以 Mbps 为单位测量。未能通过测试或速度低于最低阈值（1 Mbps）的服务器将从最终列表中移除。
+每个服务器都会被转换为 sing-box 配置并检查其有效性。sing-box 不支持 XHTTP 传输，因此这类服务器会被转换为 Xray-core 配置并由其检查。两个引擎都无法启动的服务器会被排除。
 
-这只是一个近似估计，并非对连接速度的精确测量。
+5. URL Test
 
-6. 地理位置识别
+通过每个服务器加载页面 https://www.wikipedia.org/。若服务器在规定时间内（5 秒，重试一次；俄罗斯模式为 8 秒）返回包含真实页面内容的正确响应，则通过。同时测量响应时间。
+
+在俄罗斯模式下，请求经过一条链路：GitHub、俄罗斯服务器、被测服务器、网站（同时最多 30 个请求）。只有从俄罗斯 IP 连接时仍能工作的服务器才会通过，流量在最初约 16 KB 后被切断的服务器也会因此被排除。名称中的响应时间等于链路时间减去俄罗斯服务器自身的时间。UDP 和 XHTTP 服务器不经链路检测，而是直接从 GitHub 测试。
+
+如果通过俄罗斯服务器的服务器少于 10 个，或它停止响应且备用服务器也无济于事，该阶段会以美国模式重做。
+
+6. Speed Test
+
+下载速度、国家和流量篡改检测直接从 GitHub 进行。通过服务器从 Cloudflare Speed Test 下载 1 MB 数据并计算速度（Mbit/s）。未通过检测或速度低于 1 Mbit/s 的服务器会从最终列表中排除。
+
+这只是粗略估计，并非对你连接速度的精确测量。
+
+7. 地理位置识别
 
 国家依据服务器访问互联网所使用的出口 IP 地址确定：通过服务器最多查询五个地理位置服务（Cloudflare、ip-api.com、ipwho.is、ipinfo.io、ipapi.co），并对比它们的结果。对于使用 CDN 的服务器，旗帜显示的是流量出口所在的国家，而不是服务器的实际物理位置。
 
 如果无法识别服务器的位置，则显示 🇽🇽 图标，而不是国家旗帜。
 
-7. 排除出口位于俄罗斯的服务器
+8. 排除出口位于俄罗斯的服务器
 
 出口 IP 地址位于俄罗斯的服务器会从列表中移除。
 
-8. 来自俄罗斯节点的检测
+9. 来自俄罗斯节点的检测
+
+此检测仅在美国模式下进行。在俄罗斯模式下，由通过俄罗斯服务器的真实检测（第 3 和第 5 阶段）取代。
 
 此外，还会通过 check-host.net 服务的多个俄罗斯节点检测每台服务器的 TCP 可达性。只有当所有有响应的节点都无法访问该服务器时才会将其移除（至少需要两个节点响应）。检测结果会缓存 12 小时。
 
@@ -548,20 +677,30 @@ XinZin VPN 是一个聚合型 VPN 订阅项目，将多个热门公开配置中�
 
 在使用俄罗斯节点检测之前，会先按 IP 段进行过滤。在俄罗斯，前往部分托管商和 CDN 整段 IP 的境外流量会在前约 16 KB 之后被中断：连接可以建立，但数据不再传输。这类服务器能通过云端的所有检测，却无法使用。因此会通过免费的 Team Cymru DNS 服务确定每台服务器的自治系统（ASN）。来源作者在俄罗斯本地验证过的列表（IgareckVPN、AetrisVPN）中的服务器视为已验证。其他服务器只有在其 /24 子网或其 ASN（至少两台已验证服务器，可配置）出现在已验证服务器中时才会保留。如果无法确定 ASN 或已验证服务器太少，则不应用该过滤。
 
-9. 发布
+10. 流量篡改检测
 
-服务器会被重命名为“🇩🇪|🌩️|🆗|🔒 XinZinVPN”的格式。服务器按国家分组（按国家代码字母顺序），每个国家内部依次排序：质量最好的优先，然后是新服务器（🆕），然后是安全的（🔒），然后是速度更快的。客户端（例如 Throne）仍可自行按延迟排序。
+通过每个服务器以普通 HTTP 请求两个内容已知的服务页面（浏览器用于检测网络连通性的页面）。若响应不同或发生重定向，说明该服务器篡改流量（通常用于注入广告），并会被标记为不安全（🔓）。
+
+11. 发布
+
+服务器会被重命名为“🇩🇪|🌩️|🕰️|🔒 XinZinVPN”的格式。服务器按国家分组（按国家代码字母顺序），每个国家内部依次排序：质量最好的优先，然后是新服务器（🆕），然后是安全的（🔒），然后是速度更快的。客户端（例如 Throne）仍可自行按延迟排序。
 
 名称中的图标：
 - 🇩🇪 旗帜：服务器出口所在的国家（无法确定国家时，会显示其他图标代替旗帜）。
 - 质量：根据检测时测得的下载速度和响应时间，并按免费服务器的标准评定：☁️ 一般，🌧️ 不错，🌩️ 良好，⛈️ 最佳。
 - 安全性：🔒 流量由 TLS 或 Reality 保护；🔓 没有 TLS 加密或已关闭证书验证（Throne 等客户端会将这类服务器标记为不安全）。
-- 时间：🆕 服务器在订阅中不足一天；🆗 一天或更久。
+- 时间：🆕 服务器在订阅中不足一天；🕰️ 一天或更久。
 服务器数量没有限制：所有通过检查的服务器都会发布，即使比上次少。如果新列表完全为空（例如所有来源都无法访问），则不会发布，并保留上一个版本。
 
 订阅开头会添加服务信息（名称、链接，以及包含服务器和国家数量的公告）。支持此类信息的客户端（例如 Throne）会显示这些内容。
 
-缓存与时间限制。 国家和 ASN 的识别结果保留 24 小时，流量篡改检测结果保留 12 小时（文件 cache/node_info.json），因此每小时主要只重新检测新服务器。为确保一次运行不超过 GitHub Actions 的限制（60 分钟），来自俄罗斯节点的检测和流量篡改检测只使用整体运行预算（50 分钟）中剩余的时间：时间不足时，俄罗斯节点检测会缩短或跳过。订阅在任何情况下都会发布。XHTTP 传输仅对 VLESS 服务器发布，因为客户端（例如 Throne）对其他协议不支持该传输。
+
+除主订阅外，仓库还会发布中间列表：XinZinVPN_RawServers.txt（去重后的全部服务器）、XinZinVPN_TCPServers.txt（通过 TCP）和 XinZinVPN_URLServers.txt（通过 URL Test）。
+
+订阅头部的更新时间采用莫斯科时间（MSK），表示发布时刻，即运行结束的时间。
+
+缓存与时间限制。国家和 ASN 的识别结果保存 24 小时，流量篡改检测结果保存 12 小时（文件 cache/node_info.json），因此每小时主要只重新检测新服务器。单次运行的总预算约为 166 分钟（10000 秒）：来自俄罗斯节点的检测和流量篡改检测只获得预算中剩余的时间，时间不足时会缩短或跳过。无论如何都会发布订阅。XHTTP 传输仅对 VLESS 服务器发布，因为客户端（例如 Throne）对其他协议不支持该传输。运行日志（Actions）会逐百分比输出进度，运行时错误汇总在结果表中；手动运行时可开启调试模式（debug），输出每个服务器的结果。
+
 如何使用订阅？
 XinZin VPN 是以链接列表形式（vless://、vmess://、ss:// 等）提供的标准订阅，适用于支持通过 URL 导入订阅的客户端，包括 Throne、NekoBox 和 HAPP。已在 Throne 中测试通过；其他客户端应以同样方式导入，但并未在所有客户端中验证。
 
@@ -591,7 +730,7 @@ XinZin VPN 依赖第三方项目及其服务器来源，因此无法保证订阅
 
 服务器可能在没有提前通知的情况下停止工作、被移除或发生变化。TCP Ping、URL Test 和 Speed Test 的测试结果也不代表服务器能够持续正常运行，或测得的速度始终保持不变。
 
-所有检测都在位于俄罗斯境外的 GitHub 服务器上进行，因此通过检测的服务器在你那里仍可能无法使用，例如由于网络运营商的封锁。来自俄罗斯节点的检测只能部分降低这一风险：它仅检查 TCP 可达性，无法发现基于流量内容的封锁（DPI）。
+如果找到俄罗斯中转服务器，TCP 和 URL Test 检测会通过它进行，其余检测在位于俄罗斯境外的 GitHub 服务器上进行。俄罗斯服务器位于数据中心而非家庭宽带，因此结果更接近真实情况，但仍不能保证服务器对你可用，例如由于你的运营商封锁。在美国模式下，来自俄罗斯节点的检测只能部分降低这一风险：它仅检查 TCP 可达性，无法发现基于流量内容的封锁（DPI）。
 
 服务器的地理位置识别可能存在误差，显示的国家旗帜不一定与服务器的实际所在地相符。
 说明
@@ -610,5 +749,8 @@ P.S.
 - Luxxuria: https://github.com/luxxuria/harvester
 - FastNodes: https://github.com/rtwo2/FastNodes
 - ForceRun: https://github.com/F0rc3Run/F0rc3Run
+- MyAppVPN: https://github.com/indelingDanil/MyAppVPN-subs
+- RJSXRD: https://github.com/whoahaow/rjsxrd
+- FLAT447: https://github.com/FLAT447/v2ray-lists
 
 Developed by Fafix
