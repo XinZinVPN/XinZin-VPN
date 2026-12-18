@@ -11,6 +11,7 @@ XinZin VPN — это агрегированная VPN-подписка, объ�
 5. IgareckVPN
 6. Luxxuria
 7. FastNodes
+8. ForceRun
 Подписка обновляется автоматически каждый час. Один цикл обновления занимает около 20–25 минут.
 Как это работает?
 Для обеспечения качества и актуальности списка серверов используется несколько этапов сбора, фильтрации и проверки. Все проверки выполняются автоматически на серверах GitHub Actions.
@@ -122,6 +123,7 @@ P.S.
 - NosokVPN: https://github.com/aviamastersgh/vpn-free-russia
 - Luxxuria: https://github.com/luxxuria/harvester
 - FastNodes: https://github.com/rtwo2/FastNodes
+- ForceRun: https://github.com/F0rc3Run/F0rc3Run
 🇬🇧 English (En)
 About the Project
 XinZin VPN is an aggregated VPN subscription that combines servers from several popular public VPN configurations:
@@ -132,6 +134,7 @@ XinZin VPN is an aggregated VPN subscription that combines servers from several 
 5. IgareckVPN
 6. Luxxuria
 7. FastNodes
+8. ForceRun
 The subscription is updated automatically every hour. One update cycle takes about 20–25 minutes.
 How does it work?
 To maintain the quality and availability of the server list, several collection, filtering and testing stages are performed. All checks run automatically on GitHub Actions servers.
@@ -243,6 +246,7 @@ Source repositories:
 - NosokVPN: https://github.com/aviamastersgh/vpn-free-russia
 - Luxxuria: https://github.com/luxxuria/harvester
 - FastNodes: https://github.com/rtwo2/FastNodes
+- ForceRun: https://github.com/F0rc3Run/F0rc3Run
 🇮🇷 فارسی (Fa)
 درباره پروژه
 XinZin VPN یک اشتراک تجمیعی VPN است که سرورهای چندین کانفیگ عمومی و محبوب را در یک مجموعه گردآوری می‌کند:
@@ -253,6 +257,7 @@ XinZin VPN یک اشتراک تجمیعی VPN است که سرورهای چند�
 5. IgareckVPN
 6. Luxxuria
 7. FastNodes
+8. ForceRun
 این اشتراک به‌صورت خودکار هر ساعت به‌روزرسانی می‌شود. هر چرخه به‌روزرسانی حدود ۲۰ تا ۲۵ دقیقه طول می‌کشد.
 این پروژه چگونه کار می‌کند؟
 برای حفظ کیفیت و به‌روز بودن فهرست سرورها، چند مرحله گردآوری، فیلتر و آزمایش انجام می‌شود. تمام بررسی‌ها به‌صورت خودکار روی سرورهای GitHub Actions اجرا می‌شوند.
@@ -362,6 +367,7 @@ P.S.
 - NosokVPN: https://github.com/aviamastersgh/vpn-free-russia
 - Luxxuria: https://github.com/luxxuria/harvester
 - FastNodes: https://github.com/rtwo2/FastNodes
+- ForceRun: https://github.com/F0rc3Run/F0rc3Run
 🇹🇷 Türkçe (Tr)
 Proje Hakkında
 XinZin VPN, birçok popüler ve herkese açık VPN yapılandırmasındaki sunucuları tek bir abonelikte birleştiren bir VPN projesidir.
@@ -374,6 +380,7 @@ Kullanılan kaynaklar:
 5. IgareckVPN
 6. Luxxuria
 7. FastNodes
+8. ForceRun
 Abonelik her saat otomatik olarak güncellenir. Bir güncelleme döngüsü yaklaşık 20–25 dakika sürer.
 Nasıl çalışır?
 Sunucu listesinin kalitesini ve güncelliğini korumak için birkaç toplama, filtreleme ve test aşaması uygulanır. Tüm kontroller GitHub Actions sunucularında otomatik olarak çalışır.
@@ -481,6 +488,7 @@ Kullanılan aboneliklerin kaynak depoları:
 - NosokVPN: https://github.com/aviamastersgh/vpn-free-russia
 - Luxxuria: https://github.com/luxxuria/harvester
 - FastNodes: https://github.com/rtwo2/FastNodes
+- ForceRun: https://github.com/F0rc3Run/F0rc3Run
 🇨🇳 简体中文 (Zh-CN)
 关于项目
 XinZin VPN 是一个聚合型 VPN 订阅项目，将多个热门公开配置中的服务器整合到一个订阅中。
@@ -493,6 +501,7 @@ XinZin VPN 是一个聚合型 VPN 订阅项目，将多个热门公开配置中�
 5. IgareckVPN
 6. Luxxuria
 7. FastNodes
+8. ForceRun
 订阅每小时自动更新一次，一个更新周期大约需要 20–25 分钟。
 工作原理
 为了保证服务器列表的质量和可用性，项目会执行多个收集、筛选和测试步骤。所有检测都在 GitHub Actions 服务器上自动运行。
@@ -600,5 +609,6 @@ P.S.
 - NosokVPN: https://github.com/aviamastersgh/vpn-free-russia
 - Luxxuria: https://github.com/luxxuria/harvester
 - FastNodes: https://github.com/rtwo2/FastNodes
+- ForceRun: https://github.com/F0rc3Run/F0rc3Run
 
 Developed by Fafix
