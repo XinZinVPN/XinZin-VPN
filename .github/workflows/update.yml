@@ -2,8 +2,13 @@ name: Update subscription
 
 on:
   schedule:
-    - cron: "17 */3 * * *"
+    - cron: "7 * * * *"
   workflow_dispatch:
+    inputs:
+      debug:
+        description: "Print per-server details (every TCP, URL, speed, country, tamper result)"
+        type: boolean
+        default: false
 
 concurrency:
   group: update
@@ -18,6 +23,7 @@ jobs:
     timeout-minutes: 340
     env:
       PYTHONUNBUFFERED: "1"
+      XINZIN_DEBUG: ${{ inputs.debug && '1' || '' }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
