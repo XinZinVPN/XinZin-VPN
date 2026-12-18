@@ -4,6 +4,7 @@ from concurrent.futures import ThreadPoolExecutor
 
 import dns.resolver
 
+import log
 from infocache import get_fresh, put
 
 CYMRU = "origin.asn.cymru.com"
@@ -54,8 +55,17 @@ def filter_by_asn(nodes, settings, lookup=describe, info=None):
         else:
             todo.append(node)
     stats["asn from cache"] = len(nodes) - len(todo)
+    progress = log.Progress("ASN lookup", len(todo), "server", "asn found")
+
+    def work(node):
+        result = lookup(node)
+        progress.tick(bool(result[1]))
+        log.debug("asn " + node["address"] + " " + str(result))
+        return result
+
     with ThreadPoolExecutor(max_workers=settings["asn_lookup_parallel"]) as pool:
-        results = list(pool.map(lookup, todo))
+        results = list(pool.map(work, todo))
+    progress.finish()
     for node, (ip, asn) in zip(todo, results):
         node["ip"] = ip
         node["asn"] = asn
