@@ -1,13 +1,17 @@
 import json
 import time
 
+import log
 from age import node_key
 
 
 def load_info(path):
     try:
         return json.loads(path.read_text(encoding="utf-8"))
-    except Exception:
+    except FileNotFoundError:
+        return {}
+    except Exception as error:
+        log.error("cache", "cannot read " + path.name + ": " + type(error).__name__ + " " + str(error)[:100])
         return {}
 
 
