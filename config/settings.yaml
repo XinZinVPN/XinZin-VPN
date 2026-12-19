@@ -13,7 +13,7 @@ ru_probe_enabled: true
 ru_probe_nodes: 4
 ru_probe_parallel: 4
 ru_probe_wait_seconds: 14
-ru_probe_budget_seconds: 420
+ru_probe_budget_seconds: 900
 ru_probe_ttl_hours: 12
 quality_speed_mbps: [5, 15, 30]
 quality_latency_seconds: [2.0, 1.0, 0.5]
@@ -34,8 +34,9 @@ cache_tamper_hours: 12
 ru_vantage_enabled: true
 ru_vantage_sources:
   3inker: https://raw.githubusercontent.com/3inker/v2ray-subscription/main/subs/all_ru.txt
-  proxifly_RU: https://raw.githubusercontent.com/proxifly/free-proxy-list/main/proxies/countries/RU/data.txt
 ru_vantage_max_tested: 300
+ru_pool_max_fails: 6
+ru_pool_max_size: 300
 ru_vantage_min_mbps: 1
 ru_vantage_max_latency_seconds: 3.0
 ru_vantage_candidates: 5

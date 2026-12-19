@@ -166,7 +166,7 @@ def build_shadowsocks(link, tag):
         "tag": tag,
         "server": host,
         "server_port": port,
-        "method": method,
+        "method": {"chacha20-poly1305": "chacha20-ietf-poly1305"}.get(method, method),
         "password": password,
     }
 

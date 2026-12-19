@@ -92,7 +92,13 @@ def find_vantage(nodes, settings):
     pairs = [pair for pair in pairs if id(pair[0]) in keep]
     if not pairs:
         return None, stats
+    for node, _ in pairs:
+        node["ru_ok"] = True
     pairs, speed_reasons, _ = check_speed(pairs, settings["url_test_batch_size"], settings["speed_download_bytes"], settings["speed_timeout_seconds"], settings["speed_parallel"], settings["ru_vantage_min_mbps"], label="Russian servers: speed test")
+    keep = {id(node) for node, _ in pairs}
+    for node in nodes:
+        if id(node) not in keep:
+            node["ru_ok"] = False
     stats["passed speed test"] = len(pairs)
     for reason, count in speed_reasons.most_common(5):
         stats["speed failed: " + reason] = count
@@ -111,6 +117,7 @@ def find_vantage(nodes, settings):
         if len(entries) >= settings["ru_vantage_candidates"]:
             break
         country = exit_country(node, outbound, settings["geo_timeout_seconds"])
+        node["ru_exit"] = country or ""
         if country != "RU":
             stats["exit IP is not confirmed as Russia"] += 1
             print("  skipped " + node["address"] + ":" + str(node["port"]) + ": exit IP country " + (country or "not detected"), flush=True)

@@ -21,6 +21,7 @@ from xray import build_xray_outbound, filter_valid_xray
 from singbox import filter_valid
 from check_url import check_url
 from runner import VantageDown
+from rupool import load_pool, save_pool, pool_nodes, add_found, update_checked
 from vantage import find_vantage, tcp_via_vantage, verify_chain_config
 from geo import detect_countries
 from check_speed import check_speed
@@ -175,6 +176,8 @@ def main():
     settings = yaml.safe_load((ROOT / "config" / "settings.yaml").read_text(encoding="utf-8"))
     log.set_debug(settings.get("debug_servers"))
     vantage = None
+    pool_path = ROOT / "cache" / "ru_pool.json"
+    ru_pool = load_pool(pool_path)
     section("Russian servers (test vantage)")
     if settings.get("ru_vantage_enabled"):
         started = time.time()
@@ -189,10 +192,20 @@ def main():
                 found = parse_nodes(ru_text, ru_name) + parse_proxy_nodes(ru_text, ru_name)
                 print(f"downloaded {ru_name}: {len(found)} servers")
                 ru_nodes += found
+            saved_nodes = pool_nodes(ru_pool)
+            print(f"saved Russian-exit servers from earlier runs: {len(saved_nodes)}")
+            known = {(node["address"], node["port"]) for node in saved_nodes}
+            ru_nodes = saved_nodes + [node for node in ru_nodes if (node["address"], node["port"]) not in known]
             print(f"Russian candidates in total: {len(ru_nodes)}")
             vantage, vantage_stats = find_vantage(ru_nodes, settings)
             for reason, count in vantage_stats.items():
                 print(f"  {count} x {reason}")
+            pool_stats = update_checked(ru_pool, saved_nodes, settings["ru_pool_max_fails"])
+            confirmed = [node for node in ru_nodes if node.get("ru_exit") == "RU" and node["source"] != "RU-pool"]
+            pool_stats["new from lists"] = add_found(ru_pool, confirmed)
+            print("Russian pool: " + ", ".join(f"{count} {reason}" for reason, count in pool_stats.items()) + f"; in pool now: {len(ru_pool)}")
+            save_pool(pool_path, ru_pool, settings["ru_pool_max_size"])
+            note("Russian pool", len(ru_pool))
         except Exception:
             log.error_traceback("Russian servers")
         if vantage is None:
@@ -358,8 +371,12 @@ def main():
     print(f"countries: {dict(countries.most_common(15))}")
     print(f"answered by: {dict(services_used)}")
     before = len(passed)
+    ru_exit_found = [node for node in passed if node.get("country") == "RU"]
     passed = [node for node in passed if node.get("country") != "RU"]
     print(f"removed servers with exit in RU: {before - len(passed)}")
+    if ru_exit_found:
+        print(f"saved to the Russian pool: {add_found(ru_pool, ru_exit_found)} new, {len(ru_pool)} in total")
+        save_pool(pool_path, ru_pool, settings["ru_pool_max_size"])
     note("After removing RU exit", len(passed))
     if vantage is not None:
         section("ASN filter and Russia probe")

@@ -36,7 +36,7 @@
 
 **2. Российский сервер как точка проверки**
 
-Скачивается список российских серверов (https://raw.githubusercontent.com/3inker/v2ray-subscription/main/subs/all_ru.txt; https://raw.githubusercontent.com/proxifly/free-proxy-list/main/proxies/countries/RU/data.txt). Они проходят те же проверки (TCP, URL Test, Speed Test), что и остальные, но напрямую с GitHub. Затем у лучших из них проверяется IP-адрес выхода: сервер принимается, только если не менее двух сервисов геолокации подтверждают страну RU, потому что в списке могут оказаться и нероссийские серверы. Лучший (по скорости и отклику: не менее 1 Мбит/с и отклик не более 3 с) становится точкой проверки, ещё четыре остаются запасными. Серверы на UDP-протоколах и XHTTP в этой роли не используются. Во втором списке обычные прокси SOCKS5 и HTTP из России, они используются так же.
+Скачивается список российских серверов (https://raw.githubusercontent.com/3inker/v2ray-subscription/main/subs/all_ru.txt). Они проходят те же проверки (TCP, URL Test, Speed Test), что и остальные, но напрямую с GitHub. Затем у лучших из них проверяется IP-адрес выхода: сервер принимается, только если не менее двух сервисов геолокации подтверждают страну RU, потому что в списке могут оказаться и нероссийские серверы. Лучший (по скорости и отклику: не менее 1 Мбит/с и отклик не более 3 с) становится точкой проверки, ещё четыре остаются запасными. Серверы на UDP-протоколах и XHTTP в этой роли не используются. Серверы, у которых при определении страны найден выход в России (из подписки они исключаются), сохраняются в файл cache/ru_pool.json и участвуют в этом поиске при следующих запусках: мёртвые удаляются (после 6 неудач подряд), а сменившие страну выхода исключаются сразу.
 
 Если подходящего российского сервера нет, все проверки выполняются как раньше, с серверов GitHub (режим США).
 
@@ -206,7 +206,7 @@ Duplicates are detected by the "address + port" pair: if the same server appears
 
 **2. Russian server as a test vantage point**
 
-The list of Russian servers (https://raw.githubusercontent.com/3inker/v2ray-subscription/main/subs/all_ru.txt; https://raw.githubusercontent.com/proxifly/free-proxy-list/main/proxies/countries/RU/data.txt) is downloaded. They go through the same checks (TCP, URL Test, Speed Test) as the others, but directly from GitHub. Then the exit IP of the best ones is checked: a server is accepted only if at least two geolocation services confirm the country RU, because the list may also contain non-Russian servers. The best one (by speed and response time: at least 1 Mbit/s and at most 3 s) becomes the test vantage point, four more are kept as spares. UDP-based and XHTTP servers are not used in this role. The second list contains plain SOCKS5 and HTTP proxies from Russia, they are used the same way.
+The list of Russian servers (https://raw.githubusercontent.com/3inker/v2ray-subscription/main/subs/all_ru.txt) is downloaded. They go through the same checks (TCP, URL Test, Speed Test) as the others, but directly from GitHub. Then the exit IP of the best ones is checked: a server is accepted only if at least two geolocation services confirm the country RU, because the list may also contain non-Russian servers. The best one (by speed and response time: at least 1 Mbit/s and at most 3 s) becomes the test vantage point, four more are kept as spares. UDP-based and XHTTP servers are not used in this role. Servers whose exit country turns out to be Russia during the country check (they are excluded from the subscription) are saved to cache/ru_pool.json and take part in this search on later runs: dead ones are removed (after 6 failures in a row), and those that changed their exit country are removed at once.
 
 If there is no suitable Russian server, all checks run as before, from GitHub servers (US mode).
 
@@ -376,7 +376,7 @@ This code was written by an AI because I don't know Python and am generally not 
 
 **۲. سرور روسی به‌عنوان نقطه آزمایش**
 
-فهرست سرورهای روسیه (https://raw.githubusercontent.com/3inker/v2ray-subscription/main/subs/all_ru.txt; https://raw.githubusercontent.com/proxifly/free-proxy-list/main/proxies/countries/RU/data.txt) دریافت می‌شود. این سرورها همان بررسی‌ها (TCP، URL Test و Speed Test) را مستقیماً از GitHub پشت سر می‌گذارند. سپس IP خروجی بهترین‌ها بررسی می‌شود: سرور فقط وقتی پذیرفته می‌شود که دست‌کم دو سرویس موقعیت‌یابی کشور RU را تأیید کنند، زیرا ممکن است در فهرست سرورهای غیرروسی هم باشد. بهترین سرور (دست‌کم ۱ مگابیت بر ثانیه و زمان پاسخ حداکثر ۳ ثانیه) نقطه آزمایش می‌شود و چهار سرور دیگر به‌عنوان یدک می‌مانند. سرورهای UDP و XHTTP برای این نقش استفاده نمی‌شوند. فهرست دوم شامل پروکسی‌های ساده SOCKS5 و HTTP از روسیه است و به همین شکل استفاده می‌شود.
+فهرست سرورهای روسیه (https://raw.githubusercontent.com/3inker/v2ray-subscription/main/subs/all_ru.txt) دریافت می‌شود. این سرورها همان بررسی‌ها (TCP، URL Test و Speed Test) را مستقیماً از GitHub پشت سر می‌گذارند. سپس IP خروجی بهترین‌ها بررسی می‌شود: سرور فقط وقتی پذیرفته می‌شود که دست‌کم دو سرویس موقعیت‌یابی کشور RU را تأیید کنند، زیرا ممکن است در فهرست سرورهای غیرروسی هم باشد. بهترین سرور (دست‌کم ۱ مگابیت بر ثانیه و زمان پاسخ حداکثر ۳ ثانیه) نقطه آزمایش می‌شود و چهار سرور دیگر به‌عنوان یدک می‌مانند. سرورهای UDP و XHTTP برای این نقش استفاده نمی‌شوند. سرورهایی که در تشخیص کشور خروجی آن‌ها روسیه باشد (از اشتراک حذف می‌شوند) در فایل cache/ru_pool.json ذخیره می‌شوند و در اجراهای بعدی در این جست‌وجو شرکت می‌کنند: سرورهای مرده (پس از ۶ شکست پیاپی) حذف می‌شوند و سرورهایی که کشور خروجی‌شان تغییر کند بلافاصله کنار گذاشته می‌شوند.
 
 اگر سرور روسی مناسبی نباشد، همه بررسی‌ها مانند قبل از سرورهای GitHub انجام می‌شود (حالت آمریکا).
 
@@ -548,7 +548,7 @@ P.S.
 
 **2. 将俄罗斯服务器作为检测起点**
 
-项目会下载俄罗斯服务器列表（https://raw.githubusercontent.com/3inker/v2ray-subscription/main/subs/all_ru.txt；https://raw.githubusercontent.com/proxifly/free-proxy-list/main/proxies/countries/RU/data.txt）。这些服务器先从 GitHub 直接接受与其他服务器相同的检测（TCP、URL Test、Speed Test）。随后检查其中最佳服务器的出口 IP：只有至少两个地理位置服务确认国家为 RU 才会被接受，因为列表中可能混有非俄罗斯服务器。最佳的一个（速度不低于 1 Mbit/s，响应时间不超过 3 秒）成为检测起点，另外四个作为备用。基于 UDP 的服务器和 XHTTP 服务器不会担任此角色。第二个列表包含来自俄罗斯的普通 SOCKS5 和 HTTP 代理，用法相同。
+项目会下载俄罗斯服务器列表（https://raw.githubusercontent.com/3inker/v2ray-subscription/main/subs/all_ru.txt）。这些服务器先从 GitHub 直接接受与其他服务器相同的检测（TCP、URL Test、Speed Test）。随后检查其中最佳服务器的出口 IP：只有至少两个地理位置服务确认国家为 RU 才会被接受，因为列表中可能混有非俄罗斯服务器。最佳的一个（速度不低于 1 Mbit/s，响应时间不超过 3 秒）成为检测起点，另外四个作为备用。基于 UDP 的服务器和 XHTTP 服务器不会担任此角色。在国家识别中发现出口位于俄罗斯的服务器（它们会从订阅中排除）会被保存到 cache/ru_pool.json，并在之后的运行中参与这一搜索：失效的服务器（连续失败 6 次后）会被删除，出口国家发生变化的服务器会立即被排除。
 
 如果没有合适的俄罗斯服务器，所有检测与以前一样从 GitHub 服务器进行（美国模式）。
 
@@ -722,7 +722,7 @@ Yinelenenler "adres + port" çiftine göre belirlenir: aynı sunucu birden fazla
 
 **2. Test noktası olarak Rus sunucu**
 
-Rus sunucuların listesi (https://raw.githubusercontent.com/3inker/v2ray-subscription/main/subs/all_ru.txt; https://raw.githubusercontent.com/proxifly/free-proxy-list/main/proxies/countries/RU/data.txt) indirilir. Bu sunucular diğerleriyle aynı kontrollerden (TCP, URL Test, Speed Test) doğrudan GitHub'dan geçer. Ardından en iyilerin çıkış IP'si kontrol edilir: sunucu yalnızca en az iki coğrafi konum servisi RU ülkesini doğrularsa kabul edilir, çünkü listede Rus olmayan sunucular da olabilir. En iyisi (en az 1 Mbit/s ve en fazla 3 sn yanıt süresi) test noktası olur, dört sunucu yedek kalır. UDP tabanlı ve XHTTP sunucular bu rolde kullanılmaz. İkinci liste Rusya'dan düz SOCKS5 ve HTTP proxy'leri içerir, aynı şekilde kullanılırlar.
+Rus sunucuların listesi (https://raw.githubusercontent.com/3inker/v2ray-subscription/main/subs/all_ru.txt) indirilir. Bu sunucular diğerleriyle aynı kontrollerden (TCP, URL Test, Speed Test) doğrudan GitHub'dan geçer. Ardından en iyilerin çıkış IP'si kontrol edilir: sunucu yalnızca en az iki coğrafi konum servisi RU ülkesini doğrularsa kabul edilir, çünkü listede Rus olmayan sunucular da olabilir. En iyisi (en az 1 Mbit/s ve en fazla 3 sn yanıt süresi) test noktası olur, dört sunucu yedek kalır. UDP tabanlı ve XHTTP sunucular bu rolde kullanılmaz. Ülke tespitinde çıkışı Rusya çıkan sunucular (abonelikten çıkarılırlar) cache/ru_pool.json dosyasına kaydedilir ve sonraki çalışmalarda bu aramaya katılır: ölü olanlar (art arda 6 başarısızlıktan sonra) silinir, çıkış ülkesini değiştirenler hemen çıkarılır.
 
 Uygun bir Rus sunucu yoksa tüm kontroller eskisi gibi GitHub sunucularından yapılır (ABD modu).
 

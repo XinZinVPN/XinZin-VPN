@@ -182,7 +182,7 @@ def sanitize_ss(link):
         userinfo = base64.b64decode(fix_b64(userinfo)).decode("utf-8")
     method, password = userinfo.split(":", 1)
     host, _, port = hostport.strip().rpartition(":")
-    method = method.strip()
+    method = {"chacha20-poly1305": "chacha20-ietf-poly1305"}.get(method.strip(), method.strip())
     if not method or not password or not host or not 0 < int(port) < 65536:
         raise ValueError("ss incomplete")
     encoded = base64.urlsafe_b64encode((method + ":" + password).encode("utf-8")).decode("ascii").rstrip("=")
