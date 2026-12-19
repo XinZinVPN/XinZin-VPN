@@ -1,3 +1,4 @@
+import re
 import base64
 import urllib.request
 from collections import Counter
@@ -75,6 +76,18 @@ def parse_nodes(text, source_name):
         node["name"] = link_name(line)
         node["source"] = source_name
         nodes.append(node)
+    return nodes
+
+
+def parse_proxy_nodes(text, source_name):
+    nodes = []
+    seen = set()
+    for line in text.splitlines():
+        match = re.match(r"^(socks5|http)://(\d{1,3}(?:\.\d{1,3}){3}):(\d{1,5})$", line.strip())
+        if not match or not 0 < int(match.group(3)) < 65536 or (match.group(2), match.group(3)) in seen:
+            continue
+        seen.add((match.group(2), match.group(3)))
+        nodes.append({"protocol": "socks" if match.group(1) == "socks5" else "http", "address": match.group(2), "port": int(match.group(3)), "link": line.strip(), "name": "", "source": source_name})
     return nodes
 
 
@@ -166,8 +179,17 @@ def main():
     if settings.get("ru_vantage_enabled"):
         started = time.time()
         try:
-            ru_nodes = parse_nodes(download(settings["ru_vantage_url"]), "RU")
-            print(f"downloaded Russian list: {len(ru_nodes)} servers")
+            ru_nodes = []
+            for ru_name, ru_url in settings["ru_vantage_sources"].items():
+                try:
+                    ru_text = download(ru_url)
+                except Exception as error:
+                    log.error("Russian servers", ru_name + ": " + type(error).__name__ + " " + str(error)[:100])
+                    continue
+                found = parse_nodes(ru_text, ru_name) + parse_proxy_nodes(ru_text, ru_name)
+                print(f"downloaded {ru_name}: {len(found)} servers")
+                ru_nodes += found
+            print(f"Russian candidates in total: {len(ru_nodes)}")
             vantage, vantage_stats = find_vantage(ru_nodes, settings)
             for reason, count in vantage_stats.items():
                 print(f"  {count} x {reason}")

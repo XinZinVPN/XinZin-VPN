@@ -36,7 +36,7 @@
 
 **2. Российский сервер как точка проверки**
 
-Скачивается список российских серверов (https://raw.githubusercontent.com/3inker/v2ray-subscription/main/subs/all_ru.txt). Они проходят те же проверки (TCP, URL Test, Speed Test), что и остальные, но напрямую с GitHub. Затем у лучших из них проверяется IP-адрес выхода: сервер принимается, только если не менее двух сервисов геолокации подтверждают страну RU, потому что в списке могут оказаться и нероссийские серверы. Лучший (по скорости и отклику: не менее 2 Мбит/с и отклик не более 3 с) становится точкой проверки, ещё два остаются запасными. Серверы на UDP-протоколах и XHTTP в этой роли не используются.
+Скачивается список российских серверов (https://raw.githubusercontent.com/3inker/v2ray-subscription/main/subs/all_ru.txt; https://raw.githubusercontent.com/proxifly/free-proxy-list/main/proxies/countries/RU/data.txt). Они проходят те же проверки (TCP, URL Test, Speed Test), что и остальные, но напрямую с GitHub. Затем у лучших из них проверяется IP-адрес выхода: сервер принимается, только если не менее двух сервисов геолокации подтверждают страну RU, потому что в списке могут оказаться и нероссийские серверы. Лучший (по скорости и отклику: не менее 1 Мбит/с и отклик не более 3 с) становится точкой проверки, ещё четыре остаются запасными. Серверы на UDP-протоколах и XHTTP в этой роли не используются. Во втором списке обычные прокси SOCKS5 и HTTP из России, они используются так же.
 
 Если подходящего российского сервера нет, все проверки выполняются как раньше, с серверов GitHub (режим США).
 
@@ -54,7 +54,7 @@
 
 Через каждый сервер загружается страница https://www.wikipedia.org/. Сервер проходит проверку, если за отведённое время возвращает корректный ответ с реальным содержимым страницы (5 секунд и одна повторная попытка; в российском режиме 8 секунд). Также измеряется время отклика.
 
-В российском режиме запрос идёт по цепочке: GitHub, российский сервер, проверяемый сервер, сайт (до 30 запросов одновременно). Сервер проходит проверку, только если он работает при подключении с российского IP, в том числе отсеиваются серверы, на которых трафик обрывается после первых ~16 КБ. Отклик в названии рассчитывается как время цепочки минус время самого российского сервера. Серверы на UDP-протоколах и XHTTP по цепочке не проверяются и тестируются напрямую с GitHub.
+В российском режиме запрос идёт по цепочке: GitHub, российский сервер, проверяемый сервер, сайт (до 15 запросов одновременно). Сервер проходит проверку, только если он работает при подключении с российского IP, в том числе отсеиваются серверы, на которых трафик обрывается после первых ~16 КБ. Отклик в названии рассчитывается как время цепочки минус время самого российского сервера. Серверы на UDP-протоколах и XHTTP по цепочке не проверяются и тестируются напрямую с GitHub.
 
 Если через российский сервер прошло меньше 10 серверов или он перестал отвечать, а запасные тоже не помогли, этап повторяется в режиме США.
 
@@ -206,7 +206,7 @@ Duplicates are detected by the "address + port" pair: if the same server appears
 
 **2. Russian server as a test vantage point**
 
-The list of Russian servers (https://raw.githubusercontent.com/3inker/v2ray-subscription/main/subs/all_ru.txt) is downloaded. They go through the same checks (TCP, URL Test, Speed Test) as the others, but directly from GitHub. Then the exit IP of the best ones is checked: a server is accepted only if at least two geolocation services confirm the country RU, because the list may also contain non-Russian servers. The best one (by speed and response time: at least 2 Mbit/s and at most 3 s) becomes the test vantage point, two more are kept as spares. UDP-based and XHTTP servers are not used in this role.
+The list of Russian servers (https://raw.githubusercontent.com/3inker/v2ray-subscription/main/subs/all_ru.txt; https://raw.githubusercontent.com/proxifly/free-proxy-list/main/proxies/countries/RU/data.txt) is downloaded. They go through the same checks (TCP, URL Test, Speed Test) as the others, but directly from GitHub. Then the exit IP of the best ones is checked: a server is accepted only if at least two geolocation services confirm the country RU, because the list may also contain non-Russian servers. The best one (by speed and response time: at least 1 Mbit/s and at most 3 s) becomes the test vantage point, four more are kept as spares. UDP-based and XHTTP servers are not used in this role. The second list contains plain SOCKS5 and HTTP proxies from Russia, they are used the same way.
 
 If there is no suitable Russian server, all checks run as before, from GitHub servers (US mode).
 
@@ -224,7 +224,7 @@ Each server is converted into a sing-box configuration and checked for validity.
 
 The page https://www.wikipedia.org/ is loaded through each server. A server passes if it returns a correct response with real page content in the allowed time (5 seconds and one retry; 8 seconds in Russian mode). The response time is also measured.
 
-In Russian mode the request goes through a chain: GitHub, Russian server, tested server, website (up to 30 requests at a time). A server passes only if it works when connected from a Russian IP, which also removes servers where traffic is cut after the first ~16 KB. The response time in the name is the chain time minus the time of the Russian server itself. UDP-based and XHTTP servers are not tested through the chain and are tested directly from GitHub.
+In Russian mode the request goes through a chain: GitHub, Russian server, tested server, website (up to 15 requests at a time). A server passes only if it works when connected from a Russian IP, which also removes servers where traffic is cut after the first ~16 KB. The response time in the name is the chain time minus the time of the Russian server itself. UDP-based and XHTTP servers are not tested through the chain and are tested directly from GitHub.
 
 If fewer than 10 servers passed through the Russian server, or it stopped responding and the spares did not help either, the stage is repeated in US mode.
 
@@ -358,9 +358,9 @@ This code was written by an AI because I don't know Python and am generally not 
 6. Luxxuria
 7. FastNodes
 8. ForceRun
-۹. MyAppVPN
-۱۰. RJSXRD
-۱۱. FLAT447
+9. MyAppVPN
+10. RJSXRD
+11. FLAT447
 
 این اشتراک به‌صورت خودکار هر ساعت به‌روزرسانی می‌شود. هر چرخه به‌روزرسانی حدود ۲۰ تا ۳۰ دقیقه طول می‌کشد.
 
@@ -376,7 +376,7 @@ This code was written by an AI because I don't know Python and am generally not 
 
 **۲. سرور روسی به‌عنوان نقطه آزمایش**
 
-فهرست سرورهای روسیه (https://raw.githubusercontent.com/3inker/v2ray-subscription/main/subs/all_ru.txt) دریافت می‌شود. این سرورها همان بررسی‌ها (TCP، URL Test و Speed Test) را مستقیماً از GitHub پشت سر می‌گذارند. سپس IP خروجی بهترین‌ها بررسی می‌شود: سرور فقط وقتی پذیرفته می‌شود که دست‌کم دو سرویس موقعیت‌یابی کشور RU را تأیید کنند، زیرا ممکن است در فهرست سرورهای غیرروسی هم باشد. بهترین سرور (دست‌کم ۲ مگابیت بر ثانیه و زمان پاسخ حداکثر ۳ ثانیه) نقطه آزمایش می‌شود و دو سرور دیگر به‌عنوان یدک می‌مانند. سرورهای UDP و XHTTP برای این نقش استفاده نمی‌شوند.
+فهرست سرورهای روسیه (https://raw.githubusercontent.com/3inker/v2ray-subscription/main/subs/all_ru.txt; https://raw.githubusercontent.com/proxifly/free-proxy-list/main/proxies/countries/RU/data.txt) دریافت می‌شود. این سرورها همان بررسی‌ها (TCP، URL Test و Speed Test) را مستقیماً از GitHub پشت سر می‌گذارند. سپس IP خروجی بهترین‌ها بررسی می‌شود: سرور فقط وقتی پذیرفته می‌شود که دست‌کم دو سرویس موقعیت‌یابی کشور RU را تأیید کنند، زیرا ممکن است در فهرست سرورهای غیرروسی هم باشد. بهترین سرور (دست‌کم ۱ مگابیت بر ثانیه و زمان پاسخ حداکثر ۳ ثانیه) نقطه آزمایش می‌شود و چهار سرور دیگر به‌عنوان یدک می‌مانند. سرورهای UDP و XHTTP برای این نقش استفاده نمی‌شوند. فهرست دوم شامل پروکسی‌های ساده SOCKS5 و HTTP از روسیه است و به همین شکل استفاده می‌شود.
 
 اگر سرور روسی مناسبی نباشد، همه بررسی‌ها مانند قبل از سرورهای GitHub انجام می‌شود (حالت آمریکا).
 
@@ -542,13 +542,13 @@ P.S.
 
 **1. 收集、规范化与去重**
 
-首先从所有来源收集服务器。链接会被整理为客户端可以接受的统一格式，无效或不受支持的参数会被删除。仅保留 VLESS、Trojan、Shadowsocks、VMess、Hysteria2 和 TUIC 协议。不使用 HTTP 和 SOCKS：它们不可靠，也不适合用于绕过俄罗斯的封锁。 Shadowsocks 链接会被转换为标准 SIP002 格式并丢弃无用参数，因此同一服务器的不同写法只算一个，客户端（例如 Throne）也能无错误地解析。
+首先从所有来源收集服务器。链接会被整理为客户端可以接受的统一格式，无效或不受支持的参数会被删除。仅保留 VLESS、Trojan、Shadowsocks、VMess、Hysteria2 和 TUIC 协议。不使用 HTTP 和 SOCKS：它们不可靠，也不适合用于绕过俄罗斯的封锁。Shadowsocks 链接会被转换为标准 SIP002 格式并丢弃无用参数，因此同一服务器的不同写法只算一个，客户端（例如 Throne）也能无错误地解析。
 
 去重依据“地址 + 端口”：如果同一台服务器出现在多个来源中，则保留第一个版本（顺序由来源的优先级决定）。
 
 **2. 将俄罗斯服务器作为检测起点**
 
-项目会下载俄罗斯服务器列表（https://raw.githubusercontent.com/3inker/v2ray-subscription/main/subs/all_ru.txt）。这些服务器先从 GitHub 直接接受与其他服务器相同的检测（TCP、URL Test、Speed Test）。随后检查其中最佳服务器的出口 IP：只有至少两个地理位置服务确认国家为 RU 才会被接受，因为列表中可能混有非俄罗斯服务器。最佳的一个（速度不低于 2 Mbit/s，响应时间不超过 3 秒）成为检测起点，另外两个作为备用。基于 UDP 的服务器和 XHTTP 服务器不会担任此角色。
+项目会下载俄罗斯服务器列表（https://raw.githubusercontent.com/3inker/v2ray-subscription/main/subs/all_ru.txt；https://raw.githubusercontent.com/proxifly/free-proxy-list/main/proxies/countries/RU/data.txt）。这些服务器先从 GitHub 直接接受与其他服务器相同的检测（TCP、URL Test、Speed Test）。随后检查其中最佳服务器的出口 IP：只有至少两个地理位置服务确认国家为 RU 才会被接受，因为列表中可能混有非俄罗斯服务器。最佳的一个（速度不低于 1 Mbit/s，响应时间不超过 3 秒）成为检测起点，另外四个作为备用。基于 UDP 的服务器和 XHTTP 服务器不会担任此角色。第二个列表包含来自俄罗斯的普通 SOCKS5 和 HTTP 代理，用法相同。
 
 如果没有合适的俄罗斯服务器，所有检测与以前一样从 GitHub 服务器进行（美国模式）。
 
@@ -592,9 +592,9 @@ P.S.
 
 此外，还会通过 check-host.net 服务的多个俄罗斯节点检测每台服务器的 TCP 可达性。只有当所有有响应的节点都无法访问该服务器时才会将其移除（至少需要两个节点响应）。检测结果会缓存 12 小时。
 
-此检测不适用于基于 UDP 的协议的服务器，也不适用于面向俄罗斯的 IgareckVPN、AetrisVPN、MyAppVPN 和 Luxxuria 列表中的服务器。如果检测服务不可用，则跳过此步骤，不会移除任何服务器。
+此检测不适用于基于 UDP 的协议的服务器，也不适用于面向俄罗斯的 IgareckVPN 和 AetrisVPN 列表中的服务器。如果检测服务不可用，则跳过此步骤，不会移除任何服务器。
 
-在使用俄罗斯节点检测之前，会先按 IP 段进行过滤。在俄罗斯，前往部分托管商和 CDN 整段 IP 的境外流量会在前约 16 KB 之后被中断：连接可以建立，但数据不再传输。这类服务器能通过云端的所有检测，却无法使用。因此会通过免费的 Team Cymru DNS 服务确定每台服务器的自治系统（ASN）。来源作者在俄罗斯本地验证过的列表（IgareckVPN、AetrisVPN、MyAppVPN、Luxxuria）中的服务器视为已验证。其他服务器只有在其 /24 子网或其 ASN（至少两台已验证服务器，可配置）出现在已验证服务器中时才会保留。如果无法确定 ASN 或已验证服务器太少，则不应用该过滤。
+在使用俄罗斯节点检测之前，会先按 IP 段进行过滤。在俄罗斯，前往部分托管商和 CDN 整段 IP 的境外流量会在前约 16 KB 之后被中断：连接可以建立，但数据不再传输。这类服务器能通过云端的所有检测，却无法使用。因此会通过免费的 Team Cymru DNS 服务确定每台服务器的自治系统（ASN）。来源作者在俄罗斯本地验证过的列表（IgareckVPN、AetrisVPN）中的服务器视为已验证。其他服务器只有在其 /24 子网或其 ASN（至少两台已验证服务器，可配置）出现在已验证服务器中时才会保留。如果无法确定 ASN 或已验证服务器太少，则不应用该过滤。
 
 **10. 流量篡改检测**
 
@@ -619,7 +619,7 @@ P.S.
 
 订阅头部的更新时间采用莫斯科时间（MSK），表示发布时刻，即运行结束的时间。
 
-**缓存与时间限制。** 国家和 ASN 的识别结果保存 24 小时，流量篡改检测结果保存 12 小时（文件 cache/node_info.json），因此每小时主要只重新检测新服务器。单次运行的总预算约为 166 分钟（10000 秒）：来自俄罗斯节点的检测和流量篡改检测只获得预算中剩余的时间，时间不足时会缩短或跳过。无论如何都会发布订阅。XHTTP 传输仅对 VLESS 服务器发布，因为客户端（例如 Throne）对其他协议不支持该传输。运行日志（Actions）会逐百分比输出进度，运行时错误汇总在结果表中；手动运行时可开启调试模式（debug），输出每个服务器的结果。
+**缓存与时间限制。**国家和 ASN 的识别结果保存 24 小时，流量篡改检测结果保存 12 小时（文件 cache/node_info.json），因此每小时主要只重新检测新服务器。单次运行的总预算约为 166 分钟（10000 秒）：来自俄罗斯节点的检测和流量篡改检测只获得预算中剩余的时间，时间不足时会缩短或跳过。无论如何都会发布订阅。XHTTP 传输仅对 VLESS 服务器发布，因为客户端（例如 Throne）对其他协议不支持该传输。运行日志（Actions）会逐百分比输出进度，运行时错误汇总在结果表中；手动运行时可开启调试模式（debug），输出每个服务器的结果。
 
 ### 如何使用订阅？
 
@@ -636,6 +636,7 @@ XinZin VPN 是以链接列表形式（vless://、vmess://、ss:// 等）提供�
 7. 选择一个服务器并连接。
 
 **NekoBox：**
+
 - 打开应用。
 - 进入配置页面。
 - 点击 +，选择通过 URL 导入。
@@ -643,6 +644,7 @@ XinZin VPN 是以链接列表形式（vless://、vmess://、ss:// 等）提供�
 - 更新配置，然后选择服务器。
 
 **Throne / HAPP：**
+
 - 打开应用。
 - 进入配置文件或订阅页面。
 - 通过 URL 添加新的订阅。
@@ -720,7 +722,7 @@ Yinelenenler "adres + port" çiftine göre belirlenir: aynı sunucu birden fazla
 
 **2. Test noktası olarak Rus sunucu**
 
-Rus sunucuların listesi (https://raw.githubusercontent.com/3inker/v2ray-subscription/main/subs/all_ru.txt) indirilir. Bu sunucular diğerleriyle aynı kontrollerden (TCP, URL Test, Speed Test) doğrudan GitHub'dan geçer. Ardından en iyilerin çıkış IP'si kontrol edilir: sunucu yalnızca en az iki coğrafi konum servisi RU ülkesini doğrularsa kabul edilir, çünkü listede Rus olmayan sunucular da olabilir. En iyisi (en az 2 Mbit/s ve en fazla 3 sn yanıt süresi) test noktası olur, iki sunucu yedek kalır. UDP tabanlı ve XHTTP sunucular bu rolde kullanılmaz.
+Rus sunucuların listesi (https://raw.githubusercontent.com/3inker/v2ray-subscription/main/subs/all_ru.txt; https://raw.githubusercontent.com/proxifly/free-proxy-list/main/proxies/countries/RU/data.txt) indirilir. Bu sunucular diğerleriyle aynı kontrollerden (TCP, URL Test, Speed Test) doğrudan GitHub'dan geçer. Ardından en iyilerin çıkış IP'si kontrol edilir: sunucu yalnızca en az iki coğrafi konum servisi RU ülkesini doğrularsa kabul edilir, çünkü listede Rus olmayan sunucular da olabilir. En iyisi (en az 1 Mbit/s ve en fazla 3 sn yanıt süresi) test noktası olur, dört sunucu yedek kalır. UDP tabanlı ve XHTTP sunucular bu rolde kullanılmaz. İkinci liste Rusya'dan düz SOCKS5 ve HTTP proxy'leri içerir, aynı şekilde kullanılırlar.
 
 Uygun bir Rus sunucu yoksa tüm kontroller eskisi gibi GitHub sunucularından yapılır (ABD modu).
 

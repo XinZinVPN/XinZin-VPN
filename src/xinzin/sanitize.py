@@ -62,7 +62,24 @@ def clean_extra(value):
         return ""
     if not isinstance(data, dict) or not data:
         return ""
-    return json.dumps(data, ensure_ascii=False, separators=(",", ":"))
+    return json.dumps(normalize_ranges(data), ensure_ascii=False, separators=(",", ":"))
+
+
+RANGE_FIELDS = {"scMaxEachPostBytes", "scMinPostsIntervalMs", "scStreamUpServerSecs", "xPaddingBytes", "maxConcurrency", "maxConnections", "cMaxReuseTimes", "hMaxRequestTimes", "hMaxReusableSecs"}
+
+
+def normalize_ranges(data):
+    result = {}
+    for key, value in data.items():
+        if isinstance(value, dict):
+            result[key] = normalize_ranges(value)
+        elif key in RANGE_FIELDS and isinstance(value, (int, float)) and not isinstance(value, bool):
+            result[key] = str(int(value))
+        elif key in RANGE_FIELDS and isinstance(value, str):
+            result[key] = value.strip().lstrip("+")
+        else:
+            result[key] = value
+    return result
 
 
 def sanitize_vless_trojan(link, scheme):

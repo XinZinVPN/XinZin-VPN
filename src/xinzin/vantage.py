@@ -1,3 +1,4 @@
+import random
 import socket
 import time
 from collections import Counter
@@ -38,6 +39,14 @@ class Vantage:
         return self.index < len(self.entries)
 
 
+def make_outbound(node, tag):
+    if node["protocol"] == "socks":
+        return {"type": "socks", "tag": tag, "server": node["address"], "server_port": node["port"], "version": "5"}
+    if node["protocol"] == "http":
+        return {"type": "http", "tag": tag, "server": node["address"], "server_port": node["port"]}
+    return build_outbound(node["link"], tag)
+
+
 def exit_country(node, outbound, timeout):
     with ProxyBatch([(node, outbound)]) as proxies:
         if not proxies.ready:
@@ -54,10 +63,14 @@ def find_vantage(nodes, settings):
         return None, stats
     alive, _ = check_tcp(usable, settings["tcp_timeout_seconds"], settings["tcp_parallel"], "Russian servers: TCP check")
     stats["alive by TCP"] = len(alive)
+    limit = settings["ru_vantage_max_tested"]
+    if len(alive) > limit:
+        stats["not tested (limit)"] = len(alive) - limit
+        alive = random.sample(alive, limit)
     built = []
     for index, node in enumerate(alive):
         try:
-            built.append((node, build_outbound(node["link"], "RUV_" + str(index))))
+            built.append((node, make_outbound(node, "RUV_" + str(index))))
         except XrayOnly:
             stats["xhttp (cannot carry a chain)"] += 1
         except Exception as error:
