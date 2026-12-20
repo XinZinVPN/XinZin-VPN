@@ -110,7 +110,7 @@ def build_vless(link, tag):
         raise ValueError("security " + security)
     kind = first(params, "type", "tcp")
     if kind == "tcp" and first(params, "headerType") == "http":
-        raise ValueError("tcp http header")
+        raise XrayOnly("tcp http header")
     transport = build_transport(kind, first(params, "path"), first(params, "host"), first(params, "serviceName") or first(params, "path"))
     if transport:
         outbound["transport"] = transport
@@ -133,11 +133,17 @@ def build_trojan(link, tag):
     if security in ("tls", ""):
         insecure = is_true(first(params, "allowInsecure")) or is_true(first(params, "insecure"))
         outbound["tls"] = build_tls(first(params, "sni") or first(params, "peer") or first(params, "host"), first(params, "fp"), first(params, "alpn"), insecure)
+    elif security == "reality":
+        if not first(params, "pbk"):
+            raise ValueError("reality without key")
+        if not first(params, "sni"):
+            raise ValueError("reality without sni")
+        outbound["tls"] = build_tls(first(params, "sni"), first(params, "fp"), first(params, "alpn"), False, first(params, "pbk"), first(params, "sid"))
     elif security != "none":
         raise ValueError("security " + security)
     kind = first(params, "type", "tcp")
     if kind == "tcp" and first(params, "headerType") == "http":
-        raise ValueError("tcp http header")
+        raise XrayOnly("tcp http header")
     transport = build_transport(kind, first(params, "path"), first(params, "host"), first(params, "serviceName") or first(params, "path"))
     if transport:
         outbound["transport"] = transport
@@ -189,7 +195,9 @@ def build_vmess(link, tag):
         outbound["tls"] = build_tls(str(data.get("sni") or host), str(data.get("fp") or ""), str(data.get("alpn") or ""), is_true(data.get("allowInsecure", "")))
     kind = str(data.get("net") or "tcp")
     if kind == "tcp" and str(data.get("type") or "none") not in ("none", ""):
-        raise ValueError("tcp http header")
+        if str(data.get("type")).lower() != "http":
+            raise ValueError("tcp header " + str(data.get("type")))
+        raise XrayOnly("tcp http header")
     transport = build_transport(kind, path, host, path)
     if transport:
         outbound["transport"] = transport

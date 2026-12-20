@@ -15,11 +15,7 @@ def load_pool(path):
     return data if isinstance(data, dict) else {}
 
 
-def save_pool(path, pool, max_size):
-    if len(pool) > max_size:
-        keep = sorted(pool.items(), key=lambda item: -item[1].get("last_ok", 0))[:max_size]
-        pool.clear()
-        pool.update(keep)
+def save_pool(path, pool):
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(pool, ensure_ascii=False, indent=0, sort_keys=True), encoding="utf-8")
 

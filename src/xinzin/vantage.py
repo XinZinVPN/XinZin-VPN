@@ -1,4 +1,3 @@
-import random
 import socket
 import time
 from collections import Counter
@@ -8,7 +7,7 @@ import log
 from check_speed import check_speed
 from check_tcp import UDP_PROTOCOLS, check_tcp
 from check_url import check_url
-from geo import decide, lookup_country
+from geo import decide, detect_countries, lookup_country
 from outbounds import XrayOnly, build_outbound
 from runner import BASE_PORT, CHAIN_TAG, ProxyBatch, VantageDown, build_singbox_run_config
 from singbox import filter_valid, run_check
@@ -39,14 +38,6 @@ class Vantage:
         return self.index < len(self.entries)
 
 
-def make_outbound(node, tag):
-    if node["protocol"] == "socks":
-        return {"type": "socks", "tag": tag, "server": node["address"], "server_port": node["port"], "version": "5"}
-    if node["protocol"] == "http":
-        return {"type": "http", "tag": tag, "server": node["address"], "server_port": node["port"]}
-    return build_outbound(node["link"], tag)
-
-
 def exit_country(node, outbound, timeout):
     with ProxyBatch([(node, outbound)]) as proxies:
         if not proxies.ready:
@@ -63,14 +54,10 @@ def find_vantage(nodes, settings):
         return None, stats
     alive, _ = check_tcp(usable, settings["tcp_timeout_seconds"], settings["tcp_parallel"], "Russian servers: TCP check")
     stats["alive by TCP"] = len(alive)
-    limit = settings["ru_vantage_max_tested"]
-    if len(alive) > limit:
-        stats["not tested (limit)"] = len(alive) - limit
-        alive = random.sample(alive, limit)
     built = []
     for index, node in enumerate(alive):
         try:
-            built.append((node, make_outbound(node, "RUV_" + str(index))))
+            built.append((node, build_outbound(node["link"], "RUV_" + str(index))))
         except XrayOnly:
             stats["xhttp (cannot carry a chain)"] += 1
         except Exception as error:
@@ -102,28 +89,23 @@ def find_vantage(nodes, settings):
     stats["passed speed test"] = len(pairs)
     for reason, count in speed_reasons.most_common(5):
         stats["speed failed: " + reason] = count
+    detect_countries(pairs, settings["url_test_batch_size"], settings["geo_timeout_seconds"])
     ranked = []
     for node, outbound in pairs:
+        node["ru_exit"] = node.get("country") or ""
+        if node["ru_exit"] != "RU":
+            stats["exit IP is not confirmed as Russia"] += 1
+            log.debug("russian server " + node["address"] + ":" + str(node["port"]) + " exit IP country " + (node["ru_exit"] or "not detected"))
+            continue
         if node["latency"] > settings["ru_vantage_max_latency_seconds"]:
-            stats["too slow to answer (latency)"] += 1
+            stats["Russian exit, but too slow to answer (latency)"] += 1
             continue
         ranked.append((node["speed"] / (node["latency"] + 0.5), node, outbound))
     ranked.sort(key=lambda item: -item[0])
-    print("Good Russian servers: " + str(len(ranked)), flush=True)
+    print("Servers with a confirmed Russian exit IP: " + str(len(ranked)), flush=True)
     for score, node, outbound in ranked[:10]:
         print("  " + node["address"] + ":" + str(node["port"]) + " " + node["protocol"] + " [" + str(node.get("source")) + "] " + str(node["speed"]) + " Mbit/s, " + str(node["latency"]) + " s, score " + str(round(score, 2)), flush=True)
-    entries = []
-    for score, node, outbound in ranked:
-        if len(entries) >= settings["ru_vantage_candidates"]:
-            break
-        country = exit_country(node, outbound, settings["geo_timeout_seconds"])
-        node["ru_exit"] = country or ""
-        if country != "RU":
-            stats["exit IP is not confirmed as Russia"] += 1
-            print("  skipped " + node["address"] + ":" + str(node["port"]) + ": exit IP country " + (country or "not detected"), flush=True)
-            continue
-        print("  confirmed " + node["address"] + ":" + str(node["port"]) + ": exit IP is in RU", flush=True)
-        entries.append({"node": node, "outbound": outbound, "speed": node["speed"], "latency": node["latency"], "score": score})
+    entries = [{"node": node, "outbound": outbound, "speed": node["speed"], "latency": node["latency"], "score": score} for score, node, outbound in ranked[:settings["ru_vantage_candidates"]]]
     if not entries:
         return None, stats
     return Vantage(entries), stats

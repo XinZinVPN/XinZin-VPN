@@ -40,6 +40,12 @@ def build_stream(network, security, fields):
         if host:
             settings["host"] = host
         stream["httpupgradeSettings"] = settings
+    elif kind == "tcp" and fields.get("header") == "http":
+        hosts = [item.strip() for item in host.split(",") if item.strip()]
+        request = {"version": "1.1", "method": "GET", "path": [item for item in path.split(",") if item] or ["/"]}
+        if hosts:
+            request["headers"] = {"Host": hosts}
+        stream["tcpSettings"] = {"header": {"type": "http", "request": request}}
     elif kind == "xhttp":
         settings = {"path": path, "mode": fields.get("mode") or "auto"}
         if host:
@@ -98,6 +104,7 @@ def build_vmess_xray(link, tag):
         "fp": str(data.get("fp") or ""),
         "alpn": str(data.get("alpn") or ""),
         "insecure": is_true(data.get("allowInsecure", "")),
+        "header": str(data.get("type") or "none").lower(),
     }
     stream = build_stream(str(data.get("net") or "tcp").lower(), security, fields)
     user = {"id": str(data["id"]).strip(), "alterId": int(data.get("aid") or 0), "security": str(data.get("scy") or "auto")}
@@ -134,6 +141,7 @@ def build_xray_outbound(link, tag):
         "pbk": first(params, "pbk"),
         "sid": first(params, "sid"),
         "spx": first(params, "spx"),
+        "header": first(params, "headerType").lower(),
     }
     stream = build_stream(network, security, fields)
     secret = get_userinfo(parts)

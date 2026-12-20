@@ -22,7 +22,10 @@
 10. RJSXRD
 11. FLAT447
 
-Подписка обновляется автоматически каждый час. Один цикл обновления занимает около 20–30 минут.
+Подписка обновляется автоматически каждый час. Один цикл обновления занимает около 30–80 минут.
+
+<!-- XINZIN_STATS_RU -->
+<!-- /XINZIN_STATS_RU -->
 
 ### Как это работает?
 
@@ -36,7 +39,7 @@
 
 **2. Российский сервер как точка проверки**
 
-Скачивается список российских серверов (https://raw.githubusercontent.com/3inker/v2ray-subscription/main/subs/all_ru.txt). Они проходят те же проверки (TCP, URL Test, Speed Test), что и остальные, но напрямую с GitHub. Затем у лучших из них проверяется IP-адрес выхода: сервер принимается, только если не менее двух сервисов геолокации подтверждают страну RU, потому что в списке могут оказаться и нероссийские серверы. Лучший (по скорости и отклику: не менее 1 Мбит/с и отклик не более 3 с) становится точкой проверки, ещё четыре остаются запасными. Серверы на UDP-протоколах и XHTTP в этой роли не используются. Серверы, у которых при определении страны найден выход в России (из подписки они исключаются), сохраняются в файл cache/ru_pool.json и участвуют в этом поиске при следующих запусках: мёртвые удаляются (после 6 неудач подряд), а сменившие страну выхода исключаются сразу.
+Скачивается список российских серверов (https://raw.githubusercontent.com/3inker/v2ray-subscription/main/subs/all_ru.txt). Они проходят те же проверки (TCP, URL Test, Speed Test), что и остальные, но напрямую с GitHub. Затем у лучших из них проверяется IP-адрес выхода: сервер принимается, только если не менее двух сервисов геолокации подтверждают страну RU, потому что в списке могут оказаться и нероссийские серверы. Лучший (по скорости и отклику: не менее 1 Мбит/с и отклик не более 3 с) становится точкой проверки, ещё четыре остаются запасными. Серверы на UDP-протоколах и XHTTP в этой роли не используются. Серверы, у которых при определении страны найден выход в России (из подписки они исключаются), сохраняются в файл cache/ru_pool.json и участвуют в этом поиске при следующих запусках: мёртвые удаляются (после 6 неудач подряд), а сменившие страну выхода исключаются сразу. Кроме списка 3inker берутся списки серверов по странам (в адрес подставляется код страны RU): сейчас это v2hive, rzashakeri и Au1rxx. Точкой проверки становится только сервер, у которого IP выхода подтверждён как российский.
 
 Если подходящего российского сервера нет, все проверки выполняются как раньше, с серверов GitHub (режим США).
 
@@ -48,7 +51,7 @@
 
 **4. Проверка конфигурации sing-box и Xray**
 
-Каждый сервер преобразуется в конфигурацию sing-box и проверяется на корректность. Серверы с транспортом XHTTP sing-box не поддерживает, поэтому они преобразуются в конфигурацию Xray-core и проверяются им. Серверы, которые не может запустить ни один из движков, исключаются.
+Каждый сервер преобразуется в конфигурацию sing-box и проверяется на корректность. Серверы с транспортом XHTTP sing-box не поддерживает, поэтому они преобразуются в конфигурацию Xray-core и проверяются им. То же относится к серверам с TCP-транспортом и HTTP-заголовком (маскировка под HTTP). Серверы, которые не может запустить ни один из движков, исключаются.
 
 **5. URL Test**
 
@@ -103,7 +106,7 @@
 
 В начало подписки добавляются служебные данные (название, ссылки и объявление со сводкой по количеству серверов и стран). Они отображаются в клиентах, которые поддерживают такую информацию, например в Throne.
 
-Кроме основной подписки в репозитории публикуются промежуточные списки: XinZinVPN_RawServers.txt (все серверы после удаления дубликатов), XinZinVPN_TCPServers.txt (прошли TCP) и XinZinVPN_URLServers.txt (прошли URL Test).
+Кроме основной подписки в репозитории публикуются промежуточные списки: XinZinVPN_RawServers.txt (все серверы после удаления дубликатов), XinZinVPN_TCPServers.txt (прошли TCP) и XinZinVPN_URLServers.txt (прошли URL Test). Также публикуются BestServer.txt (лучший сервер по скорости и пингу) и Rarest.txt (самый редкий по стране); таблица со статистикой в начале README обновляется автоматически при каждом запуске.
 
 Время обновления в заголовке подписки указано по Москве (МСК) и означает момент публикации, то есть конец запуска.
 
@@ -192,7 +195,10 @@ P.S.
 10. RJSXRD
 11. FLAT447
 
-The subscription is updated automatically every hour. One update cycle takes about 20–30 minutes.
+The subscription is updated automatically every hour. One update cycle takes about 30–80 minutes.
+
+<!-- XINZIN_STATS_EN -->
+<!-- /XINZIN_STATS_EN -->
 
 ### How does it work?
 
@@ -206,7 +212,7 @@ Duplicates are detected by the "address + port" pair: if the same server appears
 
 **2. Russian server as a test vantage point**
 
-The list of Russian servers (https://raw.githubusercontent.com/3inker/v2ray-subscription/main/subs/all_ru.txt) is downloaded. They go through the same checks (TCP, URL Test, Speed Test) as the others, but directly from GitHub. Then the exit IP of the best ones is checked: a server is accepted only if at least two geolocation services confirm the country RU, because the list may also contain non-Russian servers. The best one (by speed and response time: at least 1 Mbit/s and at most 3 s) becomes the test vantage point, four more are kept as spares. UDP-based and XHTTP servers are not used in this role. Servers whose exit country turns out to be Russia during the country check (they are excluded from the subscription) are saved to cache/ru_pool.json and take part in this search on later runs: dead ones are removed (after 6 failures in a row), and those that changed their exit country are removed at once.
+The list of Russian servers (https://raw.githubusercontent.com/3inker/v2ray-subscription/main/subs/all_ru.txt) is downloaded. They go through the same checks (TCP, URL Test, Speed Test) as the others, but directly from GitHub. Then the exit IP of the best ones is checked: a server is accepted only if at least two geolocation services confirm the country RU, because the list may also contain non-Russian servers. The best one (by speed and response time: at least 1 Mbit/s and at most 3 s) becomes the test vantage point, four more are kept as spares. UDP-based and XHTTP servers are not used in this role. Servers whose exit country turns out to be Russia during the country check (they are excluded from the subscription) are saved to cache/ru_pool.json and take part in this search on later runs: dead ones are removed (after 6 failures in a row), and those that changed their exit country are removed at once. Besides the 3inker list, per-country server lists are used (the country code RU is substituted into the address): currently v2hive, rzashakeri and Au1rxx. Only a server whose exit IP is confirmed as Russian can become the test vantage point.
 
 If there is no suitable Russian server, all checks run as before, from GitHub servers (US mode).
 
@@ -218,7 +224,7 @@ If the Russian server turns out to be faulty or the result looks untrustworthy (
 
 **4. sing-box and Xray configuration check**
 
-Each server is converted into a sing-box configuration and checked for validity. Servers with the XHTTP transport are not supported by sing-box, so they are converted into an Xray-core configuration and checked by it. Servers that neither engine can start are removed.
+Each server is converted into a sing-box configuration and checked for validity. Servers with the XHTTP transport are not supported by sing-box, so they are converted into an Xray-core configuration and checked by it. The same applies to servers with the TCP transport and an HTTP header (HTTP masquerading). Servers that neither engine can start are removed.
 
 **5. URL Test**
 
@@ -273,7 +279,7 @@ There is no limit on the number of servers: every server that passes the checks 
 
 Service information (title, links and an announcement with the number of servers and countries) is added at the top of the subscription. It is displayed by clients that support such information, for example Throne.
 
-Besides the main subscription, the repository publishes intermediate lists: XinZinVPN_RawServers.txt (all servers after deduplication), XinZinVPN_TCPServers.txt (passed TCP) and XinZinVPN_URLServers.txt (passed URL Test).
+Besides the main subscription, the repository publishes intermediate lists: XinZinVPN_RawServers.txt (all servers after deduplication), XinZinVPN_TCPServers.txt (passed TCP) and XinZinVPN_URLServers.txt (passed URL Test). BestServer.txt (the best server by speed and ping) and Rarest.txt (the rarest one by country) are published too; the statistics table at the top of the README is updated automatically on every run.
 
 The update time in the subscription header is given in Moscow time (MSK) and is the moment of publishing, i.e. the end of the run.
 
@@ -362,7 +368,10 @@ This code was written by an AI because I don't know Python and am generally not 
 10. RJSXRD
 11. FLAT447
 
-این اشتراک به‌صورت خودکار هر ساعت به‌روزرسانی می‌شود. هر چرخه به‌روزرسانی حدود ۲۰ تا ۳۰ دقیقه طول می‌کشد.
+این اشتراک به‌صورت خودکار هر ساعت به‌روزرسانی می‌شود. هر چرخه به‌روزرسانی حدود ۳۰ تا ۸۰ دقیقه طول می‌کشد.
+
+<!-- XINZIN_STATS_FA -->
+<!-- /XINZIN_STATS_FA -->
 
 ### این پروژه چگونه کار می‌کند؟
 
@@ -376,7 +385,7 @@ This code was written by an AI because I don't know Python and am generally not 
 
 **۲. سرور روسی به‌عنوان نقطه آزمایش**
 
-فهرست سرورهای روسیه (https://raw.githubusercontent.com/3inker/v2ray-subscription/main/subs/all_ru.txt) دریافت می‌شود. این سرورها همان بررسی‌ها (TCP، URL Test و Speed Test) را مستقیماً از GitHub پشت سر می‌گذارند. سپس IP خروجی بهترین‌ها بررسی می‌شود: سرور فقط وقتی پذیرفته می‌شود که دست‌کم دو سرویس موقعیت‌یابی کشور RU را تأیید کنند، زیرا ممکن است در فهرست سرورهای غیرروسی هم باشد. بهترین سرور (دست‌کم ۱ مگابیت بر ثانیه و زمان پاسخ حداکثر ۳ ثانیه) نقطه آزمایش می‌شود و چهار سرور دیگر به‌عنوان یدک می‌مانند. سرورهای UDP و XHTTP برای این نقش استفاده نمی‌شوند. سرورهایی که در تشخیص کشور خروجی آن‌ها روسیه باشد (از اشتراک حذف می‌شوند) در فایل cache/ru_pool.json ذخیره می‌شوند و در اجراهای بعدی در این جست‌وجو شرکت می‌کنند: سرورهای مرده (پس از ۶ شکست پیاپی) حذف می‌شوند و سرورهایی که کشور خروجی‌شان تغییر کند بلافاصله کنار گذاشته می‌شوند.
+فهرست سرورهای روسیه (https://raw.githubusercontent.com/3inker/v2ray-subscription/main/subs/all_ru.txt) دریافت می‌شود. این سرورها همان بررسی‌ها (TCP، URL Test و Speed Test) را مستقیماً از GitHub پشت سر می‌گذارند. سپس IP خروجی بهترین‌ها بررسی می‌شود: سرور فقط وقتی پذیرفته می‌شود که دست‌کم دو سرویس موقعیت‌یابی کشور RU را تأیید کنند، زیرا ممکن است در فهرست سرورهای غیرروسی هم باشد. بهترین سرور (دست‌کم ۱ مگابیت بر ثانیه و زمان پاسخ حداکثر ۳ ثانیه) نقطه آزمایش می‌شود و چهار سرور دیگر به‌عنوان یدک می‌مانند. سرورهای UDP و XHTTP برای این نقش استفاده نمی‌شوند. سرورهایی که در تشخیص کشور خروجی آن‌ها روسیه باشد (از اشتراک حذف می‌شوند) در فایل cache/ru_pool.json ذخیره می‌شوند و در اجراهای بعدی در این جست‌وجو شرکت می‌کنند: سرورهای مرده (پس از ۶ شکست پیاپی) حذف می‌شوند و سرورهایی که کشور خروجی‌شان تغییر کند بلافاصله کنار گذاشته می‌شوند. علاوه بر فهرست 3inker از فهرست‌های سرور بر اساس کشور استفاده می‌شود (کد کشور RU در آدرس جایگزین می‌شود): فعلاً v2hive، rzashakeri و Au1rxx. فقط سروری که IP خروجی‌اش روسی تأیید شود می‌تواند نقطه آزمایش شود.
 
 اگر سرور روسی مناسبی نباشد، همه بررسی‌ها مانند قبل از سرورهای GitHub انجام می‌شود (حالت آمریکا).
 
@@ -388,7 +397,7 @@ This code was written by an AI because I don't know Python and am generally not 
 
 **۴. بررسی پیکربندی sing-box و Xray**
 
-هر سرور به پیکربندی sing-box تبدیل و از نظر درستی بررسی می‌شود. sing-box از انتقال XHTTP پشتیبانی نمی‌کند، پس این سرورها به پیکربندی Xray-core تبدیل و با آن بررسی می‌شوند. سرورهایی که هیچ‌یک از دو موتور نتواند اجرا کند حذف می‌شوند.
+هر سرور به پیکربندی sing-box تبدیل و از نظر درستی بررسی می‌شود. sing-box از انتقال XHTTP پشتیبانی نمی‌کند، پس این سرورها به پیکربندی Xray-core تبدیل و با آن بررسی می‌شوند. همین کار برای سرورهای TCP با هدر HTTP (استتار به‌شکل HTTP) هم انجام می‌شود. سرورهایی که هیچ‌یک از دو موتور نتواند اجرا کند حذف می‌شوند.
 
 **۵. URL Test**
 
@@ -443,7 +452,7 @@ This code was written by an AI because I don't know Python and am generally not 
 
 اطلاعات سرویس (عنوان، لینک‌ها و یک اعلان شامل تعداد سرورها و کشورها) در ابتدای اشتراک اضافه می‌شود. این اطلاعات در کلاینت‌هایی که از آن پشتیبانی می‌کنند، مانند Throne، نمایش داده می‌شود.
 
-علاوه بر اشتراک اصلی، فهرست‌های میانی هم در مخزن منتشر می‌شوند: XinZinVPN_RawServers.txt (همه سرورها پس از حذف تکراری‌ها)، XinZinVPN_TCPServers.txt (عبور از TCP) و XinZinVPN_URLServers.txt (عبور از URL Test).
+علاوه بر اشتراک اصلی، فهرست‌های میانی هم در مخزن منتشر می‌شوند: XinZinVPN_RawServers.txt (همه سرورها پس از حذف تکراری‌ها)، XinZinVPN_TCPServers.txt (عبور از TCP) و XinZinVPN_URLServers.txt (عبور از URL Test). همچنین BestServer.txt (بهترین سرور بر اساس سرعت و پینگ) و Rarest.txt (کمیاب‌ترین بر اساس کشور) منتشر می‌شوند؛ جدول آمار در ابتدای README در هر اجرا خودکار به‌روزرسانی می‌شود.
 
 زمان به‌روزرسانی در سرآیند اشتراک به وقت مسکو (MSK) است و لحظه انتشار، یعنی پایان اجرا را نشان می‌دهد.
 
@@ -534,7 +543,10 @@ P.S.
 10. RJSXRD
 11. FLAT447
 
-订阅每小时自动更新一次，一个更新周期大约需要 20–30 分钟。
+订阅每小时自动更新一次，一个更新周期大约需要 30–80 分钟。
+
+<!-- XINZIN_STATS_ZH -->
+<!-- /XINZIN_STATS_ZH -->
 
 ### 工作原理
 
@@ -548,7 +560,7 @@ P.S.
 
 **2. 将俄罗斯服务器作为检测起点**
 
-项目会下载俄罗斯服务器列表（https://raw.githubusercontent.com/3inker/v2ray-subscription/main/subs/all_ru.txt）。这些服务器先从 GitHub 直接接受与其他服务器相同的检测（TCP、URL Test、Speed Test）。随后检查其中最佳服务器的出口 IP：只有至少两个地理位置服务确认国家为 RU 才会被接受，因为列表中可能混有非俄罗斯服务器。最佳的一个（速度不低于 1 Mbit/s，响应时间不超过 3 秒）成为检测起点，另外四个作为备用。基于 UDP 的服务器和 XHTTP 服务器不会担任此角色。在国家识别中发现出口位于俄罗斯的服务器（它们会从订阅中排除）会被保存到 cache/ru_pool.json，并在之后的运行中参与这一搜索：失效的服务器（连续失败 6 次后）会被删除，出口国家发生变化的服务器会立即被排除。
+项目会下载俄罗斯服务器列表（https://raw.githubusercontent.com/3inker/v2ray-subscription/main/subs/all_ru.txt）。这些服务器先从 GitHub 直接接受与其他服务器相同的检测（TCP、URL Test、Speed Test）。随后检查其中最佳服务器的出口 IP：只有至少两个地理位置服务确认国家为 RU 才会被接受，因为列表中可能混有非俄罗斯服务器。最佳的一个（速度不低于 1 Mbit/s，响应时间不超过 3 秒）成为检测起点，另外四个作为备用。基于 UDP 的服务器和 XHTTP 服务器不会担任此角色。在国家识别中发现出口位于俄罗斯的服务器（它们会从订阅中排除）会被保存到 cache/ru_pool.json，并在之后的运行中参与这一搜索：失效的服务器（连续失败 6 次后）会被删除，出口国家发生变化的服务器会立即被排除。除 3inker 列表外，还使用按国家划分的服务器列表（地址中代入国家代码 RU）：目前为 v2hive、rzashakeri 和 Au1rxx。只有出口 IP 被确认位于俄罗斯的服务器才能成为检测起点。
 
 如果没有合适的俄罗斯服务器，所有检测与以前一样从 GitHub 服务器进行（美国模式）。
 
@@ -560,7 +572,7 @@ P.S.
 
 **4. sing-box 与 Xray 配置检查**
 
-每个服务器都会被转换为 sing-box 配置并检查其有效性。sing-box 不支持 XHTTP 传输，因此这类服务器会被转换为 Xray-core 配置并由其检查。两个引擎都无法启动的服务器会被排除。
+每个服务器都会被转换为 sing-box 配置并检查其有效性。sing-box 不支持 XHTTP 传输，因此这类服务器会被转换为 Xray-core 配置并由其检查。带有 HTTP 头的 TCP 传输（HTTP 伪装）的服务器也同样处理。两个引擎都无法启动的服务器会被排除。
 
 **5. URL Test**
 
@@ -615,7 +627,7 @@ P.S.
 
 订阅开头会添加服务信息（名称、链接，以及包含服务器和国家数量的公告）。支持此类信息的客户端（例如 Throne）会显示这些内容。
 
-除主订阅外，仓库还会发布中间列表：XinZinVPN_RawServers.txt（去重后的全部服务器）、XinZinVPN_TCPServers.txt（通过 TCP）和 XinZinVPN_URLServers.txt（通过 URL Test）。
+除主订阅外，仓库还会发布中间列表：XinZinVPN_RawServers.txt（去重后的全部服务器）、XinZinVPN_TCPServers.txt（通过 TCP）和 XinZinVPN_URLServers.txt（通过 URL Test）。此外还会发布 BestServer.txt（按速度和延迟选出的最佳服务器）和 Rarest.txt（按国家选出的最稀有服务器）；README 开头的统计表会在每次运行时自动更新。
 
 订阅头部的更新时间采用莫斯科时间（MSK），表示发布时刻，即运行结束的时间。
 
@@ -708,7 +720,10 @@ Kullanılan kaynaklar:
 10. RJSXRD
 11. FLAT447
 
-Abonelik her saat otomatik olarak güncellenir. Bir güncelleme döngüsü yaklaşık 20–30 dakika sürer.
+Abonelik her saat otomatik olarak güncellenir. Bir güncelleme döngüsü yaklaşık 30–80 dakika sürer.
+
+<!-- XINZIN_STATS_TR -->
+<!-- /XINZIN_STATS_TR -->
 
 ### Nasıl çalışır?
 
@@ -722,7 +737,7 @@ Yinelenenler "adres + port" çiftine göre belirlenir: aynı sunucu birden fazla
 
 **2. Test noktası olarak Rus sunucu**
 
-Rus sunucuların listesi (https://raw.githubusercontent.com/3inker/v2ray-subscription/main/subs/all_ru.txt) indirilir. Bu sunucular diğerleriyle aynı kontrollerden (TCP, URL Test, Speed Test) doğrudan GitHub'dan geçer. Ardından en iyilerin çıkış IP'si kontrol edilir: sunucu yalnızca en az iki coğrafi konum servisi RU ülkesini doğrularsa kabul edilir, çünkü listede Rus olmayan sunucular da olabilir. En iyisi (en az 1 Mbit/s ve en fazla 3 sn yanıt süresi) test noktası olur, dört sunucu yedek kalır. UDP tabanlı ve XHTTP sunucular bu rolde kullanılmaz. Ülke tespitinde çıkışı Rusya çıkan sunucular (abonelikten çıkarılırlar) cache/ru_pool.json dosyasına kaydedilir ve sonraki çalışmalarda bu aramaya katılır: ölü olanlar (art arda 6 başarısızlıktan sonra) silinir, çıkış ülkesini değiştirenler hemen çıkarılır.
+Rus sunucuların listesi (https://raw.githubusercontent.com/3inker/v2ray-subscription/main/subs/all_ru.txt) indirilir. Bu sunucular diğerleriyle aynı kontrollerden (TCP, URL Test, Speed Test) doğrudan GitHub'dan geçer. Ardından en iyilerin çıkış IP'si kontrol edilir: sunucu yalnızca en az iki coğrafi konum servisi RU ülkesini doğrularsa kabul edilir, çünkü listede Rus olmayan sunucular da olabilir. En iyisi (en az 1 Mbit/s ve en fazla 3 sn yanıt süresi) test noktası olur, dört sunucu yedek kalır. UDP tabanlı ve XHTTP sunucular bu rolde kullanılmaz. Ülke tespitinde çıkışı Rusya çıkan sunucular (abonelikten çıkarılırlar) cache/ru_pool.json dosyasına kaydedilir ve sonraki çalışmalarda bu aramaya katılır: ölü olanlar (art arda 6 başarısızlıktan sonra) silinir, çıkış ülkesini değiştirenler hemen çıkarılır. 3inker listesine ek olarak ülkeye göre sunucu listeleri kullanılır (adrese RU ülke kodu eklenir): şu an v2hive, rzashakeri ve Au1rxx. Yalnızca çıkış IP'si Rusya olarak doğrulanan sunucu test noktası olabilir.
 
 Uygun bir Rus sunucu yoksa tüm kontroller eskisi gibi GitHub sunucularından yapılır (ABD modu).
 
@@ -734,7 +749,7 @@ Rus sunucu arızalıysa veya sonuç güvenilir görünmüyorsa (örneğin nerede
 
 **4. sing-box ve Xray yapılandırma kontrolü**
 
-Her sunucu sing-box yapılandırmasına dönüştürülür ve doğruluğu kontrol edilir. sing-box XHTTP aktarımını desteklemediği için bu sunucular Xray-core yapılandırmasına dönüştürülüp onunla kontrol edilir. İki motorun da çalıştıramadığı sunucular çıkarılır.
+Her sunucu sing-box yapılandırmasına dönüştürülür ve doğruluğu kontrol edilir. sing-box XHTTP aktarımını desteklemediği için bu sunucular Xray-core yapılandırmasına dönüştürülüp onunla kontrol edilir. Aynısı HTTP başlıklı TCP aktarımı kullanan sunucular için de geçerlidir (HTTP gizleme). İki motorun da çalıştıramadığı sunucular çıkarılır.
 
 **5. URL Test**
 
@@ -789,7 +804,7 @@ Sunucu sayısına sınır yoktur: kontrolleri geçen tüm sunucular, önceki sef
 
 Aboneliğin başına hizmet bilgileri (başlık, bağlantılar ve sunucu ile ülke sayısını içeren bir duyuru) eklenir. Bu bilgiler, bunu destekleyen istemcilerde (örneğin Throne) görüntülenir.
 
-Ana aboneliğe ek olarak depoda ara listeler de yayınlanır: XinZinVPN_RawServers.txt (yinelenenler kaldırıldıktan sonra tüm sunucular), XinZinVPN_TCPServers.txt (TCP'yi geçenler) ve XinZinVPN_URLServers.txt (URL Test'i geçenler).
+Ana aboneliğe ek olarak depoda ara listeler de yayınlanır: XinZinVPN_RawServers.txt (yinelenenler kaldırıldıktan sonra tüm sunucular), XinZinVPN_TCPServers.txt (TCP'yi geçenler) ve XinZinVPN_URLServers.txt (URL Test'i geçenler). Ayrıca BestServer.txt (hız ve pinge göre en iyi sunucu) ve Rarest.txt (ülkeye göre en nadir sunucu) yayınlanır; README başındaki istatistik tablosu her çalışmada otomatik güncellenir.
 
 Abonelik başlığındaki güncelleme saati Moskova saatiyle (MSK) verilir ve yayın anını, yani çalışmanın bitişini gösterir.
 

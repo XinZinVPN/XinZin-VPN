@@ -1,5 +1,5 @@
-import re
 import base64
+import urllib.error
 import urllib.request
 from collections import Counter
 from pathlib import Path
@@ -21,6 +21,7 @@ from xray import build_xray_outbound, filter_valid_xray
 from singbox import filter_valid
 from check_url import check_url
 from runner import VantageDown
+from stats import publish_stats
 from rupool import load_pool, save_pool, pool_nodes, add_found, update_checked
 from vantage import find_vantage, tcp_via_vantage, verify_chain_config
 from geo import detect_countries
@@ -77,18 +78,6 @@ def parse_nodes(text, source_name):
         node["name"] = link_name(line)
         node["source"] = source_name
         nodes.append(node)
-    return nodes
-
-
-def parse_proxy_nodes(text, source_name):
-    nodes = []
-    seen = set()
-    for line in text.splitlines():
-        match = re.match(r"^(socks5|http)://(\d{1,3}(?:\.\d{1,3}){3}):(\d{1,5})$", line.strip())
-        if not match or not 0 < int(match.group(3)) < 65536 or (match.group(2), match.group(3)) in seen:
-            continue
-        seen.add((match.group(2), match.group(3)))
-        nodes.append({"protocol": "socks" if match.group(1) == "socks5" else "http", "address": match.group(2), "port": int(match.group(3)), "link": line.strip(), "name": "", "source": source_name})
     return nodes
 
 
@@ -183,15 +172,23 @@ def main():
         started = time.time()
         try:
             ru_nodes = []
-            for ru_name, ru_url in settings["ru_vantage_sources"].items():
+            code = settings["ru_vantage_country"]
+            ru_urls = dict(settings["ru_vantage_sources"])
+            for name, template in settings["ru_country_sources"].items():
+                ru_urls[name] = template.replace("{CODE}", code.upper()).replace("{code}", code.lower())
+            for ru_name, ru_url in ru_urls.items():
                 try:
                     ru_text = download(ru_url)
+                except urllib.error.HTTPError as error:
+                    log.warn("Russian servers", ru_name + ": HTTP " + str(error.code) + " (" + ru_url + ")")
+                    continue
                 except Exception as error:
                     log.error("Russian servers", ru_name + ": " + type(error).__name__ + " " + str(error)[:100])
                     continue
-                found = parse_nodes(ru_text, ru_name) + parse_proxy_nodes(ru_text, ru_name)
+                found = parse_nodes(ru_text, ru_name)
                 print(f"downloaded {ru_name}: {len(found)} servers")
                 ru_nodes += found
+            ru_nodes = list({(node["address"], node["port"]): node for node in reversed(ru_nodes)}.values())
             saved_nodes = pool_nodes(ru_pool)
             print(f"saved Russian-exit servers from earlier runs: {len(saved_nodes)}")
             known = {(node["address"], node["port"]) for node in saved_nodes}
@@ -204,7 +201,7 @@ def main():
             confirmed = [node for node in ru_nodes if node.get("ru_exit") == "RU" and node["source"] != "RU-pool"]
             pool_stats["new from lists"] = add_found(ru_pool, confirmed)
             print("Russian pool: " + ", ".join(f"{count} {reason}" for reason, count in pool_stats.items()) + f"; in pool now: {len(ru_pool)}")
-            save_pool(pool_path, ru_pool, settings["ru_pool_max_size"])
+            save_pool(pool_path, ru_pool)
             note("Russian pool", len(ru_pool))
         except Exception:
             log.error_traceback("Russian servers")
@@ -235,8 +232,8 @@ def main():
         tag = "NODE_" + str(len(built) + len(xray_built))
         try:
             outbound = build_outbound(node["link"], tag)
-        except XrayOnly:
-            if node["protocol"] != "vless":
+        except XrayOnly as error:
+            if node["protocol"] != "vless" and "http header" not in str(error):
                 not_converted["xhttp is supported by clients only for vless: " + node["protocol"]] += 1
                 continue
             try:
@@ -249,7 +246,7 @@ def main():
             continue
         built.append((node, outbound))
     section("Outbound build")
-    print(f"built for sing-box: {len(built)}, built for Xray (xhttp): {len(xray_built)}, not converted: {sum(not_converted.values())}")
+    print(f"built for sing-box: {len(built)}, built for Xray (xhttp, tcp http header): {len(xray_built)}, not converted: {sum(not_converted.values())}")
     for reason, count in not_converted.most_common(15):
         print(f"  {count} x {reason}")
     started = time.time()
@@ -376,7 +373,7 @@ def main():
     print(f"removed servers with exit in RU: {before - len(passed)}")
     if ru_exit_found:
         print(f"saved to the Russian pool: {add_found(ru_pool, ru_exit_found)} new, {len(ru_pool)} in total")
-        save_pool(pool_path, ru_pool, settings["ru_pool_max_size"])
+        save_pool(pool_path, ru_pool)
     note("After removing RU exit", len(passed))
     if vantage is not None:
         section("ASN filter and Russia probe")
@@ -467,6 +464,11 @@ def main():
     for name in sorted(counts["listed"], key=lambda item: (-counts["published"][item], item)):
         listed = counts["listed"][name]
         print(f"  {name}: listed {listed} > alive {counts['alive'][name]} > url {counts['url'][name]} > speed {counts['speed'][name]} > published {counts['published'][name]} ({round(counts['published'][name] * 100 / listed)}%), only here {exclusive[name]}")
+    section("README statistics")
+    try:
+        publish_stats(passed, settings, ROOT, run_started)
+    except Exception:
+        log.error_traceback("stats")
     note("Run time (min)", round((time.time() - run_started) / 60, 1))
     note("Runtime errors / warnings", str(len(log.errors)) + " / " + str(len(log.warnings)))
     if log.errors or log.warnings:

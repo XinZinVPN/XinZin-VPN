@@ -100,6 +100,7 @@ def check_url(pairs, batch_size, timeout, retries, chain=None, chain_timeout=Non
         for node, ok, reason, latency, chained in results:
             if ok:
                 node["latency"] = chain.adjust(latency) if chained else latency
+                node["latency_ru" if chained else "latency_us"] = node["latency"]
                 node["chained"] = chained
                 passed.append(node)
             else:
