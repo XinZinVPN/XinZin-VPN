@@ -2,5 +2,5 @@
 #profile-update-interval: 1
 #support-url: https://github.com/XinZinVPN/XinZin-VPN
 #profile-web-page-url: https://github.com/XinZinVPN/XinZin-VPN
-#announce: 1 servers · updated 11:40 21/12/2026 MSK
-ss://YWVzLTI1Ni1nY206WlJwZ2FCZUd4dEVOSVhndmhwa1pCS3o5R25XUlMyZFljeDlPK2EyaXdOND0@212.60.154.18:19999#%F0%9F%87%B9%F0%9F%87%B2%7C%F0%9F%8C%A9%EF%B8%8F%7C%F0%9F%95%B0%EF%B8%8F%7C%F0%9F%94%92%20XinZinVPN
+#announce: 1 servers · updated 20:09 21/12/2026 MSK
+ss://YWVzLTI1Ni1nY206WlJwZ2FCZUd4dEVOSVhndmhwa1pCS3o5R25XUlMyZFljeDlPK2EyaXdOND0@212.60.154.18:19999#%F0%9F%87%B9%F0%9F%87%B2%7C%F0%9F%8C%A7%EF%B8%8F%7C%F0%9F%95%B0%EF%B8%8F%7C%F0%9F%94%92%20XinZinVPN
