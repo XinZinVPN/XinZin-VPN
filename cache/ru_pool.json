@@ -2,33 +2,33 @@
 "104.17.145.145:2053": {
 "fails": 0,
 "first_seen": 1797732271.8477287,
-"last_ok": 1797865185.1504118,
+"last_ok": 1797895553.9256012,
 "link": "vless://ecf8ecaa-2a11-43ac-93fb-8b02a11f4668@104.17.145.145:2053?encryption=none&security=tls&type=ws&sni=smallyak.com&fp=chrome&alpn=http/1.1&path=/api/v2/events&host=smallyak.com",
 "protocol": "vless"
 },
 "104.26.14.111:2053": {
 "fails": 0,
 "first_seen": 1797743044.2375576,
-"last_ok": 1797865185.1504152,
+"last_ok": 1797895553.925604,
 "link": "vless://ecf8ecaa-2a11-43ac-93fb-8b02a11f4668@104.26.14.111:2053?encryption=none&security=tls&type=ws&sni=smallyak.com&fp=chrome&alpn=http/1.1&path=/api/v2/events&host=smallyak.com",
 "protocol": "vless"
 },
 "172.67.67.89:2053": {
 "fails": 0,
 "first_seen": 1797743044.2375596,
-"last_ok": 1797865185.1504169,
+"last_ok": 1797895553.9255934,
 "link": "vless://ecf8ecaa-2a11-43ac-93fb-8b02a11f4668@172.67.67.89:2053?encryption=none&security=tls&type=ws&sni=smallyak.com&fp=chrome&alpn=http/1.1&path=/api/v2/events&host=smallyak.com",
 "protocol": "vless"
 },
 "185.86.145.118:2053": {
-"fails": 0,
+"fails": 1,
 "first_seen": 1797713464.984106,
 "last_ok": 1797871742.1893144,
 "link": "vless://ecf8ecaa-2a11-43ac-93fb-8b02a11f4668@185.86.145.118:2053?encryption=none&security=tls&type=ws&sni=smallyak.com&fp=ios&alpn=http/1.1&path=/api/v2/events&host=smallyak.com",
 "protocol": "vless"
 },
 "186.246.28.49:3746": {
-"fails": 2,
+"fails": 3,
 "first_seen": 1797801100.8487942,
 "last_ok": 1797809220.635998,
 "link": "vless://31d645f1-1bda-455e-9d2d-28ab94ab2972@186.246.28.49:3746?encryption=none&flow=xtls-rprx-vision&security=reality&type=tcp&sni=r1.vertexcdn.top&fp=edge&pbk=uWmWEP-3yby1yF0-MXoeVmFG2z8DOeAOblhr8i9y6nA&sid=a0dd06e4e2e56ee6",
@@ -37,12 +37,12 @@
 "31.76.65.68:443": {
 "fails": 0,
 "first_seen": 1797718708.2690334,
-"last_ok": 1797871742.189319,
-"link": "vless://378fe1ae-f8a3-4047-81fe-75df2225c707@31.76.65.68:443/?encryption=none&security=reality&type=xhttp&sni=us1.larp.k.vu&fp=chrome&pbk=NHDnXXU9GZBYte7kjOQ5xxEUOHpWcKv2BDkhR9EDFws&sid=3d42f7a26fea77de&path=/7e6832bf8692178f8ac368a3&mode=auto",
+"last_ok": 1797895553.9256086,
+"link": "vless://378fe1ae-f8a3-4047-81fe-75df2225c707@31.76.65.68:443?encryption=none&security=reality&type=xhttp&sni=us1.larp.k.vu&fp=chrome&pbk=NHDnXXU9GZBYte7kjOQ5xxEUOHpWcKv2BDkhR9EDFws&sid=3d42f7a26fea77de&path=/7e6832bf8692178f8ac368a3",
 "protocol": "vless"
 },
 "smallyak.com:2053": {
-"fails": 0,
+"fails": 1,
 "first_seen": 1797718708.2690222,
 "last_ok": 1797871742.1893153,
 "link": "vless://ecf8ecaa-2a11-43ac-93fb-8b02a11f4668@smallyak.com:2053?encryption=none&security=tls&type=ws&sni=smallyak.com&fp=qq&alpn=http/1.1&path=/api/v2/events&host=smallyak.com",

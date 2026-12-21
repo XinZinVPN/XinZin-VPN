@@ -30,53 +30,53 @@
 
 |  | Серверов | 🌐 | 🔒 | 🔓 | ☁️ | 🌧️ | 🌩️ | ⛈️ |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| 🌐 Всего | 4953 | 100% | 92% | 8% | 1949 | 2433 | 474 | 97 |
-| 🇺🇸 | 1853 | 37% | 90% | 10% | 103 | 1184 | 469 | 97 |
-| 🇩🇪 | 640 | 13% | 89% | 11% | 305 | 335 | 0 | 0 |
-| 🇨🇦 | 233 | 5% | 92% | 8% | 8 | 220 | 5 | 0 |
-| 🇳🇱 | 227 | 5% | 96% | 4% | 98 | 129 | 0 | 0 |
-| 🇨🇭 | 209 | 4% | 90% | 10% | 193 | 16 | 0 | 0 |
-| 🇧🇪 | 180 | 4% | 94% | 6% | 125 | 55 | 0 | 0 |
-| 🇫🇷 | 180 | 4% | 97% | 3% | 84 | 96 | 0 | 0 |
-| 🇮🇹 | 155 | 3% | 90% | 10% | 154 | 1 | 0 | 0 |
-| 🇬🇧 | 147 | 3% | 93% | 7% | 55 | 92 | 0 | 0 |
-| 🇸🇪 | 134 | 3% | 93% | 7% | 132 | 2 | 0 | 0 |
-| 🇪🇸 | 125 | 3% | 92% | 8% | 40 | 85 | 0 | 0 |
-| 🇸🇬 | 123 | 2% | 89% | 11% | 123 | 0 | 0 | 0 |
-| 🇯🇵 | 50 | 1% | 88% | 12% | 25 | 25 | 0 | 0 |
-| 🇦🇹 | 49 | 0.99% | 96% | 4% | 44 | 5 | 0 | 0 |
-| 🇵🇱 | 46 | 0.93% | 98% | 2% | 45 | 1 | 0 | 0 |
-| 🇫🇮 | 38 | 0.77% | 92% | 8% | 35 | 3 | 0 | 0 |
-| 🇦🇺 | 35 | 0.71% | 83% | 17% | 29 | 6 | 0 | 0 |
-| 🇳🇴 | 29 | 0.59% | 90% | 10% | 29 | 0 | 0 | 0 |
-| 🇹🇲 | 28 | 0.57% | 100% | 0% | 8 | 20 | 0 | 0 |
-| 🇱🇺 | 27 | 0.55% | 89% | 11% | 6 | 21 | 0 | 0 |
-| 🌍 Другие (43) | 445 | 9% | 95% | 5% | 308 | 137 | 0 | 0 |
+| 🌐 Всего | 5805 | 100% | 91% | 9% | 1719 | 3273 | 769 | 44 |
+| 🇺🇸 | 2195 | 38% | 90% | 10% | 245 | 1197 | 709 | 44 |
+| 🇩🇪 | 704 | 12% | 88% | 12% | 166 | 538 | 0 | 0 |
+| 🇳🇱 | 399 | 7% | 94% | 6% | 188 | 211 | 0 | 0 |
+| 🇨🇦 | 238 | 4% | 90% | 10% | 9 | 169 | 60 | 0 |
+| 🇫🇷 | 233 | 4% | 95% | 5% | 108 | 125 | 0 | 0 |
+| 🇨🇭 | 215 | 4% | 92% | 8% | 82 | 133 | 0 | 0 |
+| 🇧🇪 | 186 | 3% | 92% | 8% | 49 | 137 | 0 | 0 |
+| 🇬🇧 | 166 | 3% | 93% | 7% | 39 | 127 | 0 | 0 |
+| 🇮🇹 | 154 | 3% | 91% | 9% | 80 | 74 | 0 | 0 |
+| 🇸🇪 | 145 | 2% | 93% | 7% | 122 | 23 | 0 | 0 |
+| 🇸🇬 | 141 | 2% | 89% | 11% | 54 | 87 | 0 | 0 |
+| 🇪🇸 | 132 | 2% | 92% | 8% | 57 | 75 | 0 | 0 |
+| 🇯🇵 | 110 | 2% | 94% | 6% | 64 | 46 | 0 | 0 |
+| 🇫🇮 | 69 | 1% | 94% | 6% | 61 | 8 | 0 | 0 |
+| 🇵🇱 | 59 | 1% | 98% | 2% | 51 | 8 | 0 | 0 |
+| 🇦🇹 | 49 | 0.84% | 94% | 6% | 37 | 12 | 0 | 0 |
+| 🇦🇺 | 40 | 0.69% | 82% | 18% | 20 | 20 | 0 | 0 |
+| 🇳🇴 | 31 | 0.53% | 87% | 13% | 29 | 2 | 0 | 0 |
+| 🇹🇲 | 28 | 0.48% | 100% | 0% | 5 | 23 | 0 | 0 |
+| 🇮🇳 | 27 | 0.47% | 93% | 7% | 11 | 16 | 0 | 0 |
+| 🌍 Другие (45) | 484 | 8% | 95% | 5% | 242 | 242 | 0 | 0 |
 
-⚡ **Лучший:** 🇺🇸 9.83 MB/s | Адрес: 45.86.50.9:19999 | Пинг 290 мс с США | Пинг ??? мс с РФ | [BestServer.txt](https://raw.githubusercontent.com/XinZinVPN/XinZin-VPN/refs/heads/main/BestServer.txt)
+⚡ **Лучший:** 🇺🇸 11.99 MB/s | Адрес: 173.232.201.8:1270 | Пинг 380 мс с США | Пинг ??? мс с РФ | [BestServer.txt](https://raw.githubusercontent.com/XinZinVPN/XinZin-VPN/refs/heads/main/BestServer.txt)
 
-💎 **Редкий:** 🇹🇲 0.68 MB/s | Адрес: 212.60.154.18:19999 | Пинг 1520 мс с США | Пинг ??? мс с РФ | [Rarest.txt](https://raw.githubusercontent.com/XinZinVPN/XinZin-VPN/refs/heads/main/Rarest.txt)
+💎 **Редкий:** 🇹🇲 0.8 MB/s | Адрес: 212.60.154.9:19999 | Пинг 1460 мс с США | Пинг ??? мс с РФ | [Rarest.txt](https://raw.githubusercontent.com/XinZinVPN/XinZin-VPN/refs/heads/main/Rarest.txt)
 
 **Подписки:**
 
 | Подписка | Ссылка | ⚡ | 💎 | 🌐 |
 | --- | --- | ---: | ---: | ---: |
-| NosokVPN | [aviamastersgh/vpn-free-russia](https://github.com/aviamastersgh/vpn-free-russia) | 14% | 2% | 37% |
-| Subzio | [Subzio/subzio](https://github.com/Subzio/subzio) | 15% | 0.56% | 22% |
-| FastNodes | [rtwo2/FastNodes](https://github.com/rtwo2/FastNodes) | 12% | 1% | 17% |
-| AetrisVPN | [flaafix/AetrisVPN](https://github.com/flaafix/AetrisVPN) | 6% | 2% | 7% |
-| MyAppVPN | [indelingDanil/MyAppVPN-subs](https://github.com/indelingDanil/MyAppVPN-subs) | 5% | 0.32% | 6% |
-| ForceRun | [F0rc3Run/F0rc3Run](https://github.com/F0rc3Run/F0rc3Run) | 2% | 2% | 6% |
-| FlareFeed | [svinakraft-maker/FlareFeed](https://github.com/svinakraft-maker/FlareFeed) | 0% | 2% | 4% |
-| IgareckVPN | [igareck/vpn-configs-for-russia](https://github.com/igareck/vpn-configs-for-russia) | 2% | 0% | 1% |
-| RJSXRD | [whoahaow/rjsxrd](https://github.com/whoahaow/rjsxrd) | 18% | 0% | 0.77% |
-| Luxxuria | [luxxuria/harvester](https://github.com/luxxuria/harvester) | 50% | 0% | 0.04% |
+| NosokVPN | [aviamastersgh/vpn-free-russia](https://github.com/aviamastersgh/vpn-free-russia) | 19% | 2% | 34% |
+| Subzio | [Subzio/subzio](https://github.com/Subzio/subzio) | 17% | 0.85% | 20% |
+| FastNodes | [rtwo2/FastNodes](https://github.com/rtwo2/FastNodes) | 15% | 2% | 16% |
+| MyAppVPN | [indelingDanil/MyAppVPN-subs](https://github.com/indelingDanil/MyAppVPN-subs) | 5% | 1% | 8% |
+| AetrisVPN | [flaafix/AetrisVPN](https://github.com/flaafix/AetrisVPN) | 9% | 2% | 6% |
+| ForceRun | [F0rc3Run/F0rc3Run](https://github.com/F0rc3Run/F0rc3Run) | 8% | 3% | 5% |
+| IgareckVPN | [igareck/vpn-configs-for-russia](https://github.com/igareck/vpn-configs-for-russia) | 0.88% | 0% | 4% |
+| RJSXRD | [whoahaow/rjsxrd](https://github.com/whoahaow/rjsxrd) | 9% | 0% | 3% |
+| FlareFeed | [svinakraft-maker/FlareFeed](https://github.com/svinakraft-maker/FlareFeed) | 0% | 3% | 3% |
+| Luxxuria | [luxxuria/harvester](https://github.com/luxxuria/harvester) | 0% | 0% | 0.53% |
 
 <sub>⚡ доля серверов качества 🌩️ и ⛈️; 💎 доля серверов в редких странах (их предлагают не более 9 из 30 VPN-провайдеров по данным AIMultiple, 2026); 🌐 доля подписки среди всех серверов. Лучший сервер выбирается по скорости загрузки, затем по пингу; редкий по числу VPN-провайдеров, которые предлагают его страну.</sub>
 
-Последнее обновление: 20:09 21/12/2026 MSK
+Последнее обновление: 02:42 22/12/2026 MSK
 
-Времени заняло: 2 часа 11 минут
+Времени заняло: 1 час 10 минут
 
 <!-- /XINZIN_STATS_RU -->
 
@@ -256,53 +256,53 @@ The subscription is updated automatically every hour. One update cycle takes abo
 
 |  | Servers | 🌐 | 🔒 | 🔓 | ☁️ | 🌧️ | 🌩️ | ⛈️ |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| 🌐 Total | 4953 | 100% | 92% | 8% | 1949 | 2433 | 474 | 97 |
-| 🇺🇸 | 1853 | 37% | 90% | 10% | 103 | 1184 | 469 | 97 |
-| 🇩🇪 | 640 | 13% | 89% | 11% | 305 | 335 | 0 | 0 |
-| 🇨🇦 | 233 | 5% | 92% | 8% | 8 | 220 | 5 | 0 |
-| 🇳🇱 | 227 | 5% | 96% | 4% | 98 | 129 | 0 | 0 |
-| 🇨🇭 | 209 | 4% | 90% | 10% | 193 | 16 | 0 | 0 |
-| 🇧🇪 | 180 | 4% | 94% | 6% | 125 | 55 | 0 | 0 |
-| 🇫🇷 | 180 | 4% | 97% | 3% | 84 | 96 | 0 | 0 |
-| 🇮🇹 | 155 | 3% | 90% | 10% | 154 | 1 | 0 | 0 |
-| 🇬🇧 | 147 | 3% | 93% | 7% | 55 | 92 | 0 | 0 |
-| 🇸🇪 | 134 | 3% | 93% | 7% | 132 | 2 | 0 | 0 |
-| 🇪🇸 | 125 | 3% | 92% | 8% | 40 | 85 | 0 | 0 |
-| 🇸🇬 | 123 | 2% | 89% | 11% | 123 | 0 | 0 | 0 |
-| 🇯🇵 | 50 | 1% | 88% | 12% | 25 | 25 | 0 | 0 |
-| 🇦🇹 | 49 | 0.99% | 96% | 4% | 44 | 5 | 0 | 0 |
-| 🇵🇱 | 46 | 0.93% | 98% | 2% | 45 | 1 | 0 | 0 |
-| 🇫🇮 | 38 | 0.77% | 92% | 8% | 35 | 3 | 0 | 0 |
-| 🇦🇺 | 35 | 0.71% | 83% | 17% | 29 | 6 | 0 | 0 |
-| 🇳🇴 | 29 | 0.59% | 90% | 10% | 29 | 0 | 0 | 0 |
-| 🇹🇲 | 28 | 0.57% | 100% | 0% | 8 | 20 | 0 | 0 |
-| 🇱🇺 | 27 | 0.55% | 89% | 11% | 6 | 21 | 0 | 0 |
-| 🌍 Other (43) | 445 | 9% | 95% | 5% | 308 | 137 | 0 | 0 |
+| 🌐 Total | 5805 | 100% | 91% | 9% | 1719 | 3273 | 769 | 44 |
+| 🇺🇸 | 2195 | 38% | 90% | 10% | 245 | 1197 | 709 | 44 |
+| 🇩🇪 | 704 | 12% | 88% | 12% | 166 | 538 | 0 | 0 |
+| 🇳🇱 | 399 | 7% | 94% | 6% | 188 | 211 | 0 | 0 |
+| 🇨🇦 | 238 | 4% | 90% | 10% | 9 | 169 | 60 | 0 |
+| 🇫🇷 | 233 | 4% | 95% | 5% | 108 | 125 | 0 | 0 |
+| 🇨🇭 | 215 | 4% | 92% | 8% | 82 | 133 | 0 | 0 |
+| 🇧🇪 | 186 | 3% | 92% | 8% | 49 | 137 | 0 | 0 |
+| 🇬🇧 | 166 | 3% | 93% | 7% | 39 | 127 | 0 | 0 |
+| 🇮🇹 | 154 | 3% | 91% | 9% | 80 | 74 | 0 | 0 |
+| 🇸🇪 | 145 | 2% | 93% | 7% | 122 | 23 | 0 | 0 |
+| 🇸🇬 | 141 | 2% | 89% | 11% | 54 | 87 | 0 | 0 |
+| 🇪🇸 | 132 | 2% | 92% | 8% | 57 | 75 | 0 | 0 |
+| 🇯🇵 | 110 | 2% | 94% | 6% | 64 | 46 | 0 | 0 |
+| 🇫🇮 | 69 | 1% | 94% | 6% | 61 | 8 | 0 | 0 |
+| 🇵🇱 | 59 | 1% | 98% | 2% | 51 | 8 | 0 | 0 |
+| 🇦🇹 | 49 | 0.84% | 94% | 6% | 37 | 12 | 0 | 0 |
+| 🇦🇺 | 40 | 0.69% | 82% | 18% | 20 | 20 | 0 | 0 |
+| 🇳🇴 | 31 | 0.53% | 87% | 13% | 29 | 2 | 0 | 0 |
+| 🇹🇲 | 28 | 0.48% | 100% | 0% | 5 | 23 | 0 | 0 |
+| 🇮🇳 | 27 | 0.47% | 93% | 7% | 11 | 16 | 0 | 0 |
+| 🌍 Other (45) | 484 | 8% | 95% | 5% | 242 | 242 | 0 | 0 |
 
-⚡ **Best:** 🇺🇸 9.83 MB/s | Address: 45.86.50.9:19999 | Ping 290 ms from the US | Ping ??? ms from Russia | [BestServer.txt](https://raw.githubusercontent.com/XinZinVPN/XinZin-VPN/refs/heads/main/BestServer.txt)
+⚡ **Best:** 🇺🇸 11.99 MB/s | Address: 173.232.201.8:1270 | Ping 380 ms from the US | Ping ??? ms from Russia | [BestServer.txt](https://raw.githubusercontent.com/XinZinVPN/XinZin-VPN/refs/heads/main/BestServer.txt)
 
-💎 **Rarest:** 🇹🇲 0.68 MB/s | Address: 212.60.154.18:19999 | Ping 1520 ms from the US | Ping ??? ms from Russia | [Rarest.txt](https://raw.githubusercontent.com/XinZinVPN/XinZin-VPN/refs/heads/main/Rarest.txt)
+💎 **Rarest:** 🇹🇲 0.8 MB/s | Address: 212.60.154.9:19999 | Ping 1460 ms from the US | Ping ??? ms from Russia | [Rarest.txt](https://raw.githubusercontent.com/XinZinVPN/XinZin-VPN/refs/heads/main/Rarest.txt)
 
 **Subscriptions:**
 
 | Subscription | Link | ⚡ | 💎 | 🌐 |
 | --- | --- | ---: | ---: | ---: |
-| NosokVPN | [aviamastersgh/vpn-free-russia](https://github.com/aviamastersgh/vpn-free-russia) | 14% | 2% | 37% |
-| Subzio | [Subzio/subzio](https://github.com/Subzio/subzio) | 15% | 0.56% | 22% |
-| FastNodes | [rtwo2/FastNodes](https://github.com/rtwo2/FastNodes) | 12% | 1% | 17% |
-| AetrisVPN | [flaafix/AetrisVPN](https://github.com/flaafix/AetrisVPN) | 6% | 2% | 7% |
-| MyAppVPN | [indelingDanil/MyAppVPN-subs](https://github.com/indelingDanil/MyAppVPN-subs) | 5% | 0.32% | 6% |
-| ForceRun | [F0rc3Run/F0rc3Run](https://github.com/F0rc3Run/F0rc3Run) | 2% | 2% | 6% |
-| FlareFeed | [svinakraft-maker/FlareFeed](https://github.com/svinakraft-maker/FlareFeed) | 0% | 2% | 4% |
-| IgareckVPN | [igareck/vpn-configs-for-russia](https://github.com/igareck/vpn-configs-for-russia) | 2% | 0% | 1% |
-| RJSXRD | [whoahaow/rjsxrd](https://github.com/whoahaow/rjsxrd) | 18% | 0% | 0.77% |
-| Luxxuria | [luxxuria/harvester](https://github.com/luxxuria/harvester) | 50% | 0% | 0.04% |
+| NosokVPN | [aviamastersgh/vpn-free-russia](https://github.com/aviamastersgh/vpn-free-russia) | 19% | 2% | 34% |
+| Subzio | [Subzio/subzio](https://github.com/Subzio/subzio) | 17% | 0.85% | 20% |
+| FastNodes | [rtwo2/FastNodes](https://github.com/rtwo2/FastNodes) | 15% | 2% | 16% |
+| MyAppVPN | [indelingDanil/MyAppVPN-subs](https://github.com/indelingDanil/MyAppVPN-subs) | 5% | 1% | 8% |
+| AetrisVPN | [flaafix/AetrisVPN](https://github.com/flaafix/AetrisVPN) | 9% | 2% | 6% |
+| ForceRun | [F0rc3Run/F0rc3Run](https://github.com/F0rc3Run/F0rc3Run) | 8% | 3% | 5% |
+| IgareckVPN | [igareck/vpn-configs-for-russia](https://github.com/igareck/vpn-configs-for-russia) | 0.88% | 0% | 4% |
+| RJSXRD | [whoahaow/rjsxrd](https://github.com/whoahaow/rjsxrd) | 9% | 0% | 3% |
+| FlareFeed | [svinakraft-maker/FlareFeed](https://github.com/svinakraft-maker/FlareFeed) | 0% | 3% | 3% |
+| Luxxuria | [luxxuria/harvester](https://github.com/luxxuria/harvester) | 0% | 0% | 0.53% |
 
 <sub>⚡ share of servers with quality 🌩️ and ⛈️; 💎 share of servers in rare countries (offered by no more than 9 of 30 VPN providers according to AIMultiple, 2026); 🌐 share of the subscription among all servers. The best server is chosen by download speed, then by ping; the rarest by how few VPN providers offer its country.</sub>
 
-Last update: 20:09 21/12/2026 MSK
+Last update: 02:42 22/12/2026 MSK
 
-Run time: 2 h 11 min
+Run time: 1 h 10 min
 
 <!-- /XINZIN_STATS_EN -->
 
@@ -482,53 +482,53 @@ This code was written by an AI because I don't know Python and am generally not 
 
 |  | سرور | 🌐 | 🔒 | 🔓 | ☁️ | 🌧️ | 🌩️ | ⛈️ |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| 🌐 مجموع | 4953 | 100% | 92% | 8% | 1949 | 2433 | 474 | 97 |
-| 🇺🇸 | 1853 | 37% | 90% | 10% | 103 | 1184 | 469 | 97 |
-| 🇩🇪 | 640 | 13% | 89% | 11% | 305 | 335 | 0 | 0 |
-| 🇨🇦 | 233 | 5% | 92% | 8% | 8 | 220 | 5 | 0 |
-| 🇳🇱 | 227 | 5% | 96% | 4% | 98 | 129 | 0 | 0 |
-| 🇨🇭 | 209 | 4% | 90% | 10% | 193 | 16 | 0 | 0 |
-| 🇧🇪 | 180 | 4% | 94% | 6% | 125 | 55 | 0 | 0 |
-| 🇫🇷 | 180 | 4% | 97% | 3% | 84 | 96 | 0 | 0 |
-| 🇮🇹 | 155 | 3% | 90% | 10% | 154 | 1 | 0 | 0 |
-| 🇬🇧 | 147 | 3% | 93% | 7% | 55 | 92 | 0 | 0 |
-| 🇸🇪 | 134 | 3% | 93% | 7% | 132 | 2 | 0 | 0 |
-| 🇪🇸 | 125 | 3% | 92% | 8% | 40 | 85 | 0 | 0 |
-| 🇸🇬 | 123 | 2% | 89% | 11% | 123 | 0 | 0 | 0 |
-| 🇯🇵 | 50 | 1% | 88% | 12% | 25 | 25 | 0 | 0 |
-| 🇦🇹 | 49 | 0.99% | 96% | 4% | 44 | 5 | 0 | 0 |
-| 🇵🇱 | 46 | 0.93% | 98% | 2% | 45 | 1 | 0 | 0 |
-| 🇫🇮 | 38 | 0.77% | 92% | 8% | 35 | 3 | 0 | 0 |
-| 🇦🇺 | 35 | 0.71% | 83% | 17% | 29 | 6 | 0 | 0 |
-| 🇳🇴 | 29 | 0.59% | 90% | 10% | 29 | 0 | 0 | 0 |
-| 🇹🇲 | 28 | 0.57% | 100% | 0% | 8 | 20 | 0 | 0 |
-| 🇱🇺 | 27 | 0.55% | 89% | 11% | 6 | 21 | 0 | 0 |
-| 🌍 سایر (43) | 445 | 9% | 95% | 5% | 308 | 137 | 0 | 0 |
+| 🌐 مجموع | 5805 | 100% | 91% | 9% | 1719 | 3273 | 769 | 44 |
+| 🇺🇸 | 2195 | 38% | 90% | 10% | 245 | 1197 | 709 | 44 |
+| 🇩🇪 | 704 | 12% | 88% | 12% | 166 | 538 | 0 | 0 |
+| 🇳🇱 | 399 | 7% | 94% | 6% | 188 | 211 | 0 | 0 |
+| 🇨🇦 | 238 | 4% | 90% | 10% | 9 | 169 | 60 | 0 |
+| 🇫🇷 | 233 | 4% | 95% | 5% | 108 | 125 | 0 | 0 |
+| 🇨🇭 | 215 | 4% | 92% | 8% | 82 | 133 | 0 | 0 |
+| 🇧🇪 | 186 | 3% | 92% | 8% | 49 | 137 | 0 | 0 |
+| 🇬🇧 | 166 | 3% | 93% | 7% | 39 | 127 | 0 | 0 |
+| 🇮🇹 | 154 | 3% | 91% | 9% | 80 | 74 | 0 | 0 |
+| 🇸🇪 | 145 | 2% | 93% | 7% | 122 | 23 | 0 | 0 |
+| 🇸🇬 | 141 | 2% | 89% | 11% | 54 | 87 | 0 | 0 |
+| 🇪🇸 | 132 | 2% | 92% | 8% | 57 | 75 | 0 | 0 |
+| 🇯🇵 | 110 | 2% | 94% | 6% | 64 | 46 | 0 | 0 |
+| 🇫🇮 | 69 | 1% | 94% | 6% | 61 | 8 | 0 | 0 |
+| 🇵🇱 | 59 | 1% | 98% | 2% | 51 | 8 | 0 | 0 |
+| 🇦🇹 | 49 | 0.84% | 94% | 6% | 37 | 12 | 0 | 0 |
+| 🇦🇺 | 40 | 0.69% | 82% | 18% | 20 | 20 | 0 | 0 |
+| 🇳🇴 | 31 | 0.53% | 87% | 13% | 29 | 2 | 0 | 0 |
+| 🇹🇲 | 28 | 0.48% | 100% | 0% | 5 | 23 | 0 | 0 |
+| 🇮🇳 | 27 | 0.47% | 93% | 7% | 11 | 16 | 0 | 0 |
+| 🌍 سایر (45) | 484 | 8% | 95% | 5% | 242 | 242 | 0 | 0 |
 
-⚡ **بهترین:** 🇺🇸 9.83 MB/s | آدرس: 45.86.50.9:19999 | پینگ 290 میلی‌ثانیه از آمریکا | پینگ ??? میلی‌ثانیه از روسیه | [BestServer.txt](https://raw.githubusercontent.com/XinZinVPN/XinZin-VPN/refs/heads/main/BestServer.txt)
+⚡ **بهترین:** 🇺🇸 11.99 MB/s | آدرس: 173.232.201.8:1270 | پینگ 380 میلی‌ثانیه از آمریکا | پینگ ??? میلی‌ثانیه از روسیه | [BestServer.txt](https://raw.githubusercontent.com/XinZinVPN/XinZin-VPN/refs/heads/main/BestServer.txt)
 
-💎 **کمیاب‌ترین:** 🇹🇲 0.68 MB/s | آدرس: 212.60.154.18:19999 | پینگ 1520 میلی‌ثانیه از آمریکا | پینگ ??? میلی‌ثانیه از روسیه | [Rarest.txt](https://raw.githubusercontent.com/XinZinVPN/XinZin-VPN/refs/heads/main/Rarest.txt)
+💎 **کمیاب‌ترین:** 🇹🇲 0.8 MB/s | آدرس: 212.60.154.9:19999 | پینگ 1460 میلی‌ثانیه از آمریکا | پینگ ??? میلی‌ثانیه از روسیه | [Rarest.txt](https://raw.githubusercontent.com/XinZinVPN/XinZin-VPN/refs/heads/main/Rarest.txt)
 
 **اشتراک‌ها:**
 
 | اشتراک | لینک | ⚡ | 💎 | 🌐 |
 | --- | --- | ---: | ---: | ---: |
-| NosokVPN | [aviamastersgh/vpn-free-russia](https://github.com/aviamastersgh/vpn-free-russia) | 14% | 2% | 37% |
-| Subzio | [Subzio/subzio](https://github.com/Subzio/subzio) | 15% | 0.56% | 22% |
-| FastNodes | [rtwo2/FastNodes](https://github.com/rtwo2/FastNodes) | 12% | 1% | 17% |
-| AetrisVPN | [flaafix/AetrisVPN](https://github.com/flaafix/AetrisVPN) | 6% | 2% | 7% |
-| MyAppVPN | [indelingDanil/MyAppVPN-subs](https://github.com/indelingDanil/MyAppVPN-subs) | 5% | 0.32% | 6% |
-| ForceRun | [F0rc3Run/F0rc3Run](https://github.com/F0rc3Run/F0rc3Run) | 2% | 2% | 6% |
-| FlareFeed | [svinakraft-maker/FlareFeed](https://github.com/svinakraft-maker/FlareFeed) | 0% | 2% | 4% |
-| IgareckVPN | [igareck/vpn-configs-for-russia](https://github.com/igareck/vpn-configs-for-russia) | 2% | 0% | 1% |
-| RJSXRD | [whoahaow/rjsxrd](https://github.com/whoahaow/rjsxrd) | 18% | 0% | 0.77% |
-| Luxxuria | [luxxuria/harvester](https://github.com/luxxuria/harvester) | 50% | 0% | 0.04% |
+| NosokVPN | [aviamastersgh/vpn-free-russia](https://github.com/aviamastersgh/vpn-free-russia) | 19% | 2% | 34% |
+| Subzio | [Subzio/subzio](https://github.com/Subzio/subzio) | 17% | 0.85% | 20% |
+| FastNodes | [rtwo2/FastNodes](https://github.com/rtwo2/FastNodes) | 15% | 2% | 16% |
+| MyAppVPN | [indelingDanil/MyAppVPN-subs](https://github.com/indelingDanil/MyAppVPN-subs) | 5% | 1% | 8% |
+| AetrisVPN | [flaafix/AetrisVPN](https://github.com/flaafix/AetrisVPN) | 9% | 2% | 6% |
+| ForceRun | [F0rc3Run/F0rc3Run](https://github.com/F0rc3Run/F0rc3Run) | 8% | 3% | 5% |
+| IgareckVPN | [igareck/vpn-configs-for-russia](https://github.com/igareck/vpn-configs-for-russia) | 0.88% | 0% | 4% |
+| RJSXRD | [whoahaow/rjsxrd](https://github.com/whoahaow/rjsxrd) | 9% | 0% | 3% |
+| FlareFeed | [svinakraft-maker/FlareFeed](https://github.com/svinakraft-maker/FlareFeed) | 0% | 3% | 3% |
+| Luxxuria | [luxxuria/harvester](https://github.com/luxxuria/harvester) | 0% | 0% | 0.53% |
 
 <sub>⚡ سهم سرورهای با کیفیت 🌩️ و ⛈️؛ 💎 سهم سرورهای کشورهای کمیاب (طبق AIMultiple در ۲۰۲۶ حداکثر ۹ از ۳۰ ارائه‌دهنده VPN آن‌ها را ارائه می‌کنند)؛ 🌐 سهم اشتراک از کل سرورها. بهترین سرور بر اساس سرعت دانلود و سپس پینگ و کمیاب‌ترین بر اساس تعداد کمتر ارائه‌دهندگان کشور آن انتخاب می‌شود.</sub>
 
-آخرین به‌روزرسانی: 20:09 21/12/2026 MSK
+آخرین به‌روزرسانی: 02:42 22/12/2026 MSK
 
-مدت اجرا: 2 ساعت 11 دقیقه
+مدت اجرا: 1 ساعت 10 دقیقه
 
 <!-- /XINZIN_STATS_FA -->
 
@@ -710,53 +710,53 @@ P.S.
 
 |  | 服务器 | 🌐 | 🔒 | 🔓 | ☁️ | 🌧️ | 🌩️ | ⛈️ |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| 🌐 总计 | 4953 | 100% | 92% | 8% | 1949 | 2433 | 474 | 97 |
-| 🇺🇸 | 1853 | 37% | 90% | 10% | 103 | 1184 | 469 | 97 |
-| 🇩🇪 | 640 | 13% | 89% | 11% | 305 | 335 | 0 | 0 |
-| 🇨🇦 | 233 | 5% | 92% | 8% | 8 | 220 | 5 | 0 |
-| 🇳🇱 | 227 | 5% | 96% | 4% | 98 | 129 | 0 | 0 |
-| 🇨🇭 | 209 | 4% | 90% | 10% | 193 | 16 | 0 | 0 |
-| 🇧🇪 | 180 | 4% | 94% | 6% | 125 | 55 | 0 | 0 |
-| 🇫🇷 | 180 | 4% | 97% | 3% | 84 | 96 | 0 | 0 |
-| 🇮🇹 | 155 | 3% | 90% | 10% | 154 | 1 | 0 | 0 |
-| 🇬🇧 | 147 | 3% | 93% | 7% | 55 | 92 | 0 | 0 |
-| 🇸🇪 | 134 | 3% | 93% | 7% | 132 | 2 | 0 | 0 |
-| 🇪🇸 | 125 | 3% | 92% | 8% | 40 | 85 | 0 | 0 |
-| 🇸🇬 | 123 | 2% | 89% | 11% | 123 | 0 | 0 | 0 |
-| 🇯🇵 | 50 | 1% | 88% | 12% | 25 | 25 | 0 | 0 |
-| 🇦🇹 | 49 | 0.99% | 96% | 4% | 44 | 5 | 0 | 0 |
-| 🇵🇱 | 46 | 0.93% | 98% | 2% | 45 | 1 | 0 | 0 |
-| 🇫🇮 | 38 | 0.77% | 92% | 8% | 35 | 3 | 0 | 0 |
-| 🇦🇺 | 35 | 0.71% | 83% | 17% | 29 | 6 | 0 | 0 |
-| 🇳🇴 | 29 | 0.59% | 90% | 10% | 29 | 0 | 0 | 0 |
-| 🇹🇲 | 28 | 0.57% | 100% | 0% | 8 | 20 | 0 | 0 |
-| 🇱🇺 | 27 | 0.55% | 89% | 11% | 6 | 21 | 0 | 0 |
-| 🌍 其他 (43) | 445 | 9% | 95% | 5% | 308 | 137 | 0 | 0 |
+| 🌐 总计 | 5805 | 100% | 91% | 9% | 1719 | 3273 | 769 | 44 |
+| 🇺🇸 | 2195 | 38% | 90% | 10% | 245 | 1197 | 709 | 44 |
+| 🇩🇪 | 704 | 12% | 88% | 12% | 166 | 538 | 0 | 0 |
+| 🇳🇱 | 399 | 7% | 94% | 6% | 188 | 211 | 0 | 0 |
+| 🇨🇦 | 238 | 4% | 90% | 10% | 9 | 169 | 60 | 0 |
+| 🇫🇷 | 233 | 4% | 95% | 5% | 108 | 125 | 0 | 0 |
+| 🇨🇭 | 215 | 4% | 92% | 8% | 82 | 133 | 0 | 0 |
+| 🇧🇪 | 186 | 3% | 92% | 8% | 49 | 137 | 0 | 0 |
+| 🇬🇧 | 166 | 3% | 93% | 7% | 39 | 127 | 0 | 0 |
+| 🇮🇹 | 154 | 3% | 91% | 9% | 80 | 74 | 0 | 0 |
+| 🇸🇪 | 145 | 2% | 93% | 7% | 122 | 23 | 0 | 0 |
+| 🇸🇬 | 141 | 2% | 89% | 11% | 54 | 87 | 0 | 0 |
+| 🇪🇸 | 132 | 2% | 92% | 8% | 57 | 75 | 0 | 0 |
+| 🇯🇵 | 110 | 2% | 94% | 6% | 64 | 46 | 0 | 0 |
+| 🇫🇮 | 69 | 1% | 94% | 6% | 61 | 8 | 0 | 0 |
+| 🇵🇱 | 59 | 1% | 98% | 2% | 51 | 8 | 0 | 0 |
+| 🇦🇹 | 49 | 0.84% | 94% | 6% | 37 | 12 | 0 | 0 |
+| 🇦🇺 | 40 | 0.69% | 82% | 18% | 20 | 20 | 0 | 0 |
+| 🇳🇴 | 31 | 0.53% | 87% | 13% | 29 | 2 | 0 | 0 |
+| 🇹🇲 | 28 | 0.48% | 100% | 0% | 5 | 23 | 0 | 0 |
+| 🇮🇳 | 27 | 0.47% | 93% | 7% | 11 | 16 | 0 | 0 |
+| 🌍 其他 (45) | 484 | 8% | 95% | 5% | 242 | 242 | 0 | 0 |
 
-⚡ **最佳:** 🇺🇸 9.83 MB/s | 地址: 45.86.50.9:19999 | 从美国延迟 290 毫秒 | 从俄罗斯延迟 ??? 毫秒 | [BestServer.txt](https://raw.githubusercontent.com/XinZinVPN/XinZin-VPN/refs/heads/main/BestServer.txt)
+⚡ **最佳:** 🇺🇸 11.99 MB/s | 地址: 173.232.201.8:1270 | 从美国延迟 380 毫秒 | 从俄罗斯延迟 ??? 毫秒 | [BestServer.txt](https://raw.githubusercontent.com/XinZinVPN/XinZin-VPN/refs/heads/main/BestServer.txt)
 
-💎 **最稀有:** 🇹🇲 0.68 MB/s | 地址: 212.60.154.18:19999 | 从美国延迟 1520 毫秒 | 从俄罗斯延迟 ??? 毫秒 | [Rarest.txt](https://raw.githubusercontent.com/XinZinVPN/XinZin-VPN/refs/heads/main/Rarest.txt)
+💎 **最稀有:** 🇹🇲 0.8 MB/s | 地址: 212.60.154.9:19999 | 从美国延迟 1460 毫秒 | 从俄罗斯延迟 ??? 毫秒 | [Rarest.txt](https://raw.githubusercontent.com/XinZinVPN/XinZin-VPN/refs/heads/main/Rarest.txt)
 
 **订阅：**
 
 | 订阅 | 链接 | ⚡ | 💎 | 🌐 |
 | --- | --- | ---: | ---: | ---: |
-| NosokVPN | [aviamastersgh/vpn-free-russia](https://github.com/aviamastersgh/vpn-free-russia) | 14% | 2% | 37% |
-| Subzio | [Subzio/subzio](https://github.com/Subzio/subzio) | 15% | 0.56% | 22% |
-| FastNodes | [rtwo2/FastNodes](https://github.com/rtwo2/FastNodes) | 12% | 1% | 17% |
-| AetrisVPN | [flaafix/AetrisVPN](https://github.com/flaafix/AetrisVPN) | 6% | 2% | 7% |
-| MyAppVPN | [indelingDanil/MyAppVPN-subs](https://github.com/indelingDanil/MyAppVPN-subs) | 5% | 0.32% | 6% |
-| ForceRun | [F0rc3Run/F0rc3Run](https://github.com/F0rc3Run/F0rc3Run) | 2% | 2% | 6% |
-| FlareFeed | [svinakraft-maker/FlareFeed](https://github.com/svinakraft-maker/FlareFeed) | 0% | 2% | 4% |
-| IgareckVPN | [igareck/vpn-configs-for-russia](https://github.com/igareck/vpn-configs-for-russia) | 2% | 0% | 1% |
-| RJSXRD | [whoahaow/rjsxrd](https://github.com/whoahaow/rjsxrd) | 18% | 0% | 0.77% |
-| Luxxuria | [luxxuria/harvester](https://github.com/luxxuria/harvester) | 50% | 0% | 0.04% |
+| NosokVPN | [aviamastersgh/vpn-free-russia](https://github.com/aviamastersgh/vpn-free-russia) | 19% | 2% | 34% |
+| Subzio | [Subzio/subzio](https://github.com/Subzio/subzio) | 17% | 0.85% | 20% |
+| FastNodes | [rtwo2/FastNodes](https://github.com/rtwo2/FastNodes) | 15% | 2% | 16% |
+| MyAppVPN | [indelingDanil/MyAppVPN-subs](https://github.com/indelingDanil/MyAppVPN-subs) | 5% | 1% | 8% |
+| AetrisVPN | [flaafix/AetrisVPN](https://github.com/flaafix/AetrisVPN) | 9% | 2% | 6% |
+| ForceRun | [F0rc3Run/F0rc3Run](https://github.com/F0rc3Run/F0rc3Run) | 8% | 3% | 5% |
+| IgareckVPN | [igareck/vpn-configs-for-russia](https://github.com/igareck/vpn-configs-for-russia) | 0.88% | 0% | 4% |
+| RJSXRD | [whoahaow/rjsxrd](https://github.com/whoahaow/rjsxrd) | 9% | 0% | 3% |
+| FlareFeed | [svinakraft-maker/FlareFeed](https://github.com/svinakraft-maker/FlareFeed) | 0% | 3% | 3% |
+| Luxxuria | [luxxuria/harvester](https://github.com/luxxuria/harvester) | 0% | 0% | 0.53% |
 
 <sub>⚡ 质量为 🌩️ 和 ⛈️ 的服务器占比；💎 位于稀有国家的服务器占比（据 AIMultiple 2026 年数据，30 家 VPN 提供商中最多 9 家提供该国家）；🌐 该订阅在全部服务器中的占比。最佳服务器按下载速度、再按延迟选出；最稀有服务器按提供其国家的 VPN 提供商数量最少选出。</sub>
 
-最近更新: 20:09 21/12/2026 MSK
+最近更新: 02:42 22/12/2026 MSK
 
-运行时间: 2 小时 11 分钟
+运行时间: 1 小时 10 分钟
 
 <!-- /XINZIN_STATS_ZH -->
 
@@ -940,53 +940,53 @@ Abonelik her saat otomatik olarak güncellenir. Bir güncelleme döngüsü yakla
 
 |  | Sunucu | 🌐 | 🔒 | 🔓 | ☁️ | 🌧️ | 🌩️ | ⛈️ |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| 🌐 Toplam | 4953 | 100% | 92% | 8% | 1949 | 2433 | 474 | 97 |
-| 🇺🇸 | 1853 | 37% | 90% | 10% | 103 | 1184 | 469 | 97 |
-| 🇩🇪 | 640 | 13% | 89% | 11% | 305 | 335 | 0 | 0 |
-| 🇨🇦 | 233 | 5% | 92% | 8% | 8 | 220 | 5 | 0 |
-| 🇳🇱 | 227 | 5% | 96% | 4% | 98 | 129 | 0 | 0 |
-| 🇨🇭 | 209 | 4% | 90% | 10% | 193 | 16 | 0 | 0 |
-| 🇧🇪 | 180 | 4% | 94% | 6% | 125 | 55 | 0 | 0 |
-| 🇫🇷 | 180 | 4% | 97% | 3% | 84 | 96 | 0 | 0 |
-| 🇮🇹 | 155 | 3% | 90% | 10% | 154 | 1 | 0 | 0 |
-| 🇬🇧 | 147 | 3% | 93% | 7% | 55 | 92 | 0 | 0 |
-| 🇸🇪 | 134 | 3% | 93% | 7% | 132 | 2 | 0 | 0 |
-| 🇪🇸 | 125 | 3% | 92% | 8% | 40 | 85 | 0 | 0 |
-| 🇸🇬 | 123 | 2% | 89% | 11% | 123 | 0 | 0 | 0 |
-| 🇯🇵 | 50 | 1% | 88% | 12% | 25 | 25 | 0 | 0 |
-| 🇦🇹 | 49 | 0.99% | 96% | 4% | 44 | 5 | 0 | 0 |
-| 🇵🇱 | 46 | 0.93% | 98% | 2% | 45 | 1 | 0 | 0 |
-| 🇫🇮 | 38 | 0.77% | 92% | 8% | 35 | 3 | 0 | 0 |
-| 🇦🇺 | 35 | 0.71% | 83% | 17% | 29 | 6 | 0 | 0 |
-| 🇳🇴 | 29 | 0.59% | 90% | 10% | 29 | 0 | 0 | 0 |
-| 🇹🇲 | 28 | 0.57% | 100% | 0% | 8 | 20 | 0 | 0 |
-| 🇱🇺 | 27 | 0.55% | 89% | 11% | 6 | 21 | 0 | 0 |
-| 🌍 Diğer (43) | 445 | 9% | 95% | 5% | 308 | 137 | 0 | 0 |
+| 🌐 Toplam | 5805 | 100% | 91% | 9% | 1719 | 3273 | 769 | 44 |
+| 🇺🇸 | 2195 | 38% | 90% | 10% | 245 | 1197 | 709 | 44 |
+| 🇩🇪 | 704 | 12% | 88% | 12% | 166 | 538 | 0 | 0 |
+| 🇳🇱 | 399 | 7% | 94% | 6% | 188 | 211 | 0 | 0 |
+| 🇨🇦 | 238 | 4% | 90% | 10% | 9 | 169 | 60 | 0 |
+| 🇫🇷 | 233 | 4% | 95% | 5% | 108 | 125 | 0 | 0 |
+| 🇨🇭 | 215 | 4% | 92% | 8% | 82 | 133 | 0 | 0 |
+| 🇧🇪 | 186 | 3% | 92% | 8% | 49 | 137 | 0 | 0 |
+| 🇬🇧 | 166 | 3% | 93% | 7% | 39 | 127 | 0 | 0 |
+| 🇮🇹 | 154 | 3% | 91% | 9% | 80 | 74 | 0 | 0 |
+| 🇸🇪 | 145 | 2% | 93% | 7% | 122 | 23 | 0 | 0 |
+| 🇸🇬 | 141 | 2% | 89% | 11% | 54 | 87 | 0 | 0 |
+| 🇪🇸 | 132 | 2% | 92% | 8% | 57 | 75 | 0 | 0 |
+| 🇯🇵 | 110 | 2% | 94% | 6% | 64 | 46 | 0 | 0 |
+| 🇫🇮 | 69 | 1% | 94% | 6% | 61 | 8 | 0 | 0 |
+| 🇵🇱 | 59 | 1% | 98% | 2% | 51 | 8 | 0 | 0 |
+| 🇦🇹 | 49 | 0.84% | 94% | 6% | 37 | 12 | 0 | 0 |
+| 🇦🇺 | 40 | 0.69% | 82% | 18% | 20 | 20 | 0 | 0 |
+| 🇳🇴 | 31 | 0.53% | 87% | 13% | 29 | 2 | 0 | 0 |
+| 🇹🇲 | 28 | 0.48% | 100% | 0% | 5 | 23 | 0 | 0 |
+| 🇮🇳 | 27 | 0.47% | 93% | 7% | 11 | 16 | 0 | 0 |
+| 🌍 Diğer (45) | 484 | 8% | 95% | 5% | 242 | 242 | 0 | 0 |
 
-⚡ **En iyi:** 🇺🇸 9.83 MB/s | Adres: 45.86.50.9:19999 | ABD'den 290 ms ping | Rusya'dan ??? ms ping | [BestServer.txt](https://raw.githubusercontent.com/XinZinVPN/XinZin-VPN/refs/heads/main/BestServer.txt)
+⚡ **En iyi:** 🇺🇸 11.99 MB/s | Adres: 173.232.201.8:1270 | ABD'den 380 ms ping | Rusya'dan ??? ms ping | [BestServer.txt](https://raw.githubusercontent.com/XinZinVPN/XinZin-VPN/refs/heads/main/BestServer.txt)
 
-💎 **En nadir:** 🇹🇲 0.68 MB/s | Adres: 212.60.154.18:19999 | ABD'den 1520 ms ping | Rusya'dan ??? ms ping | [Rarest.txt](https://raw.githubusercontent.com/XinZinVPN/XinZin-VPN/refs/heads/main/Rarest.txt)
+💎 **En nadir:** 🇹🇲 0.8 MB/s | Adres: 212.60.154.9:19999 | ABD'den 1460 ms ping | Rusya'dan ??? ms ping | [Rarest.txt](https://raw.githubusercontent.com/XinZinVPN/XinZin-VPN/refs/heads/main/Rarest.txt)
 
 **Abonelikler:**
 
 | Abonelik | Bağlantı | ⚡ | 💎 | 🌐 |
 | --- | --- | ---: | ---: | ---: |
-| NosokVPN | [aviamastersgh/vpn-free-russia](https://github.com/aviamastersgh/vpn-free-russia) | 14% | 2% | 37% |
-| Subzio | [Subzio/subzio](https://github.com/Subzio/subzio) | 15% | 0.56% | 22% |
-| FastNodes | [rtwo2/FastNodes](https://github.com/rtwo2/FastNodes) | 12% | 1% | 17% |
-| AetrisVPN | [flaafix/AetrisVPN](https://github.com/flaafix/AetrisVPN) | 6% | 2% | 7% |
-| MyAppVPN | [indelingDanil/MyAppVPN-subs](https://github.com/indelingDanil/MyAppVPN-subs) | 5% | 0.32% | 6% |
-| ForceRun | [F0rc3Run/F0rc3Run](https://github.com/F0rc3Run/F0rc3Run) | 2% | 2% | 6% |
-| FlareFeed | [svinakraft-maker/FlareFeed](https://github.com/svinakraft-maker/FlareFeed) | 0% | 2% | 4% |
-| IgareckVPN | [igareck/vpn-configs-for-russia](https://github.com/igareck/vpn-configs-for-russia) | 2% | 0% | 1% |
-| RJSXRD | [whoahaow/rjsxrd](https://github.com/whoahaow/rjsxrd) | 18% | 0% | 0.77% |
-| Luxxuria | [luxxuria/harvester](https://github.com/luxxuria/harvester) | 50% | 0% | 0.04% |
+| NosokVPN | [aviamastersgh/vpn-free-russia](https://github.com/aviamastersgh/vpn-free-russia) | 19% | 2% | 34% |
+| Subzio | [Subzio/subzio](https://github.com/Subzio/subzio) | 17% | 0.85% | 20% |
+| FastNodes | [rtwo2/FastNodes](https://github.com/rtwo2/FastNodes) | 15% | 2% | 16% |
+| MyAppVPN | [indelingDanil/MyAppVPN-subs](https://github.com/indelingDanil/MyAppVPN-subs) | 5% | 1% | 8% |
+| AetrisVPN | [flaafix/AetrisVPN](https://github.com/flaafix/AetrisVPN) | 9% | 2% | 6% |
+| ForceRun | [F0rc3Run/F0rc3Run](https://github.com/F0rc3Run/F0rc3Run) | 8% | 3% | 5% |
+| IgareckVPN | [igareck/vpn-configs-for-russia](https://github.com/igareck/vpn-configs-for-russia) | 0.88% | 0% | 4% |
+| RJSXRD | [whoahaow/rjsxrd](https://github.com/whoahaow/rjsxrd) | 9% | 0% | 3% |
+| FlareFeed | [svinakraft-maker/FlareFeed](https://github.com/svinakraft-maker/FlareFeed) | 0% | 3% | 3% |
+| Luxxuria | [luxxuria/harvester](https://github.com/luxxuria/harvester) | 0% | 0% | 0.53% |
 
 <sub>⚡ kalitesi 🌩️ ve ⛈️ olan sunucuların oranı; 💎 nadir ülkelerdeki sunucuların oranı (AIMultiple 2026 verilerine göre 30 VPN sağlayıcısından en fazla 9'u sunuyor); 🌐 aboneliğin tüm sunucular içindeki payı. En iyi sunucu indirme hızına, sonra pinge göre; en nadir sunucu ülkesini en az VPN sağlayıcısının sunmasına göre seçilir.</sub>
 
-Son güncelleme: 20:09 21/12/2026 MSK
+Son güncelleme: 02:42 22/12/2026 MSK
 
-Çalışma süresi: 2 sa 11 dk
+Çalışma süresi: 1 sa 10 dk
 
 <!-- /XINZIN_STATS_TR -->
 
