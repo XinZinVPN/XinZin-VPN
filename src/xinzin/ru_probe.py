@@ -1,4 +1,5 @@
 import json
+import threading
 import time
 import urllib.error
 import urllib.request
@@ -17,23 +18,21 @@ class ProbeUnavailable(Exception):
     pass
 
 
+class ProbeRateLimited(ProbeUnavailable):
+    pass
+
+
 def api_get(path, timeout=20):
     request = urllib.request.Request(API + path, headers={"Accept": "application/json", "User-Agent": "XinZinVPN"})
-    for attempt in range(2):
-        try:
-            with urllib.request.urlopen(request, timeout=timeout) as response:
-                return json.loads(response.read().decode("utf-8"))
-        except urllib.error.HTTPError as error:
-            if error.code == 429 and attempt < 1:
-                try:
-                    delay = int(error.headers.get("Retry-After", ""))
-                except ValueError:
-                    delay = 5 * (attempt + 1)
-                time.sleep(min(max(delay, 1), 10))
-                continue
-            raise ProbeUnavailable("HTTP " + str(error.code))
-        except Exception as error:
-            raise ProbeUnavailable(type(error).__name__)
+    try:
+        with urllib.request.urlopen(request, timeout=timeout) as response:
+            return json.loads(response.read().decode("utf-8"))
+    except urllib.error.HTTPError as error:
+        if error.code == 429:
+            raise ProbeRateLimited("HTTP 429")
+        raise ProbeUnavailable("HTTP " + str(error.code))
+    except Exception as error:
+        raise ProbeUnavailable(type(error).__name__)
 
 
 def get_russian_nodes(limit):
@@ -128,8 +127,16 @@ def probe_russia(nodes, cache_path, settings):
     parallel = settings["ru_probe_parallel"]
     progress = log.Progress("Russia probe", len(pending), "server", "probed")
 
+    limited = threading.Event()
+
     def work(node):
-        return probe_host(node["address"], node["port"], russian_nodes, settings["ru_probe_wait_seconds"])
+        if limited.is_set():
+            raise ProbeRateLimited("HTTP 429")
+        try:
+            return probe_host(node["address"], node["port"], russian_nodes, settings["ru_probe_wait_seconds"])
+        except ProbeRateLimited:
+            limited.set()
+            raise
 
     for start in range(0, len(pending), parallel * 4):
         if time.time() > deadline or failures_in_row >= 8:
@@ -143,6 +150,9 @@ def probe_russia(nodes, cache_path, settings):
                 key = node["address"] + ":" + str(node["port"])
                 try:
                     answered, reachable = future.result()
+                except ProbeRateLimited:
+                    stats["skipped: HTTP 429"] += 1
+                    continue
                 except ProbeUnavailable as error:
                     failures_in_row += 1
                     stats["probe error"] += 1
@@ -159,6 +169,10 @@ def probe_russia(nodes, cache_path, settings):
                 stats["probed now"] += 1
                 progress.tick(True)
                 log.debug("ru probe " + key + " answered " + str(answered) + ", reachable " + str(reachable))
+        if limited.is_set():
+            stats["skipped: HTTP 429"] += max(len(pending) - start - len(chunk), 0)
+            log.warn("Russia probe", "check-host.net answered HTTP 429: the probe is switched off until the next run")
+            break
     progress.finish()
     kept = []
     for node in nodes:
