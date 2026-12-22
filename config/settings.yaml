@@ -25,9 +25,10 @@ ru_asn_min_evidence: 10
 asn_lookup_parallel: 20
 tamper_check_enabled: true
 tamper_timeout_seconds: 5
-run_limit_seconds: 10000
+run_limit_seconds: 18000
 run_reserve_seconds: 300
 tamper_min_seconds: 180
+tamper_reserve_seconds: 600
 cache_country_hours: 24
 cache_asn_hours: 24
 cache_tamper_hours: 12
@@ -45,15 +46,16 @@ ru_vantage_max_latency_seconds: 3.0
 ru_vantage_candidates: 5
 ru_vantage_tcp_timeout_seconds: 6
 ru_vantage_tcp_settle_seconds: 3
-ru_vantage_tcp_parallel: 24
+ru_vantage_tcp_parallel: 200
 ru_vantage_tcp_budget_seconds: 900
 ru_vantage_min_tcp_ratio: 0.05
 ru_vantage_url_timeout_seconds: 8
-ru_vantage_url_parallel: 15
+ru_vantage_url_parallel: 200
+ru_vantage_url_batch_size: 200
 ru_vantage_min_pass: 10
 debug_servers: false
-readme_top_countries: 20
-rare_max_providers: 9
+readme_top_countries: 0
+rare_min_tier: 4
 project_links:
   AetrisVPN: https://github.com/flaafix/AetrisVPN
   NosokVPN: https://github.com/aviamastersgh/vpn-free-russia
