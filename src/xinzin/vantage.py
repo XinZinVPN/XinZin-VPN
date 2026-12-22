@@ -1,5 +1,7 @@
 import socket
 import time
+import urllib.error
+import urllib.request
 from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
 
@@ -11,6 +13,48 @@ from geo import decide, detect_countries, lookup_country
 from outbounds import XrayOnly, build_outbound
 from runner import BASE_PORT, CHAIN_TAG, ProxyBatch, VantageDown, build_singbox_run_config
 from singbox import filter_valid, run_check
+
+
+BLOCKED_SITES = ["https://www.youtube.com/", "https://discord.com/", "https://www.instagram.com/", "https://x.com/", "https://www.patreon.com/", "https://www.linkedin.com/"]
+BLOCKED_SITES_LIMIT = 2
+
+
+def site_opens(port, url, timeout):
+    proxy = "http://127.0.0.1:" + str(port)
+    opener = urllib.request.build_opener(urllib.request.ProxyHandler({"http": proxy, "https": proxy}))
+    request = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0", "Accept-Encoding": "identity"})
+    deadline = time.time() + timeout
+    try:
+        with opener.open(request, timeout=timeout) as response:
+            received = 0
+            while received < 65536:
+                chunk = response.read1(16384)
+                if not chunk:
+                    break
+                received += len(chunk)
+                if time.time() > deadline:
+                    return False
+        return True
+    except urllib.error.HTTPError:
+        return True
+    except Exception:
+        return False
+
+
+def opened_blocked_sites(pairs, timeout):
+    if not pairs:
+        return []
+    with ProxyBatch(pairs) as proxies:
+        if not proxies.ready:
+            return [None for _ in pairs]
+
+        def work(index):
+            with ThreadPoolExecutor(max_workers=len(BLOCKED_SITES)) as pool:
+                results = list(pool.map(lambda url: site_opens(BASE_PORT + index, url, timeout), BLOCKED_SITES))
+            return [url.split("/")[2] for url, ok in zip(BLOCKED_SITES, results) if ok]
+
+        with ThreadPoolExecutor(max_workers=min(len(pairs), 20)) as pool:
+            return list(pool.map(work, range(len(pairs))))
 
 
 class Vantage:
@@ -91,11 +135,23 @@ def find_vantage(nodes, settings):
         stats["speed failed: " + reason] = count
     detect_countries(pairs, settings["url_test_batch_size"], settings["geo_timeout_seconds"])
     ranked = []
+    russian = []
     for node, outbound in pairs:
         node["ru_exit"] = node.get("country") or ""
         if node["ru_exit"] != "RU":
             stats["exit IP is not confirmed as Russia"] += 1
             log.debug("russian server " + node["address"] + ":" + str(node["port"]) + " exit IP country " + (node["ru_exit"] or "not detected"))
+            continue
+        russian.append((node, outbound))
+    for (node, outbound), opened in zip(russian, opened_blocked_sites(russian, settings["ru_vantage_url_timeout_seconds"])):
+        server = node["address"] + ":" + str(node["port"])
+        if opened is None:
+            stats["blocked sites check did not start"] += 1
+            continue
+        if len(opened) >= BLOCKED_SITES_LIMIT:
+            node["unblocked"] = True
+            stats["Russian exit, but bypasses blocking (rejected)"] += 1
+            print("  rejected " + server + ": opens " + ", ".join(opened), flush=True)
             continue
         if node["latency"] > settings["ru_vantage_max_latency_seconds"]:
             stats["Russian exit, but too slow to answer (latency)"] += 1
