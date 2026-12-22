@@ -45,11 +45,20 @@ def is_safe(node):
     return is_secure(node["link"]) and not node.get("tampered")
 
 
+def security_icon(node):
+    if node.get("tampered"):
+        return "⚠️"
+    return "🔒" if is_secure(node["link"]) else "🔓"
+
+
+def tested_from(node):
+    return "RU" if node.get("chained") else "US"
+
+
 def build_name(node, settings):
     quality = quality_icon(node, settings["quality_speed_mbps"], settings["quality_latency_seconds"])
     age = "🆕" if node.get("is_new") else "🕰️"
-    security = "🔒" if is_safe(node) else "🔓"
-    return "|".join([flag(node.get("country")), quality, age, security]) + " XinZinVPN"
+    return "|".join([flag(node.get("country")), quality, age, security_icon(node), tested_from(node)]) + " XinZinVPN"
 
 
 def sort_key(node, settings):
