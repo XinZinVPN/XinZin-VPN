@@ -306,7 +306,7 @@ def main():
     passed = None
     if vantage is not None:
         try:
-            passed, reasons = check_url(pairs, settings["url_test_batch_size"], settings["url_test_timeout_seconds"], settings["url_test_retries"], vantage, settings["ru_vantage_url_timeout_seconds"], settings["ru_vantage_url_parallel"], "URL test through the Russian server")
+            passed, reasons = check_url(pairs, settings["url_test_batch_size"], settings["url_test_timeout_seconds"], settings["url_test_retries"], vantage, settings["ru_vantage_url_timeout_seconds"], settings["ru_vantage_url_parallel"], "URL test through the Russian server", settings["ru_vantage_url_batch_size"])
             if len(passed) < settings["ru_vantage_min_pass"]:
                 log.error("URL test", f"only {len(passed)} servers passed through the Russian server (minimum {settings['ru_vantage_min_pass']}): the result is not trusted")
                 passed = None
@@ -356,12 +356,13 @@ def main():
         hit = get_fresh(info, node, "country", settings["cache_country_hours"])
         if hit:
             node["country"] = hit[0]
+            node["country_split"] = bool(hit[1]) if len(hit) > 1 else False
         else:
             to_detect.append((node, outbound))
     services_used = detect_countries(to_detect, settings["url_test_batch_size"], settings["geo_timeout_seconds"])
     for node, _ in to_detect:
         if node.get("country"):
-            put(info, node, "country", [node["country"]])
+            put(info, node, "country", [node["country"], bool(node.get("country_split"))])
     save_info(info_path, info)
     countries = Counter(node.get("country") or "unknown" for node in passed)
     print(f"time: {round(time.time() - started)} s, from cache: {len(passed_pairs) - len(to_detect)}, checked now: {len(to_detect)}")
@@ -402,7 +403,7 @@ def main():
             print(f"  {count} x {reason}")
         note("After Russia probe", len(passed))
     time_left = settings["run_limit_seconds"] - (time.time() - run_started)
-    if settings.get("tamper_check_enabled") and time_left >= settings["tamper_min_seconds"]:
+    if settings.get("tamper_check_enabled"):
         started = time.time()
         section("Traffic tampering check")
         kept_ids = {id(node) for node in passed}
@@ -414,7 +415,7 @@ def main():
                 node["tampered"] = bool(hit[0])
             else:
                 to_check.append((node, outbound))
-        deadline = run_started + settings["run_limit_seconds"] - 120
+        deadline = max(run_started + settings["run_limit_seconds"] - 120, time.time() + settings["tamper_reserve_seconds"])
         tamper_stats = check_tampering(to_check, settings["url_test_batch_size"], settings["tamper_timeout_seconds"], deadline)
         for node, _ in to_check:
             if node.get("tamper") is not None:
@@ -423,11 +424,7 @@ def main():
         print(f"time: {round(time.time() - started)} s, from cache: {len(final_pairs) - len(to_check)}, checked now: {len(to_check)}")
         for reason, count in sorted(tamper_stats.items()):
             print(f"  {count} x {reason}")
-        note("Traffic modified (🔓)", sum(1 for node in passed if node.get("tampered")))
-    elif settings.get("tamper_check_enabled"):
-        section("Traffic tampering check")
-        print(f"skipped: only {round(time_left)} s left of the run limit")
-        note("Tampering check", "skipped, not enough time")
+        note("Traffic modified (⚠️)", sum(1 for node in passed if node.get("tampered")))
     ages = mark_new(passed, ROOT / "cache" / "first_seen.json", settings["new_hours"], settings["age_grace_hours"])
     quality_counts = Counter(quality_icon(node, settings["quality_speed_mbps"], settings["quality_latency_seconds"]) for node in passed)
     section("Quality and age")
@@ -466,7 +463,7 @@ def main():
         print(f"  {name}: listed {listed} > alive {counts['alive'][name]} > url {counts['url'][name]} > speed {counts['speed'][name]} > published {counts['published'][name]} ({round(counts['published'][name] * 100 / listed)}%), only here {exclusive[name]}")
     section("README statistics")
     try:
-        publish_stats(passed, settings, ROOT, run_started)
+        publish_stats(passed, settings, ROOT, run_started, {id(node): outbound for node, outbound in passed_pairs})
     except Exception:
         log.error_traceback("stats")
     note("Run time (min)", round((time.time() - run_started) / 60, 1))
