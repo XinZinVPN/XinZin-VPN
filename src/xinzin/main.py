@@ -24,7 +24,7 @@ from runner import VantageDown
 from stats import publish_stats
 from rupool import load_pool, save_pool, pool_nodes, add_found, update_checked
 from vantage import find_vantage, tcp_via_vantage, verify_chain_config
-from geo import detect_countries
+from geo import detect_countries, runner_country
 from check_speed import check_speed
 from tamper import check_tampering
 from infocache import load_info, get_fresh, put, save_info
@@ -164,6 +164,9 @@ def main():
             print(sample)
     settings = yaml.safe_load((ROOT / "config" / "settings.yaml").read_text(encoding="utf-8"))
     log.set_debug(settings.get("debug_servers"))
+    settings["runner_country"] = runner_country(settings["geo_timeout_seconds"])
+    print("GitHub runner country: " + settings["runner_country"])
+    note("Runner country", settings["runner_country"])
     vantage = None
     pool_path = ROOT / "cache" / "ru_pool.json"
     ru_pool = load_pool(pool_path)
@@ -198,7 +201,7 @@ def main():
             for reason, count in vantage_stats.items():
                 print(f"  {count} x {reason}")
             pool_stats = update_checked(ru_pool, saved_nodes, settings["ru_pool_max_fails"])
-            confirmed = [node for node in ru_nodes if node.get("ru_exit") == "RU" and node["source"] != "RU-pool"]
+            confirmed = [node for node in ru_nodes if node.get("ru_exit") == "RU" and not node.get("unblocked") and node["source"] != "RU-pool"]
             pool_stats["new from lists"] = add_found(ru_pool, confirmed)
             print("Russian pool: " + ", ".join(f"{count} {reason}" for reason, count in pool_stats.items()) + f"; in pool now: {len(ru_pool)}")
             save_pool(pool_path, ru_pool)
@@ -206,16 +209,16 @@ def main():
         except Exception:
             log.error_traceback("Russian servers")
         if vantage is None:
-            print("no good Russian server found: all checks run from the GitHub runner (US mode)")
-            note("Test mode", "US (no good Russian server)")
+            print("no good Russian server found: all checks run from the GitHub runner (runner mode)")
+            note("Test mode", "Runner (no good Russian server)")
         else:
             best = vantage.current()
             print(f"vantage: {vantage.name()}, {best['speed']} Mbit/s, {best['latency']} s; spare servers: {len(vantage.entries) - 1}")
             note("Test mode", "Russia (TCP and URL through " + vantage.name() + ")")
         print(f"time: {round(time.time() - started)} s")
     else:
-        print("disabled in settings: all checks run from the GitHub runner (US mode)")
-        note("Test mode", "US (disabled in settings)")
+        print("disabled in settings: all checks run from the GitHub runner (runner mode)")
+        note("Test mode", "Runner (disabled in settings)")
     started = time.time()
     section("TCP check")
     alive, skipped = check_tcp(list(unique.values()), settings["tcp_timeout_seconds"], settings["tcp_parallel"])
@@ -276,7 +279,7 @@ def main():
         if not ok:
             log.error("Russian servers", "sing-box rejected the chain config: " + message[:200])
             vantage = None
-            note("Test mode", "US (chain config rejected by sing-box)")
+            note("Test mode", "Runner (chain config rejected by sing-box)")
     if vantage is not None:
         started = time.time()
         section("TCP check through the Russian server")
@@ -294,10 +297,10 @@ def main():
                 log.error_traceback("TCP via Russian server")
             else:
                 log.error("TCP via Russian server", str(error))
-            print("falling back to US mode")
+            print("falling back to runner mode")
             vantage = None
             ru_alive_ids = None
-            note("Test mode", "US (the Russian server failed during the TCP check)")
+            note("Test mode", "Runner (the Russian server failed during the TCP check)")
     tcp_final = alive + skipped if ru_alive_ids is None else [node for node in alive if id(node) in ru_alive_ids] + skipped
     alive_ids = {id(node) for node in tcp_final}
     note("Written XinZinVPN_TCPServers.txt", write_list(tcp_final, "XinZinVPN_TCPServers.txt", "XinZinVPN TCP"))
@@ -315,12 +318,12 @@ def main():
                 log.error_traceback("URL test through the Russian server")
             passed = None
         if passed is None:
-            print("falling back to US mode: URL test from the runner")
+            print("falling back to runner mode: URL test from the runner")
             vantage = None
             pairs = all_pairs
             ru_alive_ids = None
             alive_ids = {id(node) for node in alive + skipped}
-            note("Test mode", "US (the Russian server result was not trusted)")
+            note("Test mode", "Runner (the Russian server result was not trusted)")
             started = time.time()
     if passed is None:
         passed, reasons = check_url(pairs, settings["url_test_batch_size"], settings["url_test_timeout_seconds"], settings["url_test_retries"])
