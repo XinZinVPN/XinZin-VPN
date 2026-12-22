@@ -51,6 +51,10 @@ def security_icon(node):
     return "🔒" if is_secure(node["link"]) else "🔓"
 
 
+def name_icon(node):
+    return "❓" if node.get("tamper_unknown") else security_icon(node)
+
+
 def tested_from(node, settings):
     return "RU" if node.get("chained") else settings.get("runner_country", "??")
 
@@ -58,7 +62,7 @@ def tested_from(node, settings):
 def build_name(node, settings):
     quality = quality_icon(node, settings["quality_speed_mbps"], settings["quality_latency_seconds"])
     age = "🆕" if node.get("is_new") else "🕰️"
-    return "|".join([flag(node.get("country")), quality, age, security_icon(node), tested_from(node, settings)]) + " XinZinVPN"
+    return "|".join([flag(node.get("country")), quality, age, name_icon(node), tested_from(node, settings)]) + " XinZinVPN"
 
 
 def sort_key(node, settings):
