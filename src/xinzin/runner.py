@@ -141,6 +141,10 @@ class ProxyBatch:
 
     def __exit__(self, exc_type, exc, traceback):
         if self.process is not None:
+            if self.ready and self.process.poll() is not None:
+                self.errors.seek(0)
+                tail = self.errors.read().decode("utf-8", errors="replace").strip()[-300:].replace("\n", " | ")
+                log.runtime_error("runner", self.name + " crashed during a batch", "exit code " + str(self.process.returncode) + ", " + str(len(self.outbounds)) + " servers: " + tail)
             self.process.terminate()
             try:
                 self.process.wait(timeout=10)
