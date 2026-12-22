@@ -9,6 +9,8 @@ notes = []
 timeline = []
 errors = []
 warnings = []
+runtime = Counter()
+runtime_lock = threading.Lock()
 
 
 def section(title):
@@ -46,6 +48,12 @@ def error(stage, message):
 def warn(stage, message):
     warnings.append((stage, str(message)))
     print("[WARN] " + stage + ": " + str(message)[:600], flush=True)
+
+
+def runtime_error(stage, kind, message):
+    with runtime_lock:
+        runtime[(stage, kind)] += 1
+    print("[RuntimeError] " + stage + ": " + kind + ": " + str(message)[:600], flush=True)
 
 
 def error_traceback(stage):
@@ -117,5 +125,8 @@ def write_summary():
         lines += ["| Stage | Message | Count |", "| --- | --- | --- |"]
         for (stage, message), count in Counter((stage, message[:160].replace("|", "/").replace("\n", " ")) for stage, message in items).most_common(30):
             lines.append("| " + stage + " | " + message + " | " + str(count) + " |")
+    if runtime:
+        lines += ["", "### RuntimeError", "| Stage | Kind | Count |", "| --- | --- | --- |"]
+        lines += ["| " + stage + " | " + kind + " | " + str(count) + " |" for (stage, kind), count in runtime.most_common()]
     with open(path, "a", encoding="utf-8") as file:
         file.write("\n".join(lines) + "\n")
