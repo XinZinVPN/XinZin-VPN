@@ -203,7 +203,7 @@
 - 🇩🇪 флаг: страна выхода сервера (если страну определить не удалось, показывается другой значок вместо флага).
 - Качество по скорости загрузки и отклику, измеренным при проверке, с поправкой на то, что сервер бесплатный: ☁️ обычный, 🌧️ неплохой, 🌩️ хороший, ⛈️ лучший.
 - Возраст: 🆕 сервер в подписке меньше суток; 🕰️ сутки и больше.
-- Безопасность: 🔒 трафик защищён TLS или Reality; 🔓 шифрования TLS нет или отключена проверка сертификата (клиенты вроде Throne помечают такие серверы как небезопасные); ⚠️ сервер подменяет содержимое страниц (клиенты это не показывают, поэтому значок важно учитывать).
+- Безопасность: 🔒 трафик защищён TLS или Reality; 🔓 шифрования TLS нет или отключена проверка сертификата (клиенты вроде Throne помечают такие серверы как небезопасные); ⚠️ сервер подменяет содержимое страниц (клиенты это не показывают, поэтому значок важно учитывать); ❓ проверить подмену не удалось, такой сервер считайте подозрительным.
 - Откуда шла проверка: RU значит, что TCP и URL Test выполнялись через российский сервер; другой код (например, US или NL) — это страна сервера GitHub, с которого шла проверка.
 
 Ограничений на количество серверов нет: публикуются все серверы, прошедшие проверки, даже если их стало меньше, чем в прошлый раз. Если новый список оказался совсем пустым (например, все источники были недоступны), он не публикуется, и остаётся предыдущая версия.
@@ -480,7 +480,7 @@ Icons in the name:
 - 🇩🇪 flag: the country of the server's exit (if the country could not be determined, another icon is shown instead of a flag).
 - Quality, based on the download speed and response time measured during the checks, judged as a free server: ☁️ basic, 🌧️ decent, 🌩️ good, ⛈️ best.
 - Age: 🆕 the server has been in the subscription for less than a day; 🕰️ a day or more.
-- Security: 🔒 traffic is protected by TLS or Reality; 🔓 there is no TLS encryption or certificate verification is disabled (clients such as Throne mark these servers as insecure); ⚠️ the server modifies page content (clients do not show this, so the icon matters).
+- Security: 🔒 traffic is protected by TLS or Reality; 🔓 there is no TLS encryption or certificate verification is disabled (clients such as Throne mark these servers as insecure); ⚠️ the server modifies page content (clients do not show this, so the icon matters); ❓ the tampering check could not be completed, so treat the server as suspicious.
 - Where the check ran: RU means the TCP and URL Test checks went through a Russian server; any other code (for example US or NL) is the country of the GitHub server that ran them.
 
 There is no limit on the number of servers: every server that passes the checks is published, even if there are fewer than last time. If the new list turns out to be completely empty (for example, all sources were unreachable), it is not published and the previous version is kept.
@@ -756,7 +756,7 @@ This code was written by an AI because I don't know Python and am generally not 
 
 - 🇩🇪 پرچم: کشور خروجی سرور (اگر کشور مشخص نشود، به‌جای پرچم نماد دیگری نمایش داده می‌شود).
 - کیفیت بر اساس سرعت دانلود و زمان پاسخ اندازه‌گیری‌شده در بررسی‌ها، با در نظر گرفتن رایگان بودن سرور: ☁️ معمولی، 🌧️ نسبتاً خوب، 🌩️ خوب، ⛈️ بهترین.
-- امنیت: 🔒 ترافیک با TLS یا Reality محافظت می‌شود؛ 🔓 رمزنگاری TLS وجود ندارد یا بررسی گواهی غیرفعال است (کلاینت‌هایی مانند Throne این سرورها را ناامن علامت‌گذاری می‌کنند)؛ ⚠️ سرور محتوای صفحات را دستکاری می‌کند (کلاینت‌ها این را نشان نمی‌دهند، پس این نماد مهم است).
+- امنیت: 🔒 ترافیک با TLS یا Reality محافظت می‌شود؛ 🔓 رمزنگاری TLS وجود ندارد یا بررسی گواهی غیرفعال است (کلاینت‌هایی مانند Throne این سرورها را ناامن علامت‌گذاری می‌کنند)؛ ⚠️ سرور محتوای صفحات را دستکاری می‌کند (کلاینت‌ها این را نشان نمی‌دهند، پس این نماد مهم است)؛ ❓ بررسی دستکاری ممکن نشد؛ چنین سروری را مشکوک بدانید.
 - محل بررسی: RU یعنی بررسی‌های TCP و URL Test از طریق سرور روسی انجام شده‌اند؛ کد دیگر (مثلاً US یا NL) کشور سرور GitHub است که بررسی از آن انجام شده.
 - سن: 🆕 سرور کمتر از یک روز در اشتراک بوده است؛ 🕰️ یک روز یا بیشتر.
 
@@ -1035,7 +1035,7 @@ P.S.
 
 - 🇩🇪 旗帜：服务器出口所在的国家（无法确定国家时，会显示其他图标代替旗帜）。
 - 质量：根据检测时测得的下载速度和响应时间，并按免费服务器的标准评定：☁️ 一般，🌧️ 不错，🌩️ 良好，⛈️ 最佳。
-- 安全性：🔒 流量由 TLS 或 Reality 保护；🔓 没有 TLS 加密或已关闭证书验证（Throne 等客户端会将这类服务器标记为不安全）；⚠️ 服务器篡改页面内容（客户端不会显示这一点，因此该图标很重要）。
+- 安全性：🔒 流量由 TLS 或 Reality 保护；🔓 没有 TLS 加密或已关闭证书验证（Throne 等客户端会将这类服务器标记为不安全）；⚠️ 服务器篡改页面内容（客户端不会显示这一点，因此该图标很重要）；❓ 无法完成篡改检测，请将该服务器视为可疑。
 - 检测来源：RU 表示 TCP 和 URL Test 通过俄罗斯服务器进行；其他代码（如 US 或 NL）表示执行检测的 GitHub 服务器所在国家。
 - 时间：🆕 服务器在订阅中不足一天；🕰️ 一天或更久。
 
@@ -1316,7 +1316,7 @@ Adın içindeki simgeler:
 
 - 🇩🇪 bayrak: sunucunun çıkış ülkesi (ülke belirlenemezse bayrak yerine başka bir simge gösterilir).
 - Kalite, kontroller sırasında ölçülen indirme hızına ve yanıt süresine göre, ücretsiz bir sunucu olduğu göz önünde bulundurularak: ☁️ sıradan, 🌧️ fena değil, 🌩️ iyi, ⛈️ en iyi.
-- Güvenlik: 🔒 trafik TLS veya Reality ile korunur; 🔓 TLS şifrelemesi yoktur veya sertifika doğrulaması kapalıdır (Throne gibi istemciler bu sunucuları güvensiz olarak işaretler); ⚠️ sunucu sayfa içeriğini değiştirir (istemciler bunu göstermez, bu yüzden simge önemlidir).
+- Güvenlik: 🔒 trafik TLS veya Reality ile korunur; 🔓 TLS şifrelemesi yoktur veya sertifika doğrulaması kapalıdır (Throne gibi istemciler bu sunucuları güvensiz olarak işaretler); ⚠️ sunucu sayfa içeriğini değiştirir (istemciler bunu göstermez, bu yüzden simge önemlidir); ❓ müdahale kontrolü yapılamadı, bu sunucuyu şüpheli sayın.
 - Kontrolün yapıldığı yer: RU, TCP ve URL Test'in Rus sunucu üzerinden yapıldığı; başka bir kod (örneğin US veya NL) ise testi yapan GitHub sunucusunun ülkesidir.
 - Yaş: 🆕 sunucu abonelikte bir günden kısa süredir bulunuyor; 🕰️ bir gün veya daha uzun.
 
