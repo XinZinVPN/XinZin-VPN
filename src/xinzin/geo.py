@@ -103,6 +103,7 @@ def detect_countries(pairs, batch_size, timeout):
         for (node, _), answers in zip(batch, run_batch(batch, timeout, progress)):
             node["country"] = decide(answers)
             kind = classify(answers)
+            node["country_split"] = kind == "sources disagree"
             stats[kind] += 1
             if kind == "sources disagree" and len(examples) < 15:
                 examples.append(node["address"] + " -> " + str(answers) + " => " + (node["country"] or "unknown"))
