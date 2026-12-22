@@ -199,7 +199,7 @@ def render_block(data, code, settings, started, stages):
 
     lines.append(table_row("🌐 " + words["total"], data["all"]))
     for country, info in ordered[:limit]:
-        lines.append(table_row('<img src="pics/Active.gif" width="14" height="14" alt="">&nbsp;' + flag(None if country == "XX" else country), info))
+        lines.append(table_row('<img src="pics/Active.webp" width="14" height="14" alt="">&nbsp;' + flag(None if country == "XX" else country), info))
     rest = ordered[limit:]
     if rest:
         merged = {"count": sum(info["count"] for _, info in rest), "security": [sum(info["security"][index] for _, info in rest) for index in range(3)], "tiers": [sum(info["tiers"][index] for _, info in rest) for index in range(len(QUALITY_ICONS))]}
