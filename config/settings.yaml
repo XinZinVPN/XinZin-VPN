@@ -39,7 +39,6 @@ ru_vantage_sources:
 ru_country_sources:
   v2hive: https://raw.githubusercontent.com/cybersecplayground/v2hive/main/by-country/{CODE}.txt
   rzashakeri: https://raw.githubusercontent.com/rzashakeri/v2ray-configs/main/configs/countries/{CODE}.txt
-  Au1rxx: https://raw.githubusercontent.com/Au1rxx/free-vpn-subscriptions/main/output/by-country/v2ray-base64-{CODE}.txt
 ru_pool_max_fails: 6
 ru_vantage_min_mbps: 1
 ru_vantage_max_latency_seconds: 3.0
@@ -57,6 +56,7 @@ debug_servers: false
 readme_top_countries: 0
 rare_min_tier: 4
 project_links:
+  VlessForU: https://t.me/Vlessforu
   AetrisVPN: https://github.com/flaafix/AetrisVPN
   NosokVPN: https://github.com/aviamastersgh/vpn-free-russia
   Subzio: https://github.com/Subzio/subzio
