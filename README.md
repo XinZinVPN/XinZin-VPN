@@ -279,7 +279,7 @@ P.S.
 - **MyAppVPN:** https://github.com/indelingDanil/MyAppVPN-subs
 - **RJSXRD:** https://github.com/whoahaow/rjsxrd
 - **FLAT447:** https://github.com/FLAT447/v2ray-lists
-
+- **VlessForU:** https://github.com/bobrinaw/vlessforu
 
 ## 🇬🇧 English (En)
 
@@ -556,7 +556,7 @@ This code was written by an AI because I don't know Python and am generally not 
 - **MyAppVPN:** https://github.com/indelingDanil/MyAppVPN-subs
 - **RJSXRD:** https://github.com/whoahaow/rjsxrd
 - **FLAT447:** https://github.com/FLAT447/v2ray-lists
-
+- **VlessForU:** https://github.com/bobrinaw/vlessforu
 
 ## 🇮🇷 فارسی (Fa)
 
@@ -833,7 +833,7 @@ P.S.
 - **MyAppVPN:** https://github.com/indelingDanil/MyAppVPN-subs
 - **RJSXRD:** https://github.com/whoahaow/rjsxrd
 - **FLAT447:** https://github.com/FLAT447/v2ray-lists
-
+- **VlessForU:** https://github.com/bobrinaw/vlessforu
 
 ## 🇨🇳 简体中文 (Zh-CN)
 
@@ -1114,7 +1114,7 @@ P.S.
 - **MyAppVPN:** https://github.com/indelingDanil/MyAppVPN-subs
 - **RJSXRD:** https://github.com/whoahaow/rjsxrd
 - **FLAT447:** https://github.com/FLAT447/v2ray-lists
-
+- **VlessForU:** https://github.com/bobrinaw/vlessforu
 
 ## 🇹🇷 Türkçe (Tr)
 
@@ -1393,6 +1393,6 @@ Bu kod, Python bilmediğim ve genel olarak GitHub konusunda deneyimim olmadığ�
 - **MyAppVPN:** https://github.com/indelingDanil/MyAppVPN-subs
 - **RJSXRD:** https://github.com/whoahaow/rjsxrd
 - **FLAT447:** https://github.com/FLAT447/v2ray-lists
-
+- **VlessForU:** https://github.com/bobrinaw/vlessforu
 
 Developed by Fafix
