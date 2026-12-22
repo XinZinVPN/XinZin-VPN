@@ -421,7 +421,8 @@ def main():
         deadline = max(run_started + settings["run_limit_seconds"] - 120, time.time() + settings["tamper_reserve_seconds"])
         tamper_stats = check_tampering(to_check, settings["url_test_batch_size"], settings["tamper_timeout_seconds"], deadline)
         for node, _ in to_check:
-            if node.get("tamper") is not None:
+            node["tamper_unknown"] = node.get("tamper") is None
+            if not node["tamper_unknown"]:
                 put(info, node, "tamper", [bool(node["tamper"])])
         save_info(info_path, info)
         print(f"time: {round(time.time() - started)} s, from cache: {len(final_pairs) - len(to_check)}, checked now: {len(to_check)}")
