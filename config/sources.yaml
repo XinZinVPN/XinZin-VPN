@@ -1,4 +1,8 @@
 sources:
+  - name: VlessForU
+    url: https://sub.vlessfo.ru/vlessforu/working_configs.txt
+    priority: 0
+    ru_tested: true
   - name: MyAppVPN_VLESS
     url: https://cdn.jsdelivr.net/gh/indelingDanil/MyAppVPN-subs@output/vless.txt
     priority: 1
