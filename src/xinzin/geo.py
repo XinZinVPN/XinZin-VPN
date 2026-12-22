@@ -57,6 +57,21 @@ def lookup_country(port, timeout):
     return answers
 
 
+def runner_country(timeout):
+    opener = urllib.request.build_opener()
+    answers = {}
+    for name, url, extract in SERVICES:
+        try:
+            code = extract(fetch_text(opener, url, timeout))
+        except Exception:
+            continue
+        if isinstance(code, str) and len(code) == 2 and code.isalpha():
+            answers[name] = code.upper()
+        if answers and Counter(answers.values()).most_common(1)[0][1] >= AGREE:
+            break
+    return Counter(answers.values()).most_common(1)[0][0] if answers else "??"
+
+
 def decide(answers):
     if not answers:
         return ""
@@ -74,10 +89,19 @@ def run_batch(batch, timeout, progress):
             return [{} for _ in batch]
 
         def work(index):
-            answers = lookup_country(BASE_PORT + index, timeout)
-            progress.tick(bool(decide(answers)))
             node = batch[index][0]
-            log.debug("country " + node["address"] + ":" + str(node["port"]) + " " + str(answers))
+            server = node["address"] + ":" + str(node["port"])
+            try:
+                answers = lookup_country(BASE_PORT + index, timeout)
+            except Exception as error:
+                log.runtime_error("Country detection", "exception", server + " " + type(error).__name__ + " " + str(error)[:100])
+                answers = {}
+            progress.tick(bool(decide(answers)))
+            if len(set(answers.values())) > 1:
+                log.runtime_error("Country detection", "country conflict", server + " " + str(answers) + " => " + (decide(answers) or "unknown"))
+            elif not answers:
+                log.runtime_error("Country detection", "no service answered", server)
+            log.debug("country " + server + " " + str(answers))
             return answers
 
         with ThreadPoolExecutor(max_workers=len(batch)) as pool:
@@ -96,7 +120,6 @@ def classify(answers):
 
 def detect_countries(pairs, batch_size, timeout):
     stats = Counter()
-    examples = []
     batches = make_batches(pairs, batch_size)
     progress = log.Progress("Country detection", len(pairs), "server", "country found")
     for batch in batches:
@@ -105,9 +128,5 @@ def detect_countries(pairs, batch_size, timeout):
             kind = classify(answers)
             node["country_split"] = kind == "sources disagree"
             stats[kind] += 1
-            if kind == "sources disagree" and len(examples) < 15:
-                examples.append(node["address"] + " -> " + str(answers) + " => " + (node["country"] or "unknown"))
     progress.finish()
-    for example in examples:
-        print("  split: " + example)
     return stats
