@@ -6,11 +6,13 @@ from collections import Counter
 
 state = {"group": False, "debug": os.environ.get("XINZIN_DEBUG", "").strip().lower() in ("1", "true", "yes")}
 notes = []
+timeline = []
 errors = []
 warnings = []
 
 
 def section(title):
+    timeline.append((title, time.time()))
     if state["group"]:
         print("::endgroup::", flush=True)
     print("::group::" + title, flush=True)
