@@ -79,8 +79,6 @@ def build_stream(network, security, fields):
         alpn = [item for item in (fields.get("alpn") or "").split(",") if item]
         if alpn:
             settings["alpn"] = alpn
-        if fields.get("insecure"):
-            settings["allowInsecure"] = True
         stream["security"] = "tls"
         stream["tlsSettings"] = settings
     elif security == "none":
@@ -111,7 +109,7 @@ def build_vmess_xray(link, tag):
     return {
         "tag": tag,
         "protocol": "vmess",
-        "settings": {"vnext": [{"address": str(data["add"]).strip(), "port": int(data["port"]), "users": [user]}]},
+        "settings": {"address": str(data["add"]).strip(), "port": int(data["port"]), **user},
         "streamSettings": stream,
     }
 
@@ -152,9 +150,9 @@ def build_xray_outbound(link, tag):
             flow = flow[:-7]
         if flow and flow != "none" and stream["network"] == "tcp" and stream["security"] in ("tls", "reality"):
             user["flow"] = flow
-        settings = {"vnext": [{"address": parts.hostname, "port": parts.port, "users": [user]}]}
+        settings = {"address": parts.hostname, "port": parts.port, **user}
     else:
-        settings = {"servers": [{"address": parts.hostname, "port": parts.port, "password": secret}]}
+        settings = {"address": parts.hostname, "port": parts.port, "password": secret}
     return {"tag": tag, "protocol": scheme, "settings": settings, "streamSettings": stream}
 
 
