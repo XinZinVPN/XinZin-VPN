@@ -79,10 +79,10 @@ def run_batch(batch, timeout, retries, progress, chain=None, chain_timeout=None,
         return results
 
 
-def check_url(pairs, batch_size, timeout, retries, chain=None, chain_timeout=None, chain_parallel=None, label="URL test"):
+def check_url(pairs, batch_size, timeout, retries, chain=None, chain_timeout=None, chain_parallel=None, label="URL test", chain_batch_size=None):
     passed = []
     reasons = Counter()
-    batches = make_batches(pairs, batch_size)
+    batches = make_batches(pairs, chain_batch_size if chain is not None and chain_batch_size else batch_size)
     progress = log.Progress(label, len(pairs), "server", "passed")
     for number, batch in enumerate(batches, 1):
         started = time.time()
