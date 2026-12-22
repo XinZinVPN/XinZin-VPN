@@ -70,11 +70,12 @@
 | FlareFeed | [svinakraft-maker/FlareFeed](https://github.com/svinakraft-maker/FlareFeed) | 0% | 0% | 3% |
 | ForceRun | [F0rc3Run/F0rc3Run](https://github.com/F0rc3Run/F0rc3Run) | 50% | 0% | 0.78% |
 
+
 <sub>⚡ доля серверов качества 🌩️ и ⛈️; 💎 доля серверов в редких странах (их предлагают не более 9 из 30 VPN-провайдеров по данным AIMultiple, 2026); 🌐 доля подписки среди всех серверов. Лучший сервер выбирается по скорости загрузки, затем по пингу; редкий по числу VPN-провайдеров, которые предлагают его страну.</sub>
 
-Последнее обновление: 15:27 22/12/2026 MSK
+Последнее обновление: 20:09 21/12/2026 MSK
 
-Времени заняло: 1 час 1 минута
+Времени заняло: 2 часа 11 минут
 
 <!-- /XINZIN_STATS_RU -->
 
@@ -140,18 +141,19 @@
 
 **10. Проверка подмены трафика**
 
-Через каждый сервер запрашиваются две служебные страницы по обычному HTTP с заранее известным содержимым (те, что используют браузеры для проверки интернета). Если ответ отличается или идёт перенаправление, сервер подменяет трафик (так обычно внедряют рекламу), и он помечается как небезопасный (🔓).
+Через каждый сервер запрашиваются две служебные страницы по обычному HTTP с заранее известным содержимым (те, что используют браузеры для проверки интернета). Если ответ отличается или идёт перенаправление, сервер подменяет трафик (так обычно внедряют рекламу), и он помечается значком ⚠️ (клиенты вроде Throne о подмене не сообщают, поэтому такие серверы лучше не использовать).
 
 **11. Публикация**
 
-Серверы переименовываются в формат «🇩🇪|🌩️|🕰️|🔒 XinZinVPN». Серверы сгруппированы по странам (по алфавиту кода страны), а внутри страны отсортированы: сначала лучшие по качеству, затем новые (🆕), затем безопасные (🔒), затем более быстрые. Пинг и сортировку по нему при желании выполняет сам клиент (например, Throne).
+Серверы переименовываются в формат «🇩🇪|🌩️|🕰️|🔒|RU XinZinVPN». Серверы сгруппированы по странам (по алфавиту кода страны), а внутри страны отсортированы: сначала лучшие по качеству, затем новые (🆕), затем безопасные (🔒), затем более быстрые. Пинг и сортировку по нему при желании выполняет сам клиент (например, Throne).
 
 Значки в названии:
 
 - 🇩🇪 флаг: страна выхода сервера (если страну определить не удалось, показывается другой значок вместо флага).
 - Качество по скорости загрузки и отклику, измеренным при проверке, с поправкой на то, что сервер бесплатный: ☁️ обычный, 🌧️ неплохой, 🌩️ хороший, ⛈️ лучший.
 - Возраст: 🆕 сервер в подписке меньше суток; 🕰️ сутки и больше.
-- Безопасность: 🔒 трафик защищён TLS или Reality; 🔓 шифрования TLS нет, отключена проверка сертификата или сервер подменяет содержимое страниц (клиенты вроде Throne помечают такие серверы как небезопасные).
+- Безопасность: 🔒 трафик защищён TLS или Reality; 🔓 шифрования TLS нет или отключена проверка сертификата (клиенты вроде Throne помечают такие серверы как небезопасные); ⚠️ сервер подменяет содержимое страниц (клиенты это не показывают, поэтому значок важно учитывать).
+- Откуда шла проверка: RU значит, что TCP и URL Test выполнялись через российский сервер; US значит, что они выполнялись с серверов GitHub (США).
 
 Ограничений на количество серверов нет: публикуются все серверы, прошедшие проверки, даже если их стало меньше, чем в прошлый раз. Если новый список оказался совсем пустым (например, все источники были недоступны), он не публикуется, и остаётся предыдущая версия.
 
@@ -161,7 +163,7 @@
 
 Время обновления в заголовке подписки указано по Москве (МСК) и означает момент публикации, то есть конец запуска.
 
-**Кэш и лимит времени.** Определение страны и ASN сохраняется на 24 часа, а результат проверки подмены трафика на 12 часов (файл cache/node_info.json), поэтому каждый час заново проверяются в основном только новые серверы. Общий бюджет запуска составляет около 166 минут (10 000 секунд): проверка из российских узлов и проверка подмены трафика получают только то время, которое осталось от бюджета, а если его не хватает, они сокращаются или пропускаются. Подписка публикуется в любом случае. Транспорт XHTTP публикуется только для серверов VLESS, потому что для остальных протоколов клиенты (например, Throne) его не поддерживают. В журнале запуска (Actions) выводится прогресс по каждому проценту, ошибки времени выполнения собраны в итоговой таблице; при ручном запуске можно включить подробный режим (debug) с результатом по каждому серверу.
+**Кэш и лимит времени.** Определение страны и ASN сохраняется на 24 часа, а результат проверки подмены трафика на 12 часов (файл cache/node_info.json), поэтому каждый час заново проверяются в основном только новые серверы. Общий бюджет запуска составляет около 300 минут (18 000 секунд): проверка из российских узлов получает только то время, которое осталось от бюджета, и при нехватке сокращается или пропускается, а проверка подмены трафика выполняется всегда (ей гарантировано не менее 10 минут). Подписка публикуется в любом случае. Транспорт XHTTP публикуется только для серверов VLESS, потому что для остальных протоколов клиенты (например, Throne) его не поддерживают. В журнале запуска (Actions) выводится прогресс по каждому проценту, ошибки времени выполнения собраны в итоговой таблице; при ручном запуске можно включить подробный режим (debug) с результатом по каждому серверу.
 
 ### Как пользоваться подпиской?
 
@@ -254,51 +256,53 @@ The subscription is updated automatically every hour. One update cycle takes abo
 
 |  | Servers | 🌐 | 🔒 | 🔓 | ☁️ | 🌧️ | 🌩️ | ⛈️ |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| 🌐 Total | 513 | 100% | 83% | 17% | 184 | 154 | 150 | 25 |
-| 🇺🇸 | 180 | 35% | 70% | 30% | 51 | 50 | 58 | 21 |
-| 🇳🇱 | 81 | 16% | 91% | 9% | 12 | 42 | 27 | 0 |
-| 🇩🇪 | 77 | 15% | 90% | 10% | 32 | 21 | 24 | 0 |
-| 🇧🇬 | 43 | 8% | 100% | 0% | 42 | 0 | 1 | 0 |
-| 🇫🇮 | 20 | 4% | 70% | 30% | 7 | 13 | 0 | 0 |
-| 🇵🇱 | 16 | 3% | 100% | 0% | 10 | 6 | 0 | 0 |
-| 🇨🇦 | 14 | 3% | 50% | 50% | 1 | 0 | 9 | 4 |
-| 🇮🇹 | 13 | 3% | 100% | 0% | 0 | 3 | 10 | 0 |
-| 🇨🇭 | 11 | 2% | 100% | 0% | 6 | 1 | 4 | 0 |
-| 🇬🇧 | 11 | 2% | 100% | 0% | 0 | 3 | 8 | 0 |
-| 🇫🇷 | 7 | 1% | 100% | 0% | 1 | 3 | 3 | 0 |
-| 🇸🇪 | 7 | 1% | 100% | 0% | 3 | 4 | 0 | 0 |
-| 🇪🇸 | 5 | 0.97% | 100% | 0% | 0 | 1 | 4 | 0 |
-| 🇸🇬 | 5 | 0.97% | 80% | 20% | 5 | 0 | 0 | 0 |
-| 🇪🇪 | 4 | 0.78% | 100% | 0% | 2 | 2 | 0 | 0 |
-| 🇦🇱 | 3 | 0.58% | 100% | 0% | 0 | 2 | 1 | 0 |
-| 🇯🇵 | 3 | 0.58% | 100% | 0% | 3 | 0 | 0 | 0 |
-| 🇦🇺 | 2 | 0.39% | 100% | 0% | 2 | 0 | 0 | 0 |
-| 🇹🇷 | 2 | 0.39% | 100% | 0% | 0 | 2 | 0 | 0 |
-| 🇹🇼 | 2 | 0.39% | 0% | 100% | 2 | 0 | 0 | 0 |
-| 🌍 Other (7) | 7 | 1% | 86% | 14% | 5 | 1 | 1 | 0 |
+| 🌐 Total | 4953 | 100% | 92% | 8% | 1949 | 2433 | 474 | 97 |
+| 🇺🇸 | 1853 | 37% | 90% | 10% | 103 | 1184 | 469 | 97 |
+| 🇩🇪 | 640 | 13% | 89% | 11% | 305 | 335 | 0 | 0 |
+| 🇨🇦 | 233 | 5% | 92% | 8% | 8 | 220 | 5 | 0 |
+| 🇳🇱 | 227 | 5% | 96% | 4% | 98 | 129 | 0 | 0 |
+| 🇨🇭 | 209 | 4% | 90% | 10% | 193 | 16 | 0 | 0 |
+| 🇧🇪 | 180 | 4% | 94% | 6% | 125 | 55 | 0 | 0 |
+| 🇫🇷 | 180 | 4% | 97% | 3% | 84 | 96 | 0 | 0 |
+| 🇮🇹 | 155 | 3% | 90% | 10% | 154 | 1 | 0 | 0 |
+| 🇬🇧 | 147 | 3% | 93% | 7% | 55 | 92 | 0 | 0 |
+| 🇸🇪 | 134 | 3% | 93% | 7% | 132 | 2 | 0 | 0 |
+| 🇪🇸 | 125 | 3% | 92% | 8% | 40 | 85 | 0 | 0 |
+| 🇸🇬 | 123 | 2% | 89% | 11% | 123 | 0 | 0 | 0 |
+| 🇯🇵 | 50 | 1% | 88% | 12% | 25 | 25 | 0 | 0 |
+| 🇦🇹 | 49 | 0.99% | 96% | 4% | 44 | 5 | 0 | 0 |
+| 🇵🇱 | 46 | 0.93% | 98% | 2% | 45 | 1 | 0 | 0 |
+| 🇫🇮 | 38 | 0.77% | 92% | 8% | 35 | 3 | 0 | 0 |
+| 🇦🇺 | 35 | 0.71% | 83% | 17% | 29 | 6 | 0 | 0 |
+| 🇳🇴 | 29 | 0.59% | 90% | 10% | 29 | 0 | 0 | 0 |
+| 🇹🇲 | 28 | 0.57% | 100% | 0% | 8 | 20 | 0 | 0 |
+| 🇱🇺 | 27 | 0.55% | 89% | 11% | 6 | 21 | 0 | 0 |
+| 🌍 Other (43) | 445 | 9% | 95% | 5% | 308 | 137 | 0 | 0 |
 
-⚡ **Best:** 🇺🇸 10.61 MB/s | Address: 38.107.226.37:19999 | Ping ??? ms from the US | Ping 490 ms from Russia | [BestServer.txt](https://raw.githubusercontent.com/XinZinVPN/XinZin-VPN/refs/heads/main/BestServer.txt)
+⚡ **Best:** 🇺🇸 9.83 MB/s | Address: 45.86.50.9:19999 | Ping 290 ms from the US | Ping ??? ms from Russia | [BestServer.txt](https://raw.githubusercontent.com/XinZinVPN/XinZin-VPN/refs/heads/main/BestServer.txt)
 
-💎 **Rarest:** 🇹🇯 1.17 MB/s | Address: 186.241.190.9:19999 | Ping ??? ms from the US | Ping 50 ms from Russia | [Rarest.txt](https://raw.githubusercontent.com/XinZinVPN/XinZin-VPN/refs/heads/main/Rarest.txt)
+💎 **Rarest:** 🇹🇲 0.68 MB/s | Address: 212.60.154.18:19999 | Ping 1520 ms from the US | Ping ??? ms from Russia | [Rarest.txt](https://raw.githubusercontent.com/XinZinVPN/XinZin-VPN/refs/heads/main/Rarest.txt)
 
 **Subscriptions:**
 
 | Subscription | Link | ⚡ | 💎 | 🌐 |
 | --- | --- | ---: | ---: | ---: |
-| NosokVPN | [aviamastersgh/vpn-free-russia](https://github.com/aviamastersgh/vpn-free-russia) | 24% | 0.56% | 35% |
-| AetrisVPN | [flaafix/AetrisVPN](https://github.com/flaafix/AetrisVPN) | 77% | 0.91% | 21% |
-| Subzio | [Subzio/subzio](https://github.com/Subzio/subzio) | 3% | 0% | 21% |
-| RJSXRD | [whoahaow/rjsxrd](https://github.com/whoahaow/rjsxrd) | 75% | 0% | 10% |
-| IgareckVPN | [igareck/vpn-configs-for-russia](https://github.com/igareck/vpn-configs-for-russia) | 12% | 0% | 5% |
-| MyAppVPN | [indelingDanil/MyAppVPN-subs](https://github.com/indelingDanil/MyAppVPN-subs) | 0% | 0% | 4% |
-| FlareFeed | [svinakraft-maker/FlareFeed](https://github.com/svinakraft-maker/FlareFeed) | 0% | 0% | 3% |
-| ForceRun | [F0rc3Run/F0rc3Run](https://github.com/F0rc3Run/F0rc3Run) | 50% | 0% | 0.78% |
+| NosokVPN | [aviamastersgh/vpn-free-russia](https://github.com/aviamastersgh/vpn-free-russia) | 14% | 2% | 37% |
+| Subzio | [Subzio/subzio](https://github.com/Subzio/subzio) | 15% | 0.56% | 22% |
+| FastNodes | [rtwo2/FastNodes](https://github.com/rtwo2/FastNodes) | 12% | 1% | 17% |
+| AetrisVPN | [flaafix/AetrisVPN](https://github.com/flaafix/AetrisVPN) | 6% | 2% | 7% |
+| MyAppVPN | [indelingDanil/MyAppVPN-subs](https://github.com/indelingDanil/MyAppVPN-subs) | 5% | 0.32% | 6% |
+| ForceRun | [F0rc3Run/F0rc3Run](https://github.com/F0rc3Run/F0rc3Run) | 2% | 2% | 6% |
+| FlareFeed | [svinakraft-maker/FlareFeed](https://github.com/svinakraft-maker/FlareFeed) | 0% | 2% | 4% |
+| IgareckVPN | [igareck/vpn-configs-for-russia](https://github.com/igareck/vpn-configs-for-russia) | 2% | 0% | 1% |
+| RJSXRD | [whoahaow/rjsxrd](https://github.com/whoahaow/rjsxrd) | 18% | 0% | 0.77% |
+| Luxxuria | [luxxuria/harvester](https://github.com/luxxuria/harvester) | 50% | 0% | 0.04% |
 
 <sub>⚡ share of servers with quality 🌩️ and ⛈️; 💎 share of servers in rare countries (offered by no more than 9 of 30 VPN providers according to AIMultiple, 2026); 🌐 share of the subscription among all servers. The best server is chosen by download speed, then by ping; the rarest by how few VPN providers offer its country.</sub>
 
-Last update: 15:27 22/12/2026 MSK
+Last update: 20:09 21/12/2026 MSK
 
-Run time: 1 h 1 min
+Run time: 2 h 11 min
 
 <!-- /XINZIN_STATS_EN -->
 
@@ -364,18 +368,19 @@ Before the check from Russian nodes, a filter by IP ranges is applied. In Russia
 
 **10. Traffic tampering check**
 
-Two service pages with known content are requested through each server over plain HTTP (the ones browsers use to test connectivity). If the response differs or is redirected, the server tampers with traffic (this is how ads are usually injected) and is marked as insecure (🔓).
+Two service pages with known content are requested through each server over plain HTTP (the ones browsers use to test connectivity). If the response differs or is redirected, the server tampers with traffic (this is how ads are usually injected) and is marked with ⚠️ (clients such as Throne do not report tampering, so such servers are best avoided).
 
 **11. Publishing**
 
-Servers are renamed to the "🇩🇪|🌩️|🕰️|🔒 XinZinVPN" format. Servers are grouped by country (alphabetically by country code) and sorted within each country: best quality first, then new (🆕), then secure (🔒), then faster ones. The client (for example, Throne) can still do its own ping sorting.
+Servers are renamed to the "🇩🇪|🌩️|🕰️|🔒|RU XinZinVPN" format. Servers are grouped by country (alphabetically by country code) and sorted within each country: best quality first, then new (🆕), then secure (🔒), then faster ones. The client (for example, Throne) can still do its own ping sorting.
 
 Icons in the name:
 
 - 🇩🇪 flag: the country of the server's exit (if the country could not be determined, another icon is shown instead of a flag).
 - Quality, based on the download speed and response time measured during the checks, judged as a free server: ☁️ basic, 🌧️ decent, 🌩️ good, ⛈️ best.
 - Age: 🆕 the server has been in the subscription for less than a day; 🕰️ a day or more.
-- Security: 🔒 traffic is protected by TLS or Reality; 🔓 there is no TLS encryption, certificate verification is disabled, or the server modifies page content (clients such as Throne mark these servers as insecure).
+- Security: 🔒 traffic is protected by TLS or Reality; 🔓 there is no TLS encryption or certificate verification is disabled (clients such as Throne mark these servers as insecure); ⚠️ the server modifies page content (clients do not show this, so the icon matters).
+- Where the check ran: RU means the TCP and URL Test checks went through a Russian server; US means they ran from GitHub servers (USA).
 
 There is no limit on the number of servers: every server that passes the checks is published, even if there are fewer than last time. If the new list turns out to be completely empty (for example, all sources were unreachable), it is not published and the previous version is kept.
 
@@ -385,7 +390,7 @@ Besides the main subscription, the repository publishes intermediate lists: XinZ
 
 The update time in the subscription header is given in Moscow time (MSK) and is the moment of publishing, i.e. the end of the run.
 
-**Cache and time limit.** Country and ASN detection results are kept for 24 hours and the tampering check result for 12 hours (file cache/node_info.json), so every hour mostly only new servers are checked again. The total run budget is about 166 minutes (10,000 seconds): the check from Russian nodes and the tampering check get only the time left in the budget, and if it is not enough they are shortened or skipped. The subscription is published in any case. The XHTTP transport is published only for VLESS servers, because clients (for example, Throne) do not support it for other protocols. The run log (Actions) prints progress for every percent, runtime errors are collected in a summary table, and a manual run can enable a debug mode with the result for every server.
+**Cache and time limit.** Country and ASN detection results are kept for 24 hours and the tampering check result for 12 hours (file cache/node_info.json), so every hour mostly only new servers are checked again. The total run budget is about 300 minutes (18,000 seconds): the check from Russian nodes gets only the time left in the budget and is shortened or skipped if it is not enough, while the tampering check always runs (at least 10 minutes are guaranteed for it). The subscription is published in any case. The XHTTP transport is published only for VLESS servers, because clients (for example, Throne) do not support it for other protocols. The run log (Actions) prints progress for every percent, runtime errors are collected in a summary table, and a manual run can enable a debug mode with the result for every server.
 
 ### How to use the subscription
 
@@ -478,51 +483,53 @@ This code was written by an AI because I don't know Python and am generally not 
 
 |  | سرور | 🌐 | 🔒 | 🔓 | ☁️ | 🌧️ | 🌩️ | ⛈️ |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| 🌐 مجموع | 513 | 100% | 83% | 17% | 184 | 154 | 150 | 25 |
-| 🇺🇸 | 180 | 35% | 70% | 30% | 51 | 50 | 58 | 21 |
-| 🇳🇱 | 81 | 16% | 91% | 9% | 12 | 42 | 27 | 0 |
-| 🇩🇪 | 77 | 15% | 90% | 10% | 32 | 21 | 24 | 0 |
-| 🇧🇬 | 43 | 8% | 100% | 0% | 42 | 0 | 1 | 0 |
-| 🇫🇮 | 20 | 4% | 70% | 30% | 7 | 13 | 0 | 0 |
-| 🇵🇱 | 16 | 3% | 100% | 0% | 10 | 6 | 0 | 0 |
-| 🇨🇦 | 14 | 3% | 50% | 50% | 1 | 0 | 9 | 4 |
-| 🇮🇹 | 13 | 3% | 100% | 0% | 0 | 3 | 10 | 0 |
-| 🇨🇭 | 11 | 2% | 100% | 0% | 6 | 1 | 4 | 0 |
-| 🇬🇧 | 11 | 2% | 100% | 0% | 0 | 3 | 8 | 0 |
-| 🇫🇷 | 7 | 1% | 100% | 0% | 1 | 3 | 3 | 0 |
-| 🇸🇪 | 7 | 1% | 100% | 0% | 3 | 4 | 0 | 0 |
-| 🇪🇸 | 5 | 0.97% | 100% | 0% | 0 | 1 | 4 | 0 |
-| 🇸🇬 | 5 | 0.97% | 80% | 20% | 5 | 0 | 0 | 0 |
-| 🇪🇪 | 4 | 0.78% | 100% | 0% | 2 | 2 | 0 | 0 |
-| 🇦🇱 | 3 | 0.58% | 100% | 0% | 0 | 2 | 1 | 0 |
-| 🇯🇵 | 3 | 0.58% | 100% | 0% | 3 | 0 | 0 | 0 |
-| 🇦🇺 | 2 | 0.39% | 100% | 0% | 2 | 0 | 0 | 0 |
-| 🇹🇷 | 2 | 0.39% | 100% | 0% | 0 | 2 | 0 | 0 |
-| 🇹🇼 | 2 | 0.39% | 0% | 100% | 2 | 0 | 0 | 0 |
-| 🌍 سایر (7) | 7 | 1% | 86% | 14% | 5 | 1 | 1 | 0 |
+| 🌐 مجموع | 4953 | 100% | 92% | 8% | 1949 | 2433 | 474 | 97 |
+| 🇺🇸 | 1853 | 37% | 90% | 10% | 103 | 1184 | 469 | 97 |
+| 🇩🇪 | 640 | 13% | 89% | 11% | 305 | 335 | 0 | 0 |
+| 🇨🇦 | 233 | 5% | 92% | 8% | 8 | 220 | 5 | 0 |
+| 🇳🇱 | 227 | 5% | 96% | 4% | 98 | 129 | 0 | 0 |
+| 🇨🇭 | 209 | 4% | 90% | 10% | 193 | 16 | 0 | 0 |
+| 🇧🇪 | 180 | 4% | 94% | 6% | 125 | 55 | 0 | 0 |
+| 🇫🇷 | 180 | 4% | 97% | 3% | 84 | 96 | 0 | 0 |
+| 🇮🇹 | 155 | 3% | 90% | 10% | 154 | 1 | 0 | 0 |
+| 🇬🇧 | 147 | 3% | 93% | 7% | 55 | 92 | 0 | 0 |
+| 🇸🇪 | 134 | 3% | 93% | 7% | 132 | 2 | 0 | 0 |
+| 🇪🇸 | 125 | 3% | 92% | 8% | 40 | 85 | 0 | 0 |
+| 🇸🇬 | 123 | 2% | 89% | 11% | 123 | 0 | 0 | 0 |
+| 🇯🇵 | 50 | 1% | 88% | 12% | 25 | 25 | 0 | 0 |
+| 🇦🇹 | 49 | 0.99% | 96% | 4% | 44 | 5 | 0 | 0 |
+| 🇵🇱 | 46 | 0.93% | 98% | 2% | 45 | 1 | 0 | 0 |
+| 🇫🇮 | 38 | 0.77% | 92% | 8% | 35 | 3 | 0 | 0 |
+| 🇦🇺 | 35 | 0.71% | 83% | 17% | 29 | 6 | 0 | 0 |
+| 🇳🇴 | 29 | 0.59% | 90% | 10% | 29 | 0 | 0 | 0 |
+| 🇹🇲 | 28 | 0.57% | 100% | 0% | 8 | 20 | 0 | 0 |
+| 🇱🇺 | 27 | 0.55% | 89% | 11% | 6 | 21 | 0 | 0 |
+| 🌍 سایر (43) | 445 | 9% | 95% | 5% | 308 | 137 | 0 | 0 |
 
-⚡ **بهترین:** 🇺🇸 10.61 MB/s | آدرس: 38.107.226.37:19999 | پینگ ??? میلی‌ثانیه از آمریکا | پینگ 490 میلی‌ثانیه از روسیه | [BestServer.txt](https://raw.githubusercontent.com/XinZinVPN/XinZin-VPN/refs/heads/main/BestServer.txt)
+⚡ **بهترین:** 🇺🇸 9.83 MB/s | آدرس: 45.86.50.9:19999 | پینگ 290 میلی‌ثانیه از آمریکا | پینگ ??? میلی‌ثانیه از روسیه | [BestServer.txt](https://raw.githubusercontent.com/XinZinVPN/XinZin-VPN/refs/heads/main/BestServer.txt)
 
-💎 **کمیاب‌ترین:** 🇹🇯 1.17 MB/s | آدرس: 186.241.190.9:19999 | پینگ ??? میلی‌ثانیه از آمریکا | پینگ 50 میلی‌ثانیه از روسیه | [Rarest.txt](https://raw.githubusercontent.com/XinZinVPN/XinZin-VPN/refs/heads/main/Rarest.txt)
+💎 **کمیاب‌ترین:** 🇹🇲 0.68 MB/s | آدرس: 212.60.154.18:19999 | پینگ 1520 میلی‌ثانیه از آمریکا | پینگ ??? میلی‌ثانیه از روسیه | [Rarest.txt](https://raw.githubusercontent.com/XinZinVPN/XinZin-VPN/refs/heads/main/Rarest.txt)
 
 **اشتراک‌ها:**
 
 | اشتراک | لینک | ⚡ | 💎 | 🌐 |
 | --- | --- | ---: | ---: | ---: |
-| NosokVPN | [aviamastersgh/vpn-free-russia](https://github.com/aviamastersgh/vpn-free-russia) | 24% | 0.56% | 35% |
-| AetrisVPN | [flaafix/AetrisVPN](https://github.com/flaafix/AetrisVPN) | 77% | 0.91% | 21% |
-| Subzio | [Subzio/subzio](https://github.com/Subzio/subzio) | 3% | 0% | 21% |
-| RJSXRD | [whoahaow/rjsxrd](https://github.com/whoahaow/rjsxrd) | 75% | 0% | 10% |
-| IgareckVPN | [igareck/vpn-configs-for-russia](https://github.com/igareck/vpn-configs-for-russia) | 12% | 0% | 5% |
-| MyAppVPN | [indelingDanil/MyAppVPN-subs](https://github.com/indelingDanil/MyAppVPN-subs) | 0% | 0% | 4% |
-| FlareFeed | [svinakraft-maker/FlareFeed](https://github.com/svinakraft-maker/FlareFeed) | 0% | 0% | 3% |
-| ForceRun | [F0rc3Run/F0rc3Run](https://github.com/F0rc3Run/F0rc3Run) | 50% | 0% | 0.78% |
+| NosokVPN | [aviamastersgh/vpn-free-russia](https://github.com/aviamastersgh/vpn-free-russia) | 14% | 2% | 37% |
+| Subzio | [Subzio/subzio](https://github.com/Subzio/subzio) | 15% | 0.56% | 22% |
+| FastNodes | [rtwo2/FastNodes](https://github.com/rtwo2/FastNodes) | 12% | 1% | 17% |
+| AetrisVPN | [flaafix/AetrisVPN](https://github.com/flaafix/AetrisVPN) | 6% | 2% | 7% |
+| MyAppVPN | [indelingDanil/MyAppVPN-subs](https://github.com/indelingDanil/MyAppVPN-subs) | 5% | 0.32% | 6% |
+| ForceRun | [F0rc3Run/F0rc3Run](https://github.com/F0rc3Run/F0rc3Run) | 2% | 2% | 6% |
+| FlareFeed | [svinakraft-maker/FlareFeed](https://github.com/svinakraft-maker/FlareFeed) | 0% | 2% | 4% |
+| IgareckVPN | [igareck/vpn-configs-for-russia](https://github.com/igareck/vpn-configs-for-russia) | 2% | 0% | 1% |
+| RJSXRD | [whoahaow/rjsxrd](https://github.com/whoahaow/rjsxrd) | 18% | 0% | 0.77% |
+| Luxxuria | [luxxuria/harvester](https://github.com/luxxuria/harvester) | 50% | 0% | 0.04% |
 
 <sub>⚡ سهم سرورهای با کیفیت 🌩️ و ⛈️؛ 💎 سهم سرورهای کشورهای کمیاب (طبق AIMultiple در ۲۰۲۶ حداکثر ۹ از ۳۰ ارائه‌دهنده VPN آن‌ها را ارائه می‌کنند)؛ 🌐 سهم اشتراک از کل سرورها. بهترین سرور بر اساس سرعت دانلود و سپس پینگ و کمیاب‌ترین بر اساس تعداد کمتر ارائه‌دهندگان کشور آن انتخاب می‌شود.</sub>
 
-آخرین به‌روزرسانی: 15:27 22/12/2026 MSK
+آخرین به‌روزرسانی: 20:09 21/12/2026 MSK
 
-مدت اجرا: 1 ساعت 1 دقیقه
+مدت اجرا: 2 ساعت 11 دقیقه
 
 <!-- /XINZIN_STATS_FA -->
 
@@ -588,17 +595,18 @@ This code was written by an AI because I don't know Python and am generally not 
 
 **۱۰. بررسی دستکاری ترافیک**
 
-از طریق هر سرور دو صفحه سرویس با محتوای مشخص (همان‌هایی که مرورگرها برای بررسی اینترنت استفاده می‌کنند) با HTTP ساده درخواست می‌شود. اگر پاسخ متفاوت باشد یا هدایت شود، سرور ترافیک را دستکاری می‌کند (معمولاً برای تزریق تبلیغات) و ناامن (🔓) علامت می‌خورد.
+از طریق هر سرور دو صفحه سرویس با محتوای مشخص (همان‌هایی که مرورگرها برای بررسی اینترنت استفاده می‌کنند) با HTTP ساده درخواست می‌شود. اگر پاسخ متفاوت باشد یا هدایت شود، سرور ترافیک را دستکاری می‌کند (معمولاً برای تزریق تبلیغات) و با ⚠️ علامت‌گذاری می‌شود (کلاینت‌هایی مانند Throne دستکاری را گزارش نمی‌کنند، بنابراین بهتر است از این سرورها استفاده نشود).
 
 **۱۱. انتشار**
 
-نام سرورها به قالب «🇩🇪|🌩️|🕰️|🔒 XinZinVPN» تغییر می‌کند. سرورها بر اساس کشور (به ترتیب الفبایی کد کشور) گروه‌بندی می‌شوند و در هر کشور مرتب می‌شوند: ابتدا بهترین کیفیت، سپس جدیدها (🆕)، سپس امن‌ها (🔒) و بعد سریع‌ترها. کلاینت (مثلاً Throne) همچنان می‌تواند پینگ را مرتب کند.
+نام سرورها به قالب «🇩🇪|🌩️|🕰️|🔒|RU XinZinVPN» تغییر می‌کند. سرورها بر اساس کشور (به ترتیب الفبایی کد کشور) گروه‌بندی می‌شوند و در هر کشور مرتب می‌شوند: ابتدا بهترین کیفیت، سپس جدیدها (🆕)، سپس امن‌ها (🔒) و بعد سریع‌ترها. کلاینت (مثلاً Throne) همچنان می‌تواند پینگ را مرتب کند.
 
 نمادهای نام سرور:
 
 - 🇩🇪 پرچم: کشور خروجی سرور (اگر کشور مشخص نشود، به‌جای پرچم نماد دیگری نمایش داده می‌شود).
 - کیفیت بر اساس سرعت دانلود و زمان پاسخ اندازه‌گیری‌شده در بررسی‌ها، با در نظر گرفتن رایگان بودن سرور: ☁️ معمولی، 🌧️ نسبتاً خوب، 🌩️ خوب، ⛈️ بهترین.
-- امنیت: 🔒 ترافیک با TLS یا Reality محافظت می‌شود؛ 🔓 رمزنگاری TLS وجود ندارد یا بررسی گواهی غیرفعال است (کلاینت‌هایی مانند Throne این سرورها را ناامن علامت‌گذاری می‌کنند).
+- امنیت: 🔒 ترافیک با TLS یا Reality محافظت می‌شود؛ 🔓 رمزنگاری TLS وجود ندارد یا بررسی گواهی غیرفعال است (کلاینت‌هایی مانند Throne این سرورها را ناامن علامت‌گذاری می‌کنند)؛ ⚠️ سرور محتوای صفحات را دستکاری می‌کند (کلاینت‌ها این را نشان نمی‌دهند، پس این نماد مهم است).
+- محل بررسی: RU یعنی بررسی‌های TCP و URL Test از طریق سرور روسی انجام شده‌اند؛ US یعنی از سرورهای GitHub (آمریکا).
 - سن: 🆕 سرور کمتر از یک روز در اشتراک بوده است؛ 🕰️ یک روز یا بیشتر.
 
 محدودیتی برای تعداد سرورها وجود ندارد: همه سرورهایی که از بررسی‌ها عبور کنند منتشر می‌شوند، حتی اگر کمتر از دفعه قبل باشند. اگر فهرست جدید کاملاً خالی باشد (مثلاً همه منابع در دسترس نباشند)، منتشر نمی‌شود و نسخه قبلی باقی می‌ماند.
@@ -609,7 +617,7 @@ This code was written by an AI because I don't know Python and am generally not 
 
 زمان به‌روزرسانی در سرآیند اشتراک به وقت مسکو (MSK) است و لحظه انتشار، یعنی پایان اجرا را نشان می‌دهد.
 
-**حافظه نهان و محدودیت زمان.** نتیجه تشخیص کشور و ASN به مدت ۲۴ ساعت و نتیجه بررسی دستکاری ترافیک به مدت ۱۲ ساعت نگهداری می‌شود (فایل cache/node_info.json)، بنابراین هر ساعت عمدتاً فقط سرورهای جدید دوباره بررسی می‌شوند. بودجه کل اجرا حدود ۱۶۶ دقیقه (۱۰٬۰۰۰ ثانیه) است: بررسی از گره‌های روسیه و بررسی دستکاری ترافیک فقط زمان باقی‌مانده را می‌گیرند و در صورت کمبود کوتاه یا رد می‌شوند. اشتراک در هر حال منتشر می‌شود. انتقال XHTTP فقط برای سرورهای VLESS منتشر می‌شود، چون کلاینت‌ها (مانند Throne) آن را برای پروتکل‌های دیگر پشتیبانی نمی‌کنند. گزارش اجرا (Actions) پیشرفت را به‌ازای هر درصد نشان می‌دهد، خطاهای زمان اجرا در جدول پایانی جمع می‌شوند و در اجرای دستی می‌توان حالت اشکال‌زدایی (debug) را با نتیجه هر سرور فعال کرد.
+**حافظه نهان و محدودیت زمان.** نتیجه تشخیص کشور و ASN به مدت ۲۴ ساعت و نتیجه بررسی دستکاری ترافیک به مدت ۱۲ ساعت نگهداری می‌شود (فایل cache/node_info.json)، بنابراین هر ساعت عمدتاً فقط سرورهای جدید دوباره بررسی می‌شوند. بودجه کل اجرا حدود ۳۰۰ دقیقه (۱۸٬۰۰۰ ثانیه) است: بررسی از گره‌های روسیه فقط زمان باقی‌مانده را می‌گیرد و در صورت کمبود کوتاه یا رد می‌شود، اما بررسی دستکاری ترافیک همیشه انجام می‌شود (دست‌کم ۱۰ دقیقه برای آن تضمین شده است). اشتراک در هر حال منتشر می‌شود. انتقال XHTTP فقط برای سرورهای VLESS منتشر می‌شود، چون کلاینت‌ها (مانند Throne) آن را برای پروتکل‌های دیگر پشتیبانی نمی‌کنند. گزارش اجرا (Actions) پیشرفت را به‌ازای هر درصد نشان می‌دهد، خطاهای زمان اجرا در جدول پایانی جمع می‌شوند و در اجرای دستی می‌توان حالت اشکال‌زدایی (debug) را با نتیجه هر سرور فعال کرد.
 
 ### چگونه از اشتراک استفاده کنیم؟
 
@@ -704,51 +712,53 @@ P.S.
 
 |  | 服务器 | 🌐 | 🔒 | 🔓 | ☁️ | 🌧️ | 🌩️ | ⛈️ |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| 🌐 总计 | 513 | 100% | 83% | 17% | 184 | 154 | 150 | 25 |
-| 🇺🇸 | 180 | 35% | 70% | 30% | 51 | 50 | 58 | 21 |
-| 🇳🇱 | 81 | 16% | 91% | 9% | 12 | 42 | 27 | 0 |
-| 🇩🇪 | 77 | 15% | 90% | 10% | 32 | 21 | 24 | 0 |
-| 🇧🇬 | 43 | 8% | 100% | 0% | 42 | 0 | 1 | 0 |
-| 🇫🇮 | 20 | 4% | 70% | 30% | 7 | 13 | 0 | 0 |
-| 🇵🇱 | 16 | 3% | 100% | 0% | 10 | 6 | 0 | 0 |
-| 🇨🇦 | 14 | 3% | 50% | 50% | 1 | 0 | 9 | 4 |
-| 🇮🇹 | 13 | 3% | 100% | 0% | 0 | 3 | 10 | 0 |
-| 🇨🇭 | 11 | 2% | 100% | 0% | 6 | 1 | 4 | 0 |
-| 🇬🇧 | 11 | 2% | 100% | 0% | 0 | 3 | 8 | 0 |
-| 🇫🇷 | 7 | 1% | 100% | 0% | 1 | 3 | 3 | 0 |
-| 🇸🇪 | 7 | 1% | 100% | 0% | 3 | 4 | 0 | 0 |
-| 🇪🇸 | 5 | 0.97% | 100% | 0% | 0 | 1 | 4 | 0 |
-| 🇸🇬 | 5 | 0.97% | 80% | 20% | 5 | 0 | 0 | 0 |
-| 🇪🇪 | 4 | 0.78% | 100% | 0% | 2 | 2 | 0 | 0 |
-| 🇦🇱 | 3 | 0.58% | 100% | 0% | 0 | 2 | 1 | 0 |
-| 🇯🇵 | 3 | 0.58% | 100% | 0% | 3 | 0 | 0 | 0 |
-| 🇦🇺 | 2 | 0.39% | 100% | 0% | 2 | 0 | 0 | 0 |
-| 🇹🇷 | 2 | 0.39% | 100% | 0% | 0 | 2 | 0 | 0 |
-| 🇹🇼 | 2 | 0.39% | 0% | 100% | 2 | 0 | 0 | 0 |
-| 🌍 其他 (7) | 7 | 1% | 86% | 14% | 5 | 1 | 1 | 0 |
+| 🌐 总计 | 4953 | 100% | 92% | 8% | 1949 | 2433 | 474 | 97 |
+| 🇺🇸 | 1853 | 37% | 90% | 10% | 103 | 1184 | 469 | 97 |
+| 🇩🇪 | 640 | 13% | 89% | 11% | 305 | 335 | 0 | 0 |
+| 🇨🇦 | 233 | 5% | 92% | 8% | 8 | 220 | 5 | 0 |
+| 🇳🇱 | 227 | 5% | 96% | 4% | 98 | 129 | 0 | 0 |
+| 🇨🇭 | 209 | 4% | 90% | 10% | 193 | 16 | 0 | 0 |
+| 🇧🇪 | 180 | 4% | 94% | 6% | 125 | 55 | 0 | 0 |
+| 🇫🇷 | 180 | 4% | 97% | 3% | 84 | 96 | 0 | 0 |
+| 🇮🇹 | 155 | 3% | 90% | 10% | 154 | 1 | 0 | 0 |
+| 🇬🇧 | 147 | 3% | 93% | 7% | 55 | 92 | 0 | 0 |
+| 🇸🇪 | 134 | 3% | 93% | 7% | 132 | 2 | 0 | 0 |
+| 🇪🇸 | 125 | 3% | 92% | 8% | 40 | 85 | 0 | 0 |
+| 🇸🇬 | 123 | 2% | 89% | 11% | 123 | 0 | 0 | 0 |
+| 🇯🇵 | 50 | 1% | 88% | 12% | 25 | 25 | 0 | 0 |
+| 🇦🇹 | 49 | 0.99% | 96% | 4% | 44 | 5 | 0 | 0 |
+| 🇵🇱 | 46 | 0.93% | 98% | 2% | 45 | 1 | 0 | 0 |
+| 🇫🇮 | 38 | 0.77% | 92% | 8% | 35 | 3 | 0 | 0 |
+| 🇦🇺 | 35 | 0.71% | 83% | 17% | 29 | 6 | 0 | 0 |
+| 🇳🇴 | 29 | 0.59% | 90% | 10% | 29 | 0 | 0 | 0 |
+| 🇹🇲 | 28 | 0.57% | 100% | 0% | 8 | 20 | 0 | 0 |
+| 🇱🇺 | 27 | 0.55% | 89% | 11% | 6 | 21 | 0 | 0 |
+| 🌍 其他 (43) | 445 | 9% | 95% | 5% | 308 | 137 | 0 | 0 |
 
-⚡ **最佳:** 🇺🇸 10.61 MB/s | 地址: 38.107.226.37:19999 | 从美国延迟 ??? 毫秒 | 从俄罗斯延迟 490 毫秒 | [BestServer.txt](https://raw.githubusercontent.com/XinZinVPN/XinZin-VPN/refs/heads/main/BestServer.txt)
+⚡ **最佳:** 🇺🇸 9.83 MB/s | 地址: 45.86.50.9:19999 | 从美国延迟 290 毫秒 | 从俄罗斯延迟 ??? 毫秒 | [BestServer.txt](https://raw.githubusercontent.com/XinZinVPN/XinZin-VPN/refs/heads/main/BestServer.txt)
 
-💎 **最稀有:** 🇹🇯 1.17 MB/s | 地址: 186.241.190.9:19999 | 从美国延迟 ??? 毫秒 | 从俄罗斯延迟 50 毫秒 | [Rarest.txt](https://raw.githubusercontent.com/XinZinVPN/XinZin-VPN/refs/heads/main/Rarest.txt)
+💎 **最稀有:** 🇹🇲 0.68 MB/s | 地址: 212.60.154.18:19999 | 从美国延迟 1520 毫秒 | 从俄罗斯延迟 ??? 毫秒 | [Rarest.txt](https://raw.githubusercontent.com/XinZinVPN/XinZin-VPN/refs/heads/main/Rarest.txt)
 
 **订阅：**
 
 | 订阅 | 链接 | ⚡ | 💎 | 🌐 |
 | --- | --- | ---: | ---: | ---: |
-| NosokVPN | [aviamastersgh/vpn-free-russia](https://github.com/aviamastersgh/vpn-free-russia) | 24% | 0.56% | 35% |
-| AetrisVPN | [flaafix/AetrisVPN](https://github.com/flaafix/AetrisVPN) | 77% | 0.91% | 21% |
-| Subzio | [Subzio/subzio](https://github.com/Subzio/subzio) | 3% | 0% | 21% |
-| RJSXRD | [whoahaow/rjsxrd](https://github.com/whoahaow/rjsxrd) | 75% | 0% | 10% |
-| IgareckVPN | [igareck/vpn-configs-for-russia](https://github.com/igareck/vpn-configs-for-russia) | 12% | 0% | 5% |
-| MyAppVPN | [indelingDanil/MyAppVPN-subs](https://github.com/indelingDanil/MyAppVPN-subs) | 0% | 0% | 4% |
-| FlareFeed | [svinakraft-maker/FlareFeed](https://github.com/svinakraft-maker/FlareFeed) | 0% | 0% | 3% |
-| ForceRun | [F0rc3Run/F0rc3Run](https://github.com/F0rc3Run/F0rc3Run) | 50% | 0% | 0.78% |
+| NosokVPN | [aviamastersgh/vpn-free-russia](https://github.com/aviamastersgh/vpn-free-russia) | 14% | 2% | 37% |
+| Subzio | [Subzio/subzio](https://github.com/Subzio/subzio) | 15% | 0.56% | 22% |
+| FastNodes | [rtwo2/FastNodes](https://github.com/rtwo2/FastNodes) | 12% | 1% | 17% |
+| AetrisVPN | [flaafix/AetrisVPN](https://github.com/flaafix/AetrisVPN) | 6% | 2% | 7% |
+| MyAppVPN | [indelingDanil/MyAppVPN-subs](https://github.com/indelingDanil/MyAppVPN-subs) | 5% | 0.32% | 6% |
+| ForceRun | [F0rc3Run/F0rc3Run](https://github.com/F0rc3Run/F0rc3Run) | 2% | 2% | 6% |
+| FlareFeed | [svinakraft-maker/FlareFeed](https://github.com/svinakraft-maker/FlareFeed) | 0% | 2% | 4% |
+| IgareckVPN | [igareck/vpn-configs-for-russia](https://github.com/igareck/vpn-configs-for-russia) | 2% | 0% | 1% |
+| RJSXRD | [whoahaow/rjsxrd](https://github.com/whoahaow/rjsxrd) | 18% | 0% | 0.77% |
+| Luxxuria | [luxxuria/harvester](https://github.com/luxxuria/harvester) | 50% | 0% | 0.04% |
 
 <sub>⚡ 质量为 🌩️ 和 ⛈️ 的服务器占比；💎 位于稀有国家的服务器占比（据 AIMultiple 2026 年数据，30 家 VPN 提供商中最多 9 家提供该国家）；🌐 该订阅在全部服务器中的占比。最佳服务器按下载速度、再按延迟选出；最稀有服务器按提供其国家的 VPN 提供商数量最少选出。</sub>
 
-最近更新: 15:27 22/12/2026 MSK
+最近更新: 20:09 21/12/2026 MSK
 
-运行时间: 1 小时 1 分钟
+运行时间: 2 小时 11 分钟
 
 <!-- /XINZIN_STATS_ZH -->
 
@@ -814,17 +824,18 @@ P.S.
 
 **10. 流量篡改检测**
 
-通过每个服务器以普通 HTTP 请求两个内容已知的服务页面（浏览器用于检测网络连通性的页面）。若响应不同或发生重定向，说明该服务器篡改流量（通常用于注入广告），并会被标记为不安全（🔓）。
+通过每个服务器以普通 HTTP 请求两个内容已知的服务页面（浏览器用于检测网络连通性的页面）。若响应不同或发生重定向，说明该服务器篡改流量（通常用于注入广告），并会被标记为 ⚠️（Throne 等客户端不会提示篡改，因此最好避免使用这类服务器）。
 
 **11. 发布**
 
-服务器会被重命名为“🇩🇪|🌩️|🕰️|🔒 XinZinVPN”的格式。服务器按国家分组（按国家代码字母顺序），每个国家内部依次排序：质量最好的优先，然后是新服务器（🆕），然后是安全的（🔒），然后是速度更快的。客户端（例如 Throne）仍可自行按延迟排序。
+服务器会被重命名为“🇩🇪|🌩️|🕰️|🔒|RU XinZinVPN”的格式。服务器按国家分组（按国家代码字母顺序），每个国家内部依次排序：质量最好的优先，然后是新服务器（🆕），然后是安全的（🔒），然后是速度更快的。客户端（例如 Throne）仍可自行按延迟排序。
 
 名称中的图标：
 
 - 🇩🇪 旗帜：服务器出口所在的国家（无法确定国家时，会显示其他图标代替旗帜）。
 - 质量：根据检测时测得的下载速度和响应时间，并按免费服务器的标准评定：☁️ 一般，🌧️ 不错，🌩️ 良好，⛈️ 最佳。
-- 安全性：🔒 流量由 TLS 或 Reality 保护；🔓 没有 TLS 加密或已关闭证书验证（Throne 等客户端会将这类服务器标记为不安全）。
+- 安全性：🔒 流量由 TLS 或 Reality 保护；🔓 没有 TLS 加密或已关闭证书验证（Throne 等客户端会将这类服务器标记为不安全）；⚠️ 服务器篡改页面内容（客户端不会显示这一点，因此该图标很重要）。
+- 检测来源：RU 表示 TCP 和 URL Test 通过俄罗斯服务器进行；US 表示从 GitHub 服务器（美国）进行。
 - 时间：🆕 服务器在订阅中不足一天；🕰️ 一天或更久。
 
 服务器数量没有限制：所有通过检查的服务器都会发布，即使比上次少。如果新列表完全为空（例如所有来源都无法访问），则不会发布，并保留上一个版本。
@@ -835,7 +846,7 @@ P.S.
 
 订阅头部的更新时间采用莫斯科时间（MSK），表示发布时刻，即运行结束的时间。
 
-**缓存与时间限制。**国家和 ASN 的识别结果保存 24 小时，流量篡改检测结果保存 12 小时（文件 cache/node_info.json），因此每小时主要只重新检测新服务器。单次运行的总预算约为 166 分钟（10000 秒）：来自俄罗斯节点的检测和流量篡改检测只获得预算中剩余的时间，时间不足时会缩短或跳过。无论如何都会发布订阅。XHTTP 传输仅对 VLESS 服务器发布，因为客户端（例如 Throne）对其他协议不支持该传输。运行日志（Actions）会逐百分比输出进度，运行时错误汇总在结果表中；手动运行时可开启调试模式（debug），输出每个服务器的结果。
+**缓存与时间限制。**国家和 ASN 的识别结果保存 24 小时，流量篡改检测结果保存 12 小时（文件 cache/node_info.json），因此每小时主要只重新检测新服务器。单次运行的总预算约为 300 分钟（18000 秒）：来自俄罗斯节点的检测只获得预算中剩余的时间，时间不足时会缩短或跳过；流量篡改检测始终会运行（至少保证 10 分钟）。无论如何都会发布订阅。XHTTP 传输仅对 VLESS 服务器发布，因为客户端（例如 Throne）对其他协议不支持该传输。运行日志（Actions）会逐百分比输出进度，运行时错误汇总在结果表中；手动运行时可开启调试模式（debug），输出每个服务器的结果。
 
 ### 如何使用订阅？
 
@@ -932,51 +943,53 @@ Abonelik her saat otomatik olarak güncellenir. Bir güncelleme döngüsü yakla
 
 |  | Sunucu | 🌐 | 🔒 | 🔓 | ☁️ | 🌧️ | 🌩️ | ⛈️ |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| 🌐 Toplam | 513 | 100% | 83% | 17% | 184 | 154 | 150 | 25 |
-| 🇺🇸 | 180 | 35% | 70% | 30% | 51 | 50 | 58 | 21 |
-| 🇳🇱 | 81 | 16% | 91% | 9% | 12 | 42 | 27 | 0 |
-| 🇩🇪 | 77 | 15% | 90% | 10% | 32 | 21 | 24 | 0 |
-| 🇧🇬 | 43 | 8% | 100% | 0% | 42 | 0 | 1 | 0 |
-| 🇫🇮 | 20 | 4% | 70% | 30% | 7 | 13 | 0 | 0 |
-| 🇵🇱 | 16 | 3% | 100% | 0% | 10 | 6 | 0 | 0 |
-| 🇨🇦 | 14 | 3% | 50% | 50% | 1 | 0 | 9 | 4 |
-| 🇮🇹 | 13 | 3% | 100% | 0% | 0 | 3 | 10 | 0 |
-| 🇨🇭 | 11 | 2% | 100% | 0% | 6 | 1 | 4 | 0 |
-| 🇬🇧 | 11 | 2% | 100% | 0% | 0 | 3 | 8 | 0 |
-| 🇫🇷 | 7 | 1% | 100% | 0% | 1 | 3 | 3 | 0 |
-| 🇸🇪 | 7 | 1% | 100% | 0% | 3 | 4 | 0 | 0 |
-| 🇪🇸 | 5 | 0.97% | 100% | 0% | 0 | 1 | 4 | 0 |
-| 🇸🇬 | 5 | 0.97% | 80% | 20% | 5 | 0 | 0 | 0 |
-| 🇪🇪 | 4 | 0.78% | 100% | 0% | 2 | 2 | 0 | 0 |
-| 🇦🇱 | 3 | 0.58% | 100% | 0% | 0 | 2 | 1 | 0 |
-| 🇯🇵 | 3 | 0.58% | 100% | 0% | 3 | 0 | 0 | 0 |
-| 🇦🇺 | 2 | 0.39% | 100% | 0% | 2 | 0 | 0 | 0 |
-| 🇹🇷 | 2 | 0.39% | 100% | 0% | 0 | 2 | 0 | 0 |
-| 🇹🇼 | 2 | 0.39% | 0% | 100% | 2 | 0 | 0 | 0 |
-| 🌍 Diğer (7) | 7 | 1% | 86% | 14% | 5 | 1 | 1 | 0 |
+| 🌐 Toplam | 4953 | 100% | 92% | 8% | 1949 | 2433 | 474 | 97 |
+| 🇺🇸 | 1853 | 37% | 90% | 10% | 103 | 1184 | 469 | 97 |
+| 🇩🇪 | 640 | 13% | 89% | 11% | 305 | 335 | 0 | 0 |
+| 🇨🇦 | 233 | 5% | 92% | 8% | 8 | 220 | 5 | 0 |
+| 🇳🇱 | 227 | 5% | 96% | 4% | 98 | 129 | 0 | 0 |
+| 🇨🇭 | 209 | 4% | 90% | 10% | 193 | 16 | 0 | 0 |
+| 🇧🇪 | 180 | 4% | 94% | 6% | 125 | 55 | 0 | 0 |
+| 🇫🇷 | 180 | 4% | 97% | 3% | 84 | 96 | 0 | 0 |
+| 🇮🇹 | 155 | 3% | 90% | 10% | 154 | 1 | 0 | 0 |
+| 🇬🇧 | 147 | 3% | 93% | 7% | 55 | 92 | 0 | 0 |
+| 🇸🇪 | 134 | 3% | 93% | 7% | 132 | 2 | 0 | 0 |
+| 🇪🇸 | 125 | 3% | 92% | 8% | 40 | 85 | 0 | 0 |
+| 🇸🇬 | 123 | 2% | 89% | 11% | 123 | 0 | 0 | 0 |
+| 🇯🇵 | 50 | 1% | 88% | 12% | 25 | 25 | 0 | 0 |
+| 🇦🇹 | 49 | 0.99% | 96% | 4% | 44 | 5 | 0 | 0 |
+| 🇵🇱 | 46 | 0.93% | 98% | 2% | 45 | 1 | 0 | 0 |
+| 🇫🇮 | 38 | 0.77% | 92% | 8% | 35 | 3 | 0 | 0 |
+| 🇦🇺 | 35 | 0.71% | 83% | 17% | 29 | 6 | 0 | 0 |
+| 🇳🇴 | 29 | 0.59% | 90% | 10% | 29 | 0 | 0 | 0 |
+| 🇹🇲 | 28 | 0.57% | 100% | 0% | 8 | 20 | 0 | 0 |
+| 🇱🇺 | 27 | 0.55% | 89% | 11% | 6 | 21 | 0 | 0 |
+| 🌍 Diğer (43) | 445 | 9% | 95% | 5% | 308 | 137 | 0 | 0 |
 
-⚡ **En iyi:** 🇺🇸 10.61 MB/s | Adres: 38.107.226.37:19999 | ABD'den ??? ms ping | Rusya'dan 490 ms ping | [BestServer.txt](https://raw.githubusercontent.com/XinZinVPN/XinZin-VPN/refs/heads/main/BestServer.txt)
+⚡ **En iyi:** 🇺🇸 9.83 MB/s | Adres: 45.86.50.9:19999 | ABD'den 290 ms ping | Rusya'dan ??? ms ping | [BestServer.txt](https://raw.githubusercontent.com/XinZinVPN/XinZin-VPN/refs/heads/main/BestServer.txt)
 
-💎 **En nadir:** 🇹🇯 1.17 MB/s | Adres: 186.241.190.9:19999 | ABD'den ??? ms ping | Rusya'dan 50 ms ping | [Rarest.txt](https://raw.githubusercontent.com/XinZinVPN/XinZin-VPN/refs/heads/main/Rarest.txt)
+💎 **En nadir:** 🇹🇲 0.68 MB/s | Adres: 212.60.154.18:19999 | ABD'den 1520 ms ping | Rusya'dan ??? ms ping | [Rarest.txt](https://raw.githubusercontent.com/XinZinVPN/XinZin-VPN/refs/heads/main/Rarest.txt)
 
 **Abonelikler:**
 
 | Abonelik | Bağlantı | ⚡ | 💎 | 🌐 |
 | --- | --- | ---: | ---: | ---: |
-| NosokVPN | [aviamastersgh/vpn-free-russia](https://github.com/aviamastersgh/vpn-free-russia) | 24% | 0.56% | 35% |
-| AetrisVPN | [flaafix/AetrisVPN](https://github.com/flaafix/AetrisVPN) | 77% | 0.91% | 21% |
-| Subzio | [Subzio/subzio](https://github.com/Subzio/subzio) | 3% | 0% | 21% |
-| RJSXRD | [whoahaow/rjsxrd](https://github.com/whoahaow/rjsxrd) | 75% | 0% | 10% |
-| IgareckVPN | [igareck/vpn-configs-for-russia](https://github.com/igareck/vpn-configs-for-russia) | 12% | 0% | 5% |
-| MyAppVPN | [indelingDanil/MyAppVPN-subs](https://github.com/indelingDanil/MyAppVPN-subs) | 0% | 0% | 4% |
-| FlareFeed | [svinakraft-maker/FlareFeed](https://github.com/svinakraft-maker/FlareFeed) | 0% | 0% | 3% |
-| ForceRun | [F0rc3Run/F0rc3Run](https://github.com/F0rc3Run/F0rc3Run) | 50% | 0% | 0.78% |
+| NosokVPN | [aviamastersgh/vpn-free-russia](https://github.com/aviamastersgh/vpn-free-russia) | 14% | 2% | 37% |
+| Subzio | [Subzio/subzio](https://github.com/Subzio/subzio) | 15% | 0.56% | 22% |
+| FastNodes | [rtwo2/FastNodes](https://github.com/rtwo2/FastNodes) | 12% | 1% | 17% |
+| AetrisVPN | [flaafix/AetrisVPN](https://github.com/flaafix/AetrisVPN) | 6% | 2% | 7% |
+| MyAppVPN | [indelingDanil/MyAppVPN-subs](https://github.com/indelingDanil/MyAppVPN-subs) | 5% | 0.32% | 6% |
+| ForceRun | [F0rc3Run/F0rc3Run](https://github.com/F0rc3Run/F0rc3Run) | 2% | 2% | 6% |
+| FlareFeed | [svinakraft-maker/FlareFeed](https://github.com/svinakraft-maker/FlareFeed) | 0% | 2% | 4% |
+| IgareckVPN | [igareck/vpn-configs-for-russia](https://github.com/igareck/vpn-configs-for-russia) | 2% | 0% | 1% |
+| RJSXRD | [whoahaow/rjsxrd](https://github.com/whoahaow/rjsxrd) | 18% | 0% | 0.77% |
+| Luxxuria | [luxxuria/harvester](https://github.com/luxxuria/harvester) | 50% | 0% | 0.04% |
 
 <sub>⚡ kalitesi 🌩️ ve ⛈️ olan sunucuların oranı; 💎 nadir ülkelerdeki sunucuların oranı (AIMultiple 2026 verilerine göre 30 VPN sağlayıcısından en fazla 9'u sunuyor); 🌐 aboneliğin tüm sunucular içindeki payı. En iyi sunucu indirme hızına, sonra pinge göre; en nadir sunucu ülkesini en az VPN sağlayıcısının sunmasına göre seçilir.</sub>
 
-Son güncelleme: 15:27 22/12/2026 MSK
+Son güncelleme: 20:09 21/12/2026 MSK
 
-Çalışma süresi: 1 sa 1 dk
+Çalışma süresi: 2 sa 11 dk
 
 <!-- /XINZIN_STATS_TR -->
 
@@ -1042,17 +1055,18 @@ Rusya düğümlerinden yapılan kontrolden önce IP aralıklarına göre bir fil
 
 **10. Trafik müdahalesi kontrolü**
 
-Her sunucu üzerinden, içeriği önceden bilinen iki servis sayfası (tarayıcıların bağlantı testinde kullandıkları) düz HTTP ile istenir. Yanıt farklıysa veya yönlendirme varsa sunucu trafiğe müdahale ediyordur (genellikle reklam enjekte etmek için) ve güvensiz (🔓) olarak işaretlenir.
+Her sunucu üzerinden, içeriği önceden bilinen iki servis sayfası (tarayıcıların bağlantı testinde kullandıkları) düz HTTP ile istenir. Yanıt farklıysa veya yönlendirme varsa sunucu trafiğe müdahale ediyordur (genellikle reklam enjekte etmek için) ve ⚠️ ile işaretlenir (Throne gibi istemciler müdahaleyi bildirmez, bu yüzden bu sunuculardan kaçınmak en iyisidir).
 
 **11. Yayınlama**
 
-Sunucular "🇩🇪|🌩️|🕰️|🔒 XinZinVPN" biçiminde yeniden adlandırılır. Sunucular ülkeye göre (ülke kodunun alfabetik sırasına göre) gruplanır ve her ülkenin içinde şöyle sıralanır: önce en iyi kalite, sonra yeniler (🆕), sonra güvenli olanlar (🔒), sonra daha hızlı olanlar. İstemci (örneğin Throne) isterse kendi ping sıralamasını yapabilir.
+Sunucular "🇩🇪|🌩️|🕰️|🔒|RU XinZinVPN" biçiminde yeniden adlandırılır. Sunucular ülkeye göre (ülke kodunun alfabetik sırasına göre) gruplanır ve her ülkenin içinde şöyle sıralanır: önce en iyi kalite, sonra yeniler (🆕), sonra güvenli olanlar (🔒), sonra daha hızlı olanlar. İstemci (örneğin Throne) isterse kendi ping sıralamasını yapabilir.
 
 Adın içindeki simgeler:
 
 - 🇩🇪 bayrak: sunucunun çıkış ülkesi (ülke belirlenemezse bayrak yerine başka bir simge gösterilir).
 - Kalite, kontroller sırasında ölçülen indirme hızına ve yanıt süresine göre, ücretsiz bir sunucu olduğu göz önünde bulundurularak: ☁️ sıradan, 🌧️ fena değil, 🌩️ iyi, ⛈️ en iyi.
-- Güvenlik: 🔒 trafik TLS veya Reality ile korunur; 🔓 TLS şifrelemesi yoktur veya sertifika doğrulaması kapalıdır (Throne gibi istemciler bu sunucuları güvensiz olarak işaretler).
+- Güvenlik: 🔒 trafik TLS veya Reality ile korunur; 🔓 TLS şifrelemesi yoktur veya sertifika doğrulaması kapalıdır (Throne gibi istemciler bu sunucuları güvensiz olarak işaretler); ⚠️ sunucu sayfa içeriğini değiştirir (istemciler bunu göstermez, bu yüzden simge önemlidir).
+- Kontrolün yapıldığı yer: RU, TCP ve URL Test'in Rus sunucu üzerinden yapıldığı; US ise GitHub sunucularından (ABD) yapıldığı anlamına gelir.
 - Yaş: 🆕 sunucu abonelikte bir günden kısa süredir bulunuyor; 🕰️ bir gün veya daha uzun.
 
 Sunucu sayısına sınır yoktur: kontrolleri geçen tüm sunucular, önceki seferden az olsalar bile yayınlanır. Yeni liste tamamen boş çıkarsa (örneğin tüm kaynaklara erişilemediyse) yayınlanmaz ve önceki sürüm korunur.
@@ -1063,7 +1077,7 @@ Ana aboneliğe ek olarak depoda ara listeler de yayınlanır: XinZinVPN_RawServe
 
 Abonelik başlığındaki güncelleme saati Moskova saatiyle (MSK) verilir ve yayın anını, yani çalışmanın bitişini gösterir.
 
-**Önbellek ve süre sınırı.** Ülke ve ASN tespiti 24 saat, trafik müdahalesi kontrol sonucu 12 saat saklanır (cache/node_info.json dosyası); bu yüzden her saat çoğunlukla yalnızca yeni sunucular yeniden kontrol edilir. Toplam çalışma bütçesi yaklaşık 166 dakikadır (10.000 saniye): Rus düğümlerinden kontrol ve trafik müdahalesi kontrolü yalnızca bütçeden kalan süreyi alır, süre yetmezse kısaltılır veya atlanır. Abonelik her durumda yayınlanır. XHTTP aktarımı yalnızca VLESS sunucuları için yayınlanır; çünkü istemciler (örneğin Throne) diğer protokoller için desteklemez. Çalışma günlüğü (Actions) her yüzde için ilerlemeyi yazar, çalışma zamanı hataları özet tabloda toplanır; elle çalıştırmada her sunucunun sonucunu içeren ayrıntılı mod (debug) açılabilir.
+**Önbellek ve süre sınırı.** Ülke ve ASN tespiti 24 saat, trafik müdahalesi kontrol sonucu 12 saat saklanır (cache/node_info.json dosyası); bu yüzden her saat çoğunlukla yalnızca yeni sunucular yeniden kontrol edilir. Toplam çalışma bütçesi yaklaşık 300 dakikadır (18.000 saniye): Rus düğümlerinden kontrol yalnızca bütçeden kalan süreyi alır, süre yetmezse kısaltılır veya atlanır; trafik müdahalesi kontrolü her zaman çalışır (ona en az 10 dakika garanti edilir). Abonelik her durumda yayınlanır. XHTTP aktarımı yalnızca VLESS sunucuları için yayınlanır; çünkü istemciler (örneğin Throne) diğer protokoller için desteklemez. Çalışma günlüğü (Actions) her yüzde için ilerlemeyi yazar, çalışma zamanı hataları özet tabloda toplanır; elle çalıştırmada her sunucunun sonucunu içeren ayrıntılı mod (debug) açılabilir.
 
 ### Abonelik nasıl kullanılır?
 
