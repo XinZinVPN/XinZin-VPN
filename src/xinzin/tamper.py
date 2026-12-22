@@ -55,10 +55,19 @@ def run_batch(batch, timeout, progress):
             return [None for _ in batch]
 
         def work(index):
-            result = check_tamper(BASE_PORT + index, timeout)
-            progress.tick(result is False)
             node = batch[index][0]
-            log.debug("tamper " + node["address"] + ":" + str(node["port"]) + " " + ("unknown" if result is None else "modified" if result else "clean"))
+            server = node["address"] + ":" + str(node["port"])
+            try:
+                result = check_tamper(BASE_PORT + index, timeout)
+            except Exception as error:
+                log.runtime_error("Tampering check", "exception", server + " " + type(error).__name__ + " " + str(error)[:100])
+                result = None
+            progress.tick(result is False)
+            if result:
+                log.runtime_error("Tampering check", "traffic modified", server)
+            elif result is None:
+                log.runtime_error("Tampering check", "no answer", server)
+            log.debug("tamper " + server + " " + ("unknown" if result is None else "modified" if result else "clean"))
             return result
 
         with ThreadPoolExecutor(max_workers=len(batch)) as pool:
