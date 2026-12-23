@@ -1,3 +1,4 @@
+import json
 import re
 import time
 from collections import Counter
@@ -60,11 +61,11 @@ SECTION_STAGE = {
 }
 
 WORDS = {
-    "ru": dict(active="Активные серверы:", servers="Серверов", total="Всего", best="Лучший", rare="Редкий", subs="Подписки:", sub="Подписка", link="Ссылка", slowest="Больше всего времени заняли:", ping_us="Пинг с раннера", ping_ru="Пинг с РФ", ms="мс", mb="MB/s", addr="Адрес", prot="Защита", file="Файл", country="Страна", b_updated="Обновлено", b_took="Время работы", b_servers="Серверов", b_ru="Тест из России", ru_yes="был", ru_no="не был", sec="с", legend="⚡ доля серверов качества 🌩️ и ⛈️; 💎 доля серверов в редких странах (уровни 4–6 приблизительной шкалы распространённости локаций у VPN-провайдеров; шкала оценочная, ориентир — обзор AIMultiple 2026); 🌐 доля подписки среди всех серверов. Защита: 🔒 шифрование TLS или Reality; 🔓 шифрования нет; ⚠️ сервер подменяет трафик. Лучший сервер выбирается по скорости загрузки, затем по пингу; редкий — по уровню редкости страны. Пинг с РФ измеряется только если проверки шли через российский сервер."),
-    "en": dict(active="Active servers:", servers="Servers", total="Total", best="Best", rare="Rarest", subs="Subscriptions:", sub="Subscription", link="Link", slowest="The most time was spent on:", ping_us="Ping from the runner", ping_ru="Ping from Russia", ms="ms", mb="MB/s", addr="Address", prot="Security", file="File", country="Country", b_updated="Updated", b_took="Run time", b_servers="Servers", b_ru="Tested from Russia", ru_yes="yes", ru_no="no", sec="s", legend="⚡ share of servers with quality 🌩️ and ⛈️; 💎 share of servers in rare countries (levels 4–6 of an approximate scale of how widespread locations are among VPN providers; the scale is an estimate, with the AIMultiple 2026 review as a reference); 🌐 share of the subscription among all servers. Security: 🔒 TLS or Reality encryption; 🔓 no encryption; ⚠️ the server tampers with traffic. The best server is chosen by download speed, then by ping; the rarest by how rare its country is. Ping from Russia is measured only when the checks went through a Russian server."),
-    "fa": dict(active="سرورهای فعال:", servers="سرور", total="مجموع", best="بهترین", rare="کمیاب‌ترین", subs="اشتراک‌ها:", sub="اشتراک", link="لینک", slowest="بیشترین زمان صرف شد روی:", ping_us="پینگ از رانر", ping_ru="پینگ از روسیه", ms="ms", mb="MB/s", addr="آدرس", prot="امنیت", file="فایل", country="کشور", b_updated="به‌روزرسانی", b_took="مدت اجرا", b_servers="سرور", b_ru="آزمایش از روسیه", ru_yes="انجام شد", ru_no="انجام نشد", sec="ثانیه", legend="⚡ سهم سرورهای با کیفیت 🌩️ و ⛈️؛ 💎 سهم سرورهای کشورهای کمیاب (سطح‌های ۴ تا ۶ یک مقیاس تقریبی از میزان رواج مکان‌ها نزد ارائه‌دهندگان VPN؛ مقیاس تخمینی است و مرجع آن بررسی AIMultiple 2026 است)؛ 🌐 سهم اشتراک از کل سرورها. امنیت: 🔒 رمزنگاری TLS یا Reality؛ 🔓 بدون رمزنگاری؛ ⚠️ سرور ترافیک را دستکاری می‌کند. بهترین سرور بر اساس سرعت دانلود و سپس پینگ و کمیاب‌ترین بر اساس کمیابی کشور انتخاب می‌شود. پینگ از روسیه فقط وقتی اندازه‌گیری می‌شود که بررسی‌ها از طریق سرور روسی انجام شده باشد."),
-    "zh": dict(active="活跃服务器：", servers="服务器", total="总计", best="最佳", rare="最稀有", subs="订阅：", sub="订阅", link="链接", slowest="耗时最多的阶段：", ping_us="运行器延迟", ping_ru="俄罗斯延迟", ms="ms", mb="MB/s", addr="地址", prot="安全", file="文件", country="国家", b_updated="更新", b_took="运行时间", b_servers="服务器", b_ru="俄罗斯检测", ru_yes="已进行", ru_no="未进行", sec="秒", legend="⚡ 质量为 🌩️ 和 ⛈️ 的服务器占比；💎 位于稀有国家的服务器占比（近似的 VPN 提供商地点普及度量表的 4–6 级；该量表为估算，参考 AIMultiple 2026 评测）；🌐 该订阅在全部服务器中的占比。安全：🔒 TLS 或 Reality 加密；🔓 无加密；⚠️ 服务器篡改流量。最佳服务器按下载速度、再按延迟选出；最稀有服务器按国家稀有程度选出。仅当检测经由俄罗斯服务器进行时才会测量俄罗斯延迟。"),
-    "tr": dict(active="Aktif sunucular:", servers="Sunucu", total="Toplam", best="En iyi", rare="En nadir", subs="Abonelikler:", sub="Abonelik", link="Bağlantı", slowest="En çok zaman harcanan aşamalar:", ping_us="Runner'dan ping", ping_ru="Rusya'dan ping", ms="ms", mb="MB/s", addr="Adres", prot="Güvenlik", file="Dosya", country="Ülke", b_updated="Güncelleme", b_took="Süre", b_servers="Sunucu", b_ru="Rusya'dan test", ru_yes="yapıldı", ru_no="yapılmadı", sec="sn", legend="⚡ kalitesi 🌩️ ve ⛈️ olan sunucuların oranı; 💎 nadir ülkelerdeki sunucuların oranı (VPN sağlayıcılarında konumların yaygınlığına dair yaklaşık bir ölçeğin 4–6. seviyeleri; ölçek tahminidir, referans AIMultiple 2026 incelemesidir); 🌐 aboneliğin tüm sunucular içindeki payı. Güvenlik: 🔒 TLS veya Reality şifrelemesi; 🔓 şifreleme yok; ⚠️ sunucu trafiğe müdahale ediyor. En iyi sunucu indirme hızına, sonra pinge göre; en nadir sunucu ülkesinin nadirliğine göre seçilir. Rusya'dan ping yalnızca kontroller Rus sunucu üzerinden yapıldıysa ölçülür."),
+    "ru": dict(active="Активные серверы:", servers="Серверов", total="Всего", best="Лучший", rare="Редкий", subs="Подписки:", sub="Подписка", link="Ссылка", slowest="Больше всего времени заняли:", ping_us="Пинг с раннера", ping_ru="Пинг с РФ", ms="мс", mb="MB/s", addr="Адрес", prot="Защита", file="Файл", country="Страна", b_updated="Обновлено", b_took="Время работы", b_servers="Серверов", b_ru="Тест из России", ru_yes="был", ru_no="не был", sec="с", legend="⚡ доля серверов качества 🌩️ и ⛈️; 💎 доля серверов в редких странах (уровни 4–6 приблизительной шкалы распространённости локаций у VPN-провайдеров; шкала оценочная, ориентир — обзор AIMultiple 2026); 🌐 доля подписки среди всех серверов. Защита: 🔒 шифрование TLS или Reality; 🔓 шифрования нет; ⚠️ сервер подменяет трафик. Лучший сервер выбирается по скорости загрузки, затем по пингу; редкий — по уровню редкости страны. Пинг с РФ измеряется только если проверки шли через российский сервер.", b_ru_last='Последний тест из РФ', ru_never='Ещё не был', b_count='Обновлено раз', count_note='«Обновлено раз» считает только полные запуски начиная с 24.12.2026.'),
+    "en": dict(active="Active servers:", servers="Servers", total="Total", best="Best", rare="Rarest", subs="Subscriptions:", sub="Subscription", link="Link", slowest="The most time was spent on:", ping_us="Ping from the runner", ping_ru="Ping from Russia", ms="ms", mb="MB/s", addr="Address", prot="Security", file="File", country="Country", b_updated="Updated", b_took="Run time", b_servers="Servers", b_ru="Tested from Russia", ru_yes="yes", ru_no="no", sec="s", legend="⚡ share of servers with quality 🌩️ and ⛈️; 💎 share of servers in rare countries (levels 4–6 of an approximate scale of how widespread locations are among VPN providers; the scale is an estimate, with the AIMultiple 2026 review as a reference); 🌐 share of the subscription among all servers. Security: 🔒 TLS or Reality encryption; 🔓 no encryption; ⚠️ the server tampers with traffic. The best server is chosen by download speed, then by ping; the rarest by how rare its country is. Ping from Russia is measured only when the checks went through a Russian server.", b_ru_last='Last test from Russia', ru_never='Not yet', b_count='Times updated', count_note='"Times updated" counts only complete runs, starting from 24.12.2026.'),
+    "fa": dict(active="سرورهای فعال:", servers="سرور", total="مجموع", best="بهترین", rare="کمیاب‌ترین", subs="اشتراک‌ها:", sub="اشتراک", link="لینک", slowest="بیشترین زمان صرف شد روی:", ping_us="پینگ از رانر", ping_ru="پینگ از روسیه", ms="ms", mb="MB/s", addr="آدرس", prot="امنیت", file="فایل", country="کشور", b_updated="به‌روزرسانی", b_took="مدت اجرا", b_servers="سرور", b_ru="آزمایش از روسیه", ru_yes="انجام شد", ru_no="انجام نشد", sec="ثانیه", legend="⚡ سهم سرورهای با کیفیت 🌩️ و ⛈️؛ 💎 سهم سرورهای کشورهای کمیاب (سطح‌های ۴ تا ۶ یک مقیاس تقریبی از میزان رواج مکان‌ها نزد ارائه‌دهندگان VPN؛ مقیاس تخمینی است و مرجع آن بررسی AIMultiple 2026 است)؛ 🌐 سهم اشتراک از کل سرورها. امنیت: 🔒 رمزنگاری TLS یا Reality؛ 🔓 بدون رمزنگاری؛ ⚠️ سرور ترافیک را دستکاری می‌کند. بهترین سرور بر اساس سرعت دانلود و سپس پینگ و کمیاب‌ترین بر اساس کمیابی کشور انتخاب می‌شود. پینگ از روسیه فقط وقتی اندازه‌گیری می‌شود که بررسی‌ها از طریق سرور روسی انجام شده باشد.", b_ru_last='آخرین آزمایش از روسیه', ru_never='هنوز انجام نشده', b_count='دفعات به\u200cروزرسانی', count_note='«دفعات به\u200cروزرسانی» فقط اجراهای کامل را از 24.12.2026 می\u200cشمارد.'),
+    "zh": dict(active="活跃服务器：", servers="服务器", total="总计", best="最佳", rare="最稀有", subs="订阅：", sub="订阅", link="链接", slowest="耗时最多的阶段：", ping_us="运行器延迟", ping_ru="俄罗斯延迟", ms="ms", mb="MB/s", addr="地址", prot="安全", file="文件", country="国家", b_updated="更新", b_took="运行时间", b_servers="服务器", b_ru="俄罗斯检测", ru_yes="已进行", ru_no="未进行", sec="秒", legend="⚡ 质量为 🌩️ 和 ⛈️ 的服务器占比；💎 位于稀有国家的服务器占比（近似的 VPN 提供商地点普及度量表的 4–6 级；该量表为估算，参考 AIMultiple 2026 评测）；🌐 该订阅在全部服务器中的占比。安全：🔒 TLS 或 Reality 加密；🔓 无加密；⚠️ 服务器篡改流量。最佳服务器按下载速度、再按延迟选出；最稀有服务器按国家稀有程度选出。仅当检测经由俄罗斯服务器进行时才会测量俄罗斯延迟。", b_ru_last='上次俄罗斯检测', ru_never='尚未进行', b_count='更新次数', count_note='“更新次数”仅统计自 24.12.2026 起完整完成的运行。'),
+    "tr": dict(active="Aktif sunucular:", servers="Sunucu", total="Toplam", best="En iyi", rare="En nadir", subs="Abonelikler:", sub="Abonelik", link="Bağlantı", slowest="En çok zaman harcanan aşamalar:", ping_us="Runner'dan ping", ping_ru="Rusya'dan ping", ms="ms", mb="MB/s", addr="Adres", prot="Güvenlik", file="Dosya", country="Ülke", b_updated="Güncelleme", b_took="Süre", b_servers="Sunucu", b_ru="Rusya'dan test", ru_yes="yapıldı", ru_no="yapılmadı", sec="sn", legend="⚡ kalitesi 🌩️ ve ⛈️ olan sunucuların oranı; 💎 nadir ülkelerdeki sunucuların oranı (VPN sağlayıcılarında konumların yaygınlığına dair yaklaşık bir ölçeğin 4–6. seviyeleri; ölçek tahminidir, referans AIMultiple 2026 incelemesidir); 🌐 aboneliğin tüm sunucular içindeki payı. Güvenlik: 🔒 TLS veya Reality şifrelemesi; 🔓 şifreleme yok; ⚠️ sunucu trafiğe müdahale ediyor. En iyi sunucu indirme hızına, sonra pinge göre; en nadir sunucu ülkesinin nadirliğine göre seçilir. Rusya'dan ping yalnızca kontroller Rus sunucu üzerinden yapıldıysa ölçülür.", b_ru_last="Rusya'dan son test", ru_never='Henüz yapılmadı', b_count='Güncelleme sayısı', count_note='"Güncelleme sayısı" yalnızca 24.12.2026\'dan itibaren tamamlanan çalışmaları sayar.'),
 }
 OTHER = {"ru": "Другие", "en": "Other", "fa": "سایر", "zh": "其他", "tr": "Diğer"}
 
@@ -168,7 +169,20 @@ def collect(nodes, settings):
     return {"total": total, "all": row(nodes), "countries": rows, "projects": sub_rows, "best": best, "rarest": rarest, "ru_tested": sum(1 for node in nodes if node.get("chained"))}
 
 
-def render_block(data, code, settings, started, stages):
+def load_history(path):
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+        return {"count": int(data["count"]), "last_ru": str(data.get("last_ru") or "")}
+    except FileNotFoundError:
+        return {"count": 0, "last_ru": ""}
+
+
+def next_history(history, ru_tested):
+    last_ru = datetime.now(MSK).strftime("%H:%M %d.%m.%Y") if ru_tested else history["last_ru"]
+    return {"count": history["count"] + 1, "last_ru": last_ru}
+
+
+def render_block(data, code, settings, started, stages, history):
     words = WORDS[code]
     base = settings["published_url"].rsplit("/", 1)[0]
     total = data["total"]
@@ -183,7 +197,9 @@ def render_block(data, code, settings, started, stages):
         "[![" + words["b_updated"] + "](" + badge(words["b_updated"], now + " MSK", "blue") + ")](" + actions + ") "
         + "![" + words["b_took"] + "](" + badge(words["b_took"], duration_text(elapsed, code), "lightgrey") + ") "
         + "![" + words["b_servers"] + "](" + badge(words["b_servers"], total, "brightgreen") + ") "
-        + "![" + words["b_ru"] + "](" + badge(words["b_ru"], ru_message, "success" if data["ru_tested"] else "red") + ")",
+        + "![" + words["b_ru"] + "](" + badge(words["b_ru"], ru_message, "success" if data["ru_tested"] else "red") + ") "
+        + "![" + words["b_ru_last"] + "](" + badge(words["b_ru_last"], history["last_ru"] + " MSK" if history["last_ru"] else words["ru_never"], "blue" if history["last_ru"] else "lightgrey") + ") "
+        + "![" + words["b_count"] + "](" + badge(words["b_count"], history["count"], "blueviolet") + ")",
         "",
         "**" + words["active"] + "**",
         "",
@@ -199,7 +215,7 @@ def render_block(data, code, settings, started, stages):
 
     lines.append(table_row("🌐 " + words["total"], data["all"]))
     for country, info in ordered[:limit]:
-        lines.append(table_row('<img src="pics/Active.webp" width="16" height="16" align="absmiddle" alt="">&nbsp;' + flag(None if country == "XX" else country), info))
+        lines.append(table_row('<img src="pics/Active.gif" width="14" height="14" alt="">&nbsp;' + flag(None if country == "XX" else country), info))
     rest = ordered[limit:]
     if rest:
         merged = {"count": sum(info["count"] for _, info in rest), "security": [sum(info["security"][index] for _, info in rest) for index in range(3)], "tiers": [sum(info["tiers"][index] for _, info in rest) for index in range(len(QUALITY_ICONS))]}
@@ -219,11 +235,11 @@ def render_block(data, code, settings, started, stages):
     for number, (stage, seconds) in enumerate(stages.most_common(5), 1):
         names = next(item for item in STAGES if item[0] == stage)
         lines.append(str(number) + ". " + names[STAGE_INDEX[code]] + ": " + duration_text(seconds, code) + " (" + percent(seconds, spent) + ")")
-    lines += ["", "<sub>" + words["legend"] + "</sub>"]
+    lines += ["", "<sub>" + words["legend"] + " " + words["count_note"] + "</sub>"]
     return "\n".join(lines)
 
 
-def update_readme(path, data, settings, started):
+def update_readme(path, data, settings, started, history):
     text = path.read_text(encoding="utf-8")
     stages = stage_durations(started)
     for code in WORDS:
@@ -231,7 +247,7 @@ def update_readme(path, data, settings, started):
         if not pattern.search(text):
             log.warn("stats", "markers for " + code + " are missing in README.md")
             continue
-        block = render_block(data, code, settings, started, stages)
+        block = render_block(data, code, settings, started, stages, history)
         text = pattern.sub(lambda match: match.group(1) + "\n\n" + block + "\n\n" + match.group(3), text)
     path.write_text(text, encoding="utf-8")
 
@@ -263,5 +279,14 @@ def publish_stats(nodes, settings, root, started, outbounds):
             fill_us_ping(node, outbounds[id(node)])
     write_special(data["best"] or data["rarest"], "BestServer.txt", "XinZinVPN Best", root, settings)
     write_special(data["rarest"], "Rarest.txt", "XinZinVPN Rarest", root, settings)
-    update_readme(root / "README.md", data, settings, started)
+    history_path = root / "cache" / "run_stats.json"
+    try:
+        history = next_history(load_history(history_path), data["ru_tested"])
+    except Exception:
+        log.error_traceback("run counter")
+        update_readme(root / "README.md", data, settings, started, {"count": "?", "last_ru": ""})
+    else:
+        update_readme(root / "README.md", data, settings, started, history)
+        history_path.parent.mkdir(parents=True, exist_ok=True)
+        history_path.write_text(json.dumps(history), encoding="utf-8")
     print("stats: best " + str(data["best"]["address"] if data["best"] else None) + ", rarest " + str(data["rarest"]["address"] if data["rarest"] else None) + ", countries " + str(len(data["countries"])) + ", tested from Russia " + str(data["ru_tested"]) + " of " + str(data["total"]))
