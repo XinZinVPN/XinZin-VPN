@@ -71,6 +71,9 @@ def run_batch(batch, timeout, retries, progress, chain=None, chain_timeout=None,
             log.debug("url " + node["protocol"] + " " + node["address"] + ":" + str(node["port"]) + " [" + str(node.get("source")) + "]" + (" chained" if proxies.chained[index] else "") + " " + ("ok " + str(latency) + " s" if ok else reason))
             return ok, reason, latency
 
+        if proxies.chain is not None:
+            workers = proxies.chain.limit(workers)
+
         with ThreadPoolExecutor(max_workers=workers) as pool:
             outcomes = list(pool.map(work, range(len(batch))))
         results = [(node, ok, reason, latency, proxies.chained[index]) for index, ((node, _), (ok, reason, latency)) in enumerate(zip(batch, outcomes))]
