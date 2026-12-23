@@ -39,6 +39,18 @@ ru_vantage_sources:
 ru_country_sources:
   v2hive: https://raw.githubusercontent.com/cybersecplayground/v2hive/main/by-country/{CODE}.txt
   rzashakeri: https://raw.githubusercontent.com/rzashakeri/v2ray-configs/main/configs/countries/{CODE}.txt
+  4Diana: https://raw.githubusercontent.com/EEvanescence/4Diana/refs/heads/main/By-country/{CODE}.txt
+  ApexParser: https://raw.githubusercontent.com/Diversan313/apex-parser/refs/heads/main/subs/other/countries/{CODE}/alive_{CODE}.txt
+  FlareFeed: https://raw.githubusercontent.com/svinakraft-maker/FlareFeed/refs/heads/main/public/ru.txt
+  FlareFeed1: https://raw.githubusercontent.com/svinakraft-maker/FlareFeed/refs/heads/main/public/ru1.txt
+ru_proxy_sources:
+  - {name: proxifly, scheme: socks5, url: "https://raw.githubusercontent.com/proxifly/free-proxy-list/refs/heads/main/proxies/countries/RU/data.txt"}
+  - {name: SoliSpirit-socks5, scheme: socks5, url: "https://raw.githubusercontent.com/SoliSpirit/SolVPN/refs/heads/main/ProxyList/Countries/socks5/Russia.txt"}
+  - {name: SoliSpirit-socks4, scheme: socks4, url: "https://raw.githubusercontent.com/SoliSpirit/SolVPN/refs/heads/main/ProxyList/Countries/socks4/Russia.txt"}
+  - {name: SoliSpirit-https, scheme: https, url: "https://raw.githubusercontent.com/SoliSpirit/SolVPN/refs/heads/main/ProxyList/Countries/https/Russia.txt"}
+  - {name: SoliSpirit-http, scheme: http, url: "https://raw.githubusercontent.com/SoliSpirit/SolVPN/refs/heads/main/ProxyList/Countries/http/Russia.txt"}
+ru_proxy_limit: 100000
+ru_proxy_vantage_parallel: 300
 ru_pool_max_fails: 6
 ru_vantage_min_mbps: 1
 ru_vantage_max_latency_seconds: 3.0
