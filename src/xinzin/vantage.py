@@ -11,6 +11,7 @@ from check_tcp import UDP_PROTOCOLS, check_tcp
 from check_url import check_url
 from geo import decide, detect_countries, lookup_country
 from outbounds import XrayOnly, build_outbound
+from ru_proxies import PROXY_SCHEMES, build_proxy_outbound
 from runner import BASE_PORT, CHAIN_TAG, ProxyBatch, VantageDown, build_singbox_run_config
 from singbox import filter_valid, run_check
 
@@ -58,9 +59,13 @@ def opened_blocked_sites(pairs, timeout):
 
 
 class Vantage:
-    def __init__(self, entries):
+    def __init__(self, entries, proxy_parallel):
         self.entries = entries
+        self.proxy_parallel = proxy_parallel
         self.index = 0
+
+    def limit(self, workers):
+        return min(workers, self.proxy_parallel) if self.current()["node"]["protocol"] in PROXY_SCHEMES else workers
 
     def current(self):
         return self.entries[self.index]
@@ -89,6 +94,30 @@ def exit_country(node, outbound, timeout):
         return decide(lookup_country(BASE_PORT, timeout)) or None
 
 
+def reaches_any_port(pairs, settings):
+    if not pairs:
+        return []
+    with ProxyBatch(pairs) as proxies:
+        if not proxies.ready:
+            return [False for _ in pairs]
+
+        def work(index):
+            return any(opens_port(BASE_PORT + index, "portquiz.net", port, settings["ru_vantage_tcp_timeout_seconds"]) for port in (8443, 2053))
+
+        with ThreadPoolExecutor(max_workers=min(len(pairs), 50)) as pool:
+            return list(pool.map(work, range(len(pairs))))
+
+
+def opens_port(port, host, target_port, timeout):
+    proxy = "http://127.0.0.1:" + str(port)
+    opener = urllib.request.build_opener(urllib.request.ProxyHandler({"http": proxy}))
+    try:
+        with opener.open("http://" + host + ":" + str(target_port) + "/", timeout=timeout) as response:
+            return b"Port" in response.read(4096)
+    except Exception:
+        return False
+
+
 def find_vantage(nodes, settings):
     stats = Counter()
     usable = [node for node in nodes if node["protocol"] not in UDP_PROTOCOLS]
@@ -101,7 +130,8 @@ def find_vantage(nodes, settings):
     built = []
     for index, node in enumerate(alive):
         try:
-            built.append((node, build_outbound(node["link"], "RUV_" + str(index))))
+            build = build_proxy_outbound if node["protocol"] in PROXY_SCHEMES else build_outbound
+            built.append((node, build(node["link"], "RUV_" + str(index))))
         except XrayOnly:
             stats["xhttp (cannot carry a chain)"] += 1
         except Exception as error:
@@ -157,6 +187,10 @@ def find_vantage(nodes, settings):
             stats["Russian exit, but too slow to answer (latency)"] += 1
             continue
         ranked.append((node["speed"] / (node["latency"] + 0.5), node, outbound))
+    plain = [(node, outbound) for _, node, outbound in ranked if node["protocol"] in PROXY_SCHEMES]
+    closed = {id(node) for (node, _), ok in zip(plain, reaches_any_port(plain, settings)) if not ok}
+    stats["proxy allows only common ports (rejected)"] = len(closed)
+    ranked = [item for item in ranked if id(item[1]) not in closed]
     ranked.sort(key=lambda item: -item[0])
     print("Servers with a confirmed Russian exit IP: " + str(len(ranked)), flush=True)
     for score, node, outbound in ranked[:10]:
@@ -164,7 +198,7 @@ def find_vantage(nodes, settings):
     entries = [{"node": node, "outbound": outbound, "speed": node["speed"], "latency": node["latency"], "score": score} for score, node, outbound in ranked[:settings["ru_vantage_candidates"]]]
     if not entries:
         return None, stats
-    return Vantage(entries), stats
+    return Vantage(entries, settings["ru_proxy_vantage_parallel"]), stats
 
 
 def read_exact(sock, size):
@@ -243,7 +277,7 @@ def tcp_via_vantage(nodes, vantage, settings):
                 log.debug("tcp via ru " + endpoint[0] + ":" + str(endpoint[1]) + " " + ("alive" if ok else reason))
                 return ok
 
-            with ThreadPoolExecutor(max_workers=settings["ru_vantage_tcp_parallel"]) as pool:
+            with ThreadPoolExecutor(max_workers=vantage.limit(settings["ru_vantage_tcp_parallel"])) as pool:
                 results = dict(zip(endpoints, pool.map(work, endpoints)))
             progress.finish()
             healthy = proxies.control_ok()
