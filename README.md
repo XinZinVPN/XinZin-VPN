@@ -27,107 +27,108 @@
 
 <!-- XINZIN_STATS_RU -->
 
-[![Обновлено](https://img.shields.io/badge/%D0%9E%D0%B1%D0%BD%D0%BE%D0%B2%D0%BB%D0%B5%D0%BD%D0%BE-23%3A11_23.12.2026_MSK-blue)](https://github.com/XinZinVPN/XinZin-VPN/actions) ![Время работы](https://img.shields.io/badge/%D0%92%D1%80%D0%B5%D0%BC%D1%8F_%D1%80%D0%B0%D0%B1%D0%BE%D1%82%D1%8B-20_%D0%BC%D0%B8%D0%BD%D1%83%D1%82-lightgrey) ![Серверов](https://img.shields.io/badge/%D0%A1%D0%B5%D1%80%D0%B2%D0%B5%D1%80%D0%BE%D0%B2-4774-brightgreen) ![Тест из России](https://img.shields.io/badge/%D0%A2%D0%B5%D1%81%D1%82_%D0%B8%D0%B7_%D0%A0%D0%BE%D1%81%D1%81%D0%B8%D0%B8-%D0%BD%D0%B5_%D0%B1%D1%8B%D0%BB-red)
+[![Обновлено](https://img.shields.io/badge/%D0%9E%D0%B1%D0%BD%D0%BE%D0%B2%D0%BB%D0%B5%D0%BD%D0%BE-02%3A23_24.12.2026_MSK-blue)](https://github.com/XinZinVPN/XinZin-VPN/actions) ![Время работы](https://img.shields.io/badge/%D0%92%D1%80%D0%B5%D0%BC%D1%8F_%D1%80%D0%B0%D0%B1%D0%BE%D1%82%D1%8B-22_%D0%BC%D0%B8%D0%BD%D1%83%D1%82%D1%8B-lightgrey) ![Серверов](https://img.shields.io/badge/%D0%A1%D0%B5%D1%80%D0%B2%D0%B5%D1%80%D0%BE%D0%B2-5260-brightgreen) ![Тест из России](https://img.shields.io/badge/%D0%A2%D0%B5%D1%81%D1%82_%D0%B8%D0%B7_%D0%A0%D0%BE%D1%81%D1%81%D0%B8%D0%B8-%D0%BD%D0%B5_%D0%B1%D1%8B%D0%BB-red) ![Последний тест из РФ](https://img.shields.io/badge/%D0%9F%D0%BE%D1%81%D0%BB%D0%B5%D0%B4%D0%BD%D0%B8%D0%B9_%D1%82%D0%B5%D1%81%D1%82_%D0%B8%D0%B7_%D0%A0%D0%A4-%D0%95%D1%89%D1%91_%D0%BD%D0%B5_%D0%B1%D1%8B%D0%BB-lightgrey) ![Обновлено раз](https://img.shields.io/badge/%D0%9E%D0%B1%D0%BD%D0%BE%D0%B2%D0%BB%D0%B5%D0%BD%D0%BE_%D1%80%D0%B0%D0%B7-1-blueviolet)
 
 **Активные серверы:**
 
 | Страна | Серверов | 🌐 | 🔒 | 🔓 | ⚠️ | ☁️ | 🌧️ | 🌩️ | ⛈️ |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| 🌐 Всего | 4774 | 100% | 93% | 7% | 0% | 2208 | 2026 | 431 | 109 |
-| <img src="pics/Active.webp" width="16" height="16" align="absmiddle" alt="">&nbsp;🇺🇸 | 1616 | 34% | 91% | 9% | 0% | 165 | 918 | 424 | 109 |
-| <img src="pics/Active.webp" width="16" height="16" align="absmiddle" alt="">&nbsp;🇩🇪 | 630 | 13% | 90% | 10% | 0% | 414 | 216 | 0 | 0 |
-| <img src="pics/Active.webp" width="16" height="16" align="absmiddle" alt="">&nbsp;🇳🇱 | 387 | 8% | 97% | 3% | 0% | 161 | 226 | 0 | 0 |
-| <img src="pics/Active.webp" width="16" height="16" align="absmiddle" alt="">&nbsp;🇫🇷 | 308 | 6% | 96% | 4% | 0% | 221 | 87 | 0 | 0 |
-| <img src="pics/Active.webp" width="16" height="16" align="absmiddle" alt="">&nbsp;🇨🇭 | 174 | 4% | 95% | 5% | 0% | 129 | 45 | 0 | 0 |
-| <img src="pics/Active.webp" width="16" height="16" align="absmiddle" alt="">&nbsp;🇧🇪 | 168 | 4% | 96% | 4% | 0% | 94 | 74 | 0 | 0 |
-| <img src="pics/Active.webp" width="16" height="16" align="absmiddle" alt="">&nbsp;🇨🇦 | 165 | 3% | 91% | 9% | 0% | 23 | 142 | 0 | 0 |
-| <img src="pics/Active.webp" width="16" height="16" align="absmiddle" alt="">&nbsp;🇬🇧 | 146 | 3% | 92% | 8% | 0% | 59 | 87 | 0 | 0 |
-| <img src="pics/Active.webp" width="16" height="16" align="absmiddle" alt="">&nbsp;🇸🇪 | 142 | 3% | 96% | 4% | 0% | 114 | 28 | 0 | 0 |
-| <img src="pics/Active.webp" width="16" height="16" align="absmiddle" alt="">&nbsp;🇮🇹 | 137 | 3% | 91% | 9% | 0% | 97 | 40 | 0 | 0 |
-| <img src="pics/Active.webp" width="16" height="16" align="absmiddle" alt="">&nbsp;🇸🇬 | 111 | 2% | 90% | 10% | 0% | 108 | 3 | 0 | 0 |
-| <img src="pics/Active.webp" width="16" height="16" align="absmiddle" alt="">&nbsp;🇪🇸 | 98 | 2% | 95% | 5% | 0% | 85 | 13 | 0 | 0 |
-| <img src="pics/Active.webp" width="16" height="16" align="absmiddle" alt="">&nbsp;🇵🇱 | 72 | 2% | 100% | 0% | 0% | 66 | 6 | 0 | 0 |
-| <img src="pics/Active.webp" width="16" height="16" align="absmiddle" alt="">&nbsp;🇯🇵 | 47 | 0.98% | 94% | 6% | 0% | 43 | 4 | 0 | 0 |
-| <img src="pics/Active.webp" width="16" height="16" align="absmiddle" alt="">&nbsp;🇦🇹 | 45 | 0.94% | 96% | 4% | 0% | 35 | 10 | 0 | 0 |
-| <img src="pics/Active.webp" width="16" height="16" align="absmiddle" alt="">&nbsp;🇫🇮 | 41 | 0.86% | 100% | 0% | 0% | 40 | 1 | 0 | 0 |
-| <img src="pics/Active.webp" width="16" height="16" align="absmiddle" alt="">&nbsp;🇳🇴 | 26 | 0.54% | 100% | 0% | 0% | 16 | 10 | 0 | 0 |
-| <img src="pics/Active.webp" width="16" height="16" align="absmiddle" alt="">&nbsp;🇦🇺 | 23 | 0.48% | 87% | 13% | 0% | 22 | 1 | 0 | 0 |
-| <img src="pics/Active.webp" width="16" height="16" align="absmiddle" alt="">&nbsp;🇪🇪 | 23 | 0.48% | 96% | 4% | 0% | 16 | 7 | 0 | 0 |
-| <img src="pics/Active.webp" width="16" height="16" align="absmiddle" alt="">&nbsp;🇲🇽 | 20 | 0.42% | 75% | 25% | 0% | 1 | 12 | 7 | 0 |
-| <img src="pics/Active.webp" width="16" height="16" align="absmiddle" alt="">&nbsp;🇹🇷 | 19 | 0.4% | 100% | 0% | 0% | 17 | 2 | 0 | 0 |
-| <img src="pics/Active.webp" width="16" height="16" align="absmiddle" alt="">&nbsp;🇮🇪 | 18 | 0.38% | 94% | 6% | 0% | 7 | 11 | 0 | 0 |
-| <img src="pics/Active.webp" width="16" height="16" align="absmiddle" alt="">&nbsp;🇰🇷 | 18 | 0.38% | 89% | 11% | 0% | 18 | 0 | 0 | 0 |
-| <img src="pics/Active.webp" width="16" height="16" align="absmiddle" alt="">&nbsp;🇹🇲 | 17 | 0.36% | 100% | 0% | 0% | 8 | 9 | 0 | 0 |
-| <img src="pics/Active.webp" width="16" height="16" align="absmiddle" alt="">&nbsp;🇭🇰 | 15 | 0.31% | 93% | 7% | 0% | 15 | 0 | 0 | 0 |
-| <img src="pics/Active.webp" width="16" height="16" align="absmiddle" alt="">&nbsp;🇱🇹 | 15 | 0.31% | 100% | 0% | 0% | 11 | 4 | 0 | 0 |
-| <img src="pics/Active.webp" width="16" height="16" align="absmiddle" alt="">&nbsp;🇱🇺 | 15 | 0.31% | 93% | 7% | 0% | 5 | 10 | 0 | 0 |
-| <img src="pics/Active.webp" width="16" height="16" align="absmiddle" alt="">&nbsp;🇮🇳 | 14 | 0.29% | 93% | 7% | 0% | 14 | 0 | 0 | 0 |
-| <img src="pics/Active.webp" width="16" height="16" align="absmiddle" alt="">&nbsp;🇹🇯 | 14 | 0.29% | 93% | 7% | 0% | 7 | 7 | 0 | 0 |
-| <img src="pics/Active.webp" width="16" height="16" align="absmiddle" alt="">&nbsp;🇮🇸 | 13 | 0.27% | 92% | 8% | 0% | 5 | 8 | 0 | 0 |
-| <img src="pics/Active.webp" width="16" height="16" align="absmiddle" alt="">&nbsp;🇷🇴 | 13 | 0.27% | 100% | 0% | 0% | 13 | 0 | 0 | 0 |
-| <img src="pics/Active.webp" width="16" height="16" align="absmiddle" alt="">&nbsp;🇱🇻 | 12 | 0.25% | 100% | 0% | 0% | 5 | 7 | 0 | 0 |
-| <img src="pics/Active.webp" width="16" height="16" align="absmiddle" alt="">&nbsp;🇩🇰 | 11 | 0.23% | 100% | 0% | 0% | 9 | 2 | 0 | 0 |
-| <img src="pics/Active.webp" width="16" height="16" align="absmiddle" alt="">&nbsp;🇬🇷 | 11 | 0.23% | 100% | 0% | 0% | 11 | 0 | 0 | 0 |
-| <img src="pics/Active.webp" width="16" height="16" align="absmiddle" alt="">&nbsp;🇽🇽 | 11 | 0.23% | 100% | 0% | 0% | 7 | 4 | 0 | 0 |
-| <img src="pics/Active.webp" width="16" height="16" align="absmiddle" alt="">&nbsp;🇭🇷 | 10 | 0.21% | 80% | 20% | 0% | 6 | 4 | 0 | 0 |
-| <img src="pics/Active.webp" width="16" height="16" align="absmiddle" alt="">&nbsp;🇲🇩 | 10 | 0.21% | 100% | 0% | 0% | 2 | 8 | 0 | 0 |
-| <img src="pics/Active.webp" width="16" height="16" align="absmiddle" alt="">&nbsp;🇷🇸 | 10 | 0.21% | 100% | 0% | 0% | 6 | 4 | 0 | 0 |
-| <img src="pics/Active.webp" width="16" height="16" align="absmiddle" alt="">&nbsp;🇧🇷 | 9 | 0.19% | 100% | 0% | 0% | 7 | 2 | 0 | 0 |
-| <img src="pics/Active.webp" width="16" height="16" align="absmiddle" alt="">&nbsp;🇪🇬 | 9 | 0.19% | 100% | 0% | 0% | 5 | 4 | 0 | 0 |
-| <img src="pics/Active.webp" width="16" height="16" align="absmiddle" alt="">&nbsp;🇵🇭 | 9 | 0.19% | 78% | 22% | 0% | 8 | 1 | 0 | 0 |
-| <img src="pics/Active.webp" width="16" height="16" align="absmiddle" alt="">&nbsp;🇵🇹 | 9 | 0.19% | 89% | 11% | 0% | 9 | 0 | 0 | 0 |
-| <img src="pics/Active.webp" width="16" height="16" align="absmiddle" alt="">&nbsp;🇸🇰 | 9 | 0.19% | 89% | 11% | 0% | 9 | 0 | 0 | 0 |
-| <img src="pics/Active.webp" width="16" height="16" align="absmiddle" alt="">&nbsp;🇧🇬 | 8 | 0.17% | 75% | 25% | 0% | 8 | 0 | 0 | 0 |
-| <img src="pics/Active.webp" width="16" height="16" align="absmiddle" alt="">&nbsp;🇮🇱 | 8 | 0.17% | 100% | 0% | 0% | 8 | 0 | 0 | 0 |
-| <img src="pics/Active.webp" width="16" height="16" align="absmiddle" alt="">&nbsp;🇱🇰 | 8 | 0.17% | 100% | 0% | 0% | 8 | 0 | 0 | 0 |
-| <img src="pics/Active.webp" width="16" height="16" align="absmiddle" alt="">&nbsp;🇦🇷 | 7 | 0.15% | 100% | 0% | 0% | 7 | 0 | 0 | 0 |
-| <img src="pics/Active.webp" width="16" height="16" align="absmiddle" alt="">&nbsp;🇨🇴 | 7 | 0.15% | 100% | 0% | 0% | 2 | 5 | 0 | 0 |
-| <img src="pics/Active.webp" width="16" height="16" align="absmiddle" alt="">&nbsp;🇳🇿 | 7 | 0.15% | 100% | 0% | 0% | 7 | 0 | 0 | 0 |
-| <img src="pics/Active.webp" width="16" height="16" align="absmiddle" alt="">&nbsp;🇺🇦 | 7 | 0.15% | 100% | 0% | 0% | 6 | 1 | 0 | 0 |
-| <img src="pics/Active.webp" width="16" height="16" align="absmiddle" alt="">&nbsp;🇭🇺 | 6 | 0.13% | 100% | 0% | 0% | 6 | 0 | 0 | 0 |
-| <img src="pics/Active.webp" width="16" height="16" align="absmiddle" alt="">&nbsp;🇨🇿 | 5 | 0.1% | 100% | 0% | 0% | 4 | 1 | 0 | 0 |
-| <img src="pics/Active.webp" width="16" height="16" align="absmiddle" alt="">&nbsp;🇮🇩 | 5 | 0.1% | 100% | 0% | 0% | 4 | 1 | 0 | 0 |
-| <img src="pics/Active.webp" width="16" height="16" align="absmiddle" alt="">&nbsp;🇰🇭 | 5 | 0.1% | 80% | 20% | 0% | 5 | 0 | 0 | 0 |
-| <img src="pics/Active.webp" width="16" height="16" align="absmiddle" alt="">&nbsp;🇳🇵 | 5 | 0.1% | 100% | 0% | 0% | 5 | 0 | 0 | 0 |
-| <img src="pics/Active.webp" width="16" height="16" align="absmiddle" alt="">&nbsp;🇿🇦 | 5 | 0.1% | 100% | 0% | 0% | 5 | 0 | 0 | 0 |
-| <img src="pics/Active.webp" width="16" height="16" align="absmiddle" alt="">&nbsp;🇦🇱 | 4 | 0.08% | 100% | 0% | 0% | 4 | 0 | 0 | 0 |
-| <img src="pics/Active.webp" width="16" height="16" align="absmiddle" alt="">&nbsp;🇨🇱 | 4 | 0.08% | 100% | 0% | 0% | 4 | 0 | 0 | 0 |
-| <img src="pics/Active.webp" width="16" height="16" align="absmiddle" alt="">&nbsp;🇳🇬 | 3 | 0.06% | 100% | 0% | 0% | 3 | 0 | 0 | 0 |
-| <img src="pics/Active.webp" width="16" height="16" align="absmiddle" alt="">&nbsp;🇦🇲 | 2 | 0.04% | 100% | 0% | 0% | 2 | 0 | 0 | 0 |
-| <img src="pics/Active.webp" width="16" height="16" align="absmiddle" alt="">&nbsp;🇧🇾 | 2 | 0.04% | 100% | 0% | 0% | 2 | 0 | 0 | 0 |
-| <img src="pics/Active.webp" width="16" height="16" align="absmiddle" alt="">&nbsp;🇲🇾 | 2 | 0.04% | 100% | 0% | 0% | 2 | 0 | 0 | 0 |
-| <img src="pics/Active.webp" width="16" height="16" align="absmiddle" alt="">&nbsp;🇵🇪 | 2 | 0.04% | 100% | 0% | 0% | 2 | 0 | 0 | 0 |
-| <img src="pics/Active.webp" width="16" height="16" align="absmiddle" alt="">&nbsp;🇦🇪 | 1 | 0.02% | 100% | 0% | 0% | 0 | 1 | 0 | 0 |
-| <img src="pics/Active.webp" width="16" height="16" align="absmiddle" alt="">&nbsp;🇹🇭 | 1 | 0.02% | 0% | 100% | 0% | 1 | 0 | 0 | 0 |
+| 🌐 Всего | 5260 | 100% | 92% | 8% | 0% | 2215 | 2346 | 620 | 79 |
+| <img src="pics/Active.gif" width="14" height="14" alt="">&nbsp;🇺🇸 | 1834 | 35% | 89% | 11% | 0% | 273 | 937 | 547 | 77 |
+| <img src="pics/Active.gif" width="14" height="14" alt="">&nbsp;🇩🇪 | 700 | 13% | 90% | 10% | 0% | 387 | 313 | 0 | 0 |
+| <img src="pics/Active.gif" width="14" height="14" alt="">&nbsp;🇳🇱 | 466 | 9% | 97% | 3% | 0% | 224 | 242 | 0 | 0 |
+| <img src="pics/Active.gif" width="14" height="14" alt="">&nbsp;🇫🇷 | 331 | 6% | 95% | 5% | 0% | 128 | 203 | 0 | 0 |
+| <img src="pics/Active.gif" width="14" height="14" alt="">&nbsp;🇨🇭 | 181 | 3% | 95% | 5% | 0% | 86 | 95 | 0 | 0 |
+| <img src="pics/Active.gif" width="14" height="14" alt="">&nbsp;🇧🇪 | 168 | 3% | 95% | 5% | 0% | 92 | 76 | 0 | 0 |
+| <img src="pics/Active.gif" width="14" height="14" alt="">&nbsp;🇬🇧 | 168 | 3% | 92% | 8% | 0% | 78 | 90 | 0 | 0 |
+| <img src="pics/Active.gif" width="14" height="14" alt="">&nbsp;🇨🇦 | 150 | 3% | 91% | 9% | 0% | 14 | 68 | 66 | 2 |
+| <img src="pics/Active.gif" width="14" height="14" alt="">&nbsp;🇮🇹 | 142 | 3% | 89% | 11% | 0% | 75 | 67 | 0 | 0 |
+| <img src="pics/Active.gif" width="14" height="14" alt="">&nbsp;🇸🇪 | 135 | 3% | 96% | 4% | 0% | 95 | 40 | 0 | 0 |
+| <img src="pics/Active.gif" width="14" height="14" alt="">&nbsp;🇸🇬 | 113 | 2% | 89% | 11% | 0% | 113 | 0 | 0 | 0 |
+| <img src="pics/Active.gif" width="14" height="14" alt="">&nbsp;🇪🇸 | 96 | 2% | 95% | 5% | 0% | 65 | 31 | 0 | 0 |
+| <img src="pics/Active.gif" width="14" height="14" alt="">&nbsp;🇯🇵 | 95 | 2% | 97% | 3% | 0% | 92 | 3 | 0 | 0 |
+| <img src="pics/Active.gif" width="14" height="14" alt="">&nbsp;🇵🇱 | 92 | 2% | 100% | 0% | 0% | 70 | 22 | 0 | 0 |
+| <img src="pics/Active.gif" width="14" height="14" alt="">&nbsp;🇫🇮 | 53 | 1% | 100% | 0% | 0% | 41 | 12 | 0 | 0 |
+| <img src="pics/Active.gif" width="14" height="14" alt="">&nbsp;🇦🇹 | 45 | 0.86% | 96% | 4% | 0% | 27 | 18 | 0 | 0 |
+| <img src="pics/Active.gif" width="14" height="14" alt="">&nbsp;🇳🇴 | 27 | 0.51% | 100% | 0% | 0% | 21 | 6 | 0 | 0 |
+| <img src="pics/Active.gif" width="14" height="14" alt="">&nbsp;🇦🇺 | 25 | 0.48% | 88% | 12% | 0% | 25 | 0 | 0 | 0 |
+| <img src="pics/Active.gif" width="14" height="14" alt="">&nbsp;🇱🇹 | 22 | 0.42% | 100% | 0% | 0% | 18 | 4 | 0 | 0 |
+| <img src="pics/Active.gif" width="14" height="14" alt="">&nbsp;🇲🇽 | 22 | 0.42% | 82% | 18% | 0% | 2 | 13 | 7 | 0 |
+| <img src="pics/Active.gif" width="14" height="14" alt="">&nbsp;🇪🇪 | 21 | 0.4% | 95% | 5% | 0% | 12 | 9 | 0 | 0 |
+| <img src="pics/Active.gif" width="14" height="14" alt="">&nbsp;🇰🇷 | 21 | 0.4% | 90% | 10% | 0% | 21 | 0 | 0 | 0 |
+| <img src="pics/Active.gif" width="14" height="14" alt="">&nbsp;🇹🇷 | 21 | 0.4% | 95% | 5% | 0% | 14 | 7 | 0 | 0 |
+| <img src="pics/Active.gif" width="14" height="14" alt="">&nbsp;🇭🇰 | 18 | 0.34% | 83% | 17% | 0% | 18 | 0 | 0 | 0 |
+| <img src="pics/Active.gif" width="14" height="14" alt="">&nbsp;🇮🇳 | 17 | 0.32% | 94% | 6% | 0% | 17 | 0 | 0 | 0 |
+| <img src="pics/Active.gif" width="14" height="14" alt="">&nbsp;🇹🇲 | 16 | 0.3% | 100% | 0% | 0% | 7 | 9 | 0 | 0 |
+| <img src="pics/Active.gif" width="14" height="14" alt="">&nbsp;🇮🇪 | 15 | 0.29% | 93% | 7% | 0% | 11 | 4 | 0 | 0 |
+| <img src="pics/Active.gif" width="14" height="14" alt="">&nbsp;🇱🇺 | 14 | 0.27% | 93% | 7% | 0% | 8 | 6 | 0 | 0 |
+| <img src="pics/Active.gif" width="14" height="14" alt="">&nbsp;🇱🇻 | 14 | 0.27% | 100% | 0% | 0% | 9 | 5 | 0 | 0 |
+| <img src="pics/Active.gif" width="14" height="14" alt="">&nbsp;🇮🇸 | 13 | 0.25% | 92% | 8% | 0% | 3 | 10 | 0 | 0 |
+| <img src="pics/Active.gif" width="14" height="14" alt="">&nbsp;🇷🇴 | 12 | 0.23% | 100% | 0% | 0% | 4 | 8 | 0 | 0 |
+| <img src="pics/Active.gif" width="14" height="14" alt="">&nbsp;🇹🇯 | 12 | 0.23% | 92% | 8% | 0% | 4 | 8 | 0 | 0 |
+| <img src="pics/Active.gif" width="14" height="14" alt="">&nbsp;🇬🇷 | 11 | 0.21% | 100% | 0% | 0% | 11 | 0 | 0 | 0 |
+| <img src="pics/Active.gif" width="14" height="14" alt="">&nbsp;🇧🇷 | 10 | 0.19% | 100% | 0% | 0% | 5 | 5 | 0 | 0 |
+| <img src="pics/Active.gif" width="14" height="14" alt="">&nbsp;🇭🇷 | 10 | 0.19% | 80% | 20% | 0% | 6 | 4 | 0 | 0 |
+| <img src="pics/Active.gif" width="14" height="14" alt="">&nbsp;🇲🇩 | 10 | 0.19% | 100% | 0% | 0% | 4 | 6 | 0 | 0 |
+| <img src="pics/Active.gif" width="14" height="14" alt="">&nbsp;🇩🇰 | 9 | 0.17% | 100% | 0% | 0% | 7 | 2 | 0 | 0 |
+| <img src="pics/Active.gif" width="14" height="14" alt="">&nbsp;🇵🇭 | 9 | 0.17% | 78% | 22% | 0% | 9 | 0 | 0 | 0 |
+| <img src="pics/Active.gif" width="14" height="14" alt="">&nbsp;🇷🇸 | 9 | 0.17% | 100% | 0% | 0% | 6 | 3 | 0 | 0 |
+| <img src="pics/Active.gif" width="14" height="14" alt="">&nbsp;🇦🇷 | 8 | 0.15% | 100% | 0% | 0% | 8 | 0 | 0 | 0 |
+| <img src="pics/Active.gif" width="14" height="14" alt="">&nbsp;🇧🇬 | 8 | 0.15% | 75% | 25% | 0% | 8 | 0 | 0 | 0 |
+| <img src="pics/Active.gif" width="14" height="14" alt="">&nbsp;🇨🇴 | 8 | 0.15% | 100% | 0% | 0% | 3 | 5 | 0 | 0 |
+| <img src="pics/Active.gif" width="14" height="14" alt="">&nbsp;🇪🇬 | 8 | 0.15% | 100% | 0% | 0% | 5 | 3 | 0 | 0 |
+| <img src="pics/Active.gif" width="14" height="14" alt="">&nbsp;🇮🇱 | 8 | 0.15% | 100% | 0% | 0% | 7 | 1 | 0 | 0 |
+| <img src="pics/Active.gif" width="14" height="14" alt="">&nbsp;🇱🇰 | 8 | 0.15% | 100% | 0% | 0% | 8 | 0 | 0 | 0 |
+| <img src="pics/Active.gif" width="14" height="14" alt="">&nbsp;🇳🇿 | 7 | 0.13% | 100% | 0% | 0% | 7 | 0 | 0 | 0 |
+| <img src="pics/Active.gif" width="14" height="14" alt="">&nbsp;🇸🇰 | 7 | 0.13% | 86% | 14% | 0% | 4 | 3 | 0 | 0 |
+| <img src="pics/Active.gif" width="14" height="14" alt="">&nbsp;🇺🇦 | 7 | 0.13% | 100% | 0% | 0% | 6 | 1 | 0 | 0 |
+| <img src="pics/Active.gif" width="14" height="14" alt="">&nbsp;🇨🇿 | 6 | 0.11% | 100% | 0% | 0% | 4 | 2 | 0 | 0 |
+| <img src="pics/Active.gif" width="14" height="14" alt="">&nbsp;🇭🇺 | 6 | 0.11% | 100% | 0% | 0% | 6 | 0 | 0 | 0 |
+| <img src="pics/Active.gif" width="14" height="14" alt="">&nbsp;🇮🇩 | 6 | 0.11% | 100% | 0% | 0% | 6 | 0 | 0 | 0 |
+| <img src="pics/Active.gif" width="14" height="14" alt="">&nbsp;🇿🇦 | 6 | 0.11% | 100% | 0% | 0% | 6 | 0 | 0 | 0 |
+| <img src="pics/Active.gif" width="14" height="14" alt="">&nbsp;🇰🇭 | 5 | 0.1% | 80% | 20% | 0% | 5 | 0 | 0 | 0 |
+| <img src="pics/Active.gif" width="14" height="14" alt="">&nbsp;🇳🇵 | 5 | 0.1% | 100% | 0% | 0% | 5 | 0 | 0 | 0 |
+| <img src="pics/Active.gif" width="14" height="14" alt="">&nbsp;🇵🇹 | 5 | 0.1% | 100% | 0% | 0% | 5 | 0 | 0 | 0 |
+| <img src="pics/Active.gif" width="14" height="14" alt="">&nbsp;🇦🇱 | 4 | 0.08% | 100% | 0% | 0% | 0 | 4 | 0 | 0 |
+| <img src="pics/Active.gif" width="14" height="14" alt="">&nbsp;🇨🇱 | 4 | 0.08% | 100% | 0% | 0% | 4 | 0 | 0 | 0 |
+| <img src="pics/Active.gif" width="14" height="14" alt="">&nbsp;🇦🇲 | 3 | 0.06% | 100% | 0% | 0% | 3 | 0 | 0 | 0 |
+| <img src="pics/Active.gif" width="14" height="14" alt="">&nbsp;🇧🇾 | 3 | 0.06% | 100% | 0% | 0% | 3 | 0 | 0 | 0 |
+| <img src="pics/Active.gif" width="14" height="14" alt="">&nbsp;🇳🇬 | 3 | 0.06% | 100% | 0% | 0% | 3 | 0 | 0 | 0 |
+| <img src="pics/Active.gif" width="14" height="14" alt="">&nbsp;🇦🇪 | 2 | 0.04% | 50% | 50% | 0% | 2 | 0 | 0 | 0 |
+| <img src="pics/Active.gif" width="14" height="14" alt="">&nbsp;🇲🇾 | 2 | 0.04% | 100% | 0% | 0% | 2 | 0 | 0 | 0 |
+| <img src="pics/Active.gif" width="14" height="14" alt="">&nbsp;🇵🇪 | 2 | 0.04% | 100% | 0% | 0% | 2 | 0 | 0 | 0 |
+| <img src="pics/Active.gif" width="14" height="14" alt="">&nbsp;🇹🇭 | 1 | 0.02% | 0% | 100% | 0% | 1 | 0 | 0 | 0 |
+| <img src="pics/Active.gif" width="14" height="14" alt="">&nbsp;🇽🇽 | 1 | 0.02% | 100% | 0% | 0% | 0 | 1 | 0 | 0 |
 
 | | Страна | MB/s | Адрес | Защита | Пинг с раннера (US) | Пинг с РФ | Файл |
 | --- | --- | ---: | --- | :---: | ---: | ---: | --- |
-| ⚡ Лучший | 🇺🇸 | 10.48 | 95.215.201.18:19999 | 🔒 | 970 мс | ??? | [BestServer.txt](https://raw.githubusercontent.com/XinZinVPN/XinZin-VPN/refs/heads/main/BestServer.txt) |
-| 💎 Редкий | 🇹🇲 | 0.85 | 212.60.154.9:19999 | 🔒 | 2030 мс | ??? | [Rarest.txt](https://raw.githubusercontent.com/XinZinVPN/XinZin-VPN/refs/heads/main/Rarest.txt) |
+| ⚡ Лучший | 🇺🇸 | 11.77 | 45.86.51.18:19999 | 🔒 | 200 мс | ??? | [BestServer.txt](https://raw.githubusercontent.com/XinZinVPN/XinZin-VPN/refs/heads/main/BestServer.txt) |
+| 💎 Редкий | 🇹🇲 | 1.23 | 212.60.154.18:19999 | 🔒 | 1100 мс | ??? | [Rarest.txt](https://raw.githubusercontent.com/XinZinVPN/XinZin-VPN/refs/heads/main/Rarest.txt) |
 
 **Подписки:**
 
 | Подписка | Ссылка | ⚡ | 💎 | 🌐 |
 | --- | --- | ---: | ---: | ---: |
-| Subzio | [Subzio/subzio](https://github.com/Subzio/subzio) | 17% | 0.98% | 28% |
-| NosokVPN | [aviamastersgh/vpn-free-russia](https://github.com/aviamastersgh/vpn-free-russia) | 11% | 1% | 25% |
-| FastNodes | [rtwo2/FastNodes](https://github.com/rtwo2/FastNodes) | 9% | 1% | 17% |
-| MyAppVPN | [indelingDanil/MyAppVPN-subs](https://github.com/indelingDanil/MyAppVPN-subs) | 4% | 0.87% | 12% |
-| AetrisVPN | [flaafix/AetrisVPN](https://github.com/flaafix/AetrisVPN) | 15% | 0.93% | 7% |
-| FlareFeed | [svinakraft-maker/FlareFeed](https://github.com/svinakraft-maker/FlareFeed) | 0% | 3% | 4% |
-| RJSXRD | [whoahaow/rjsxrd](https://github.com/whoahaow/rjsxrd) | 22% | 1% | 4% |
-| VlessForU | [https://t.me/Vlessforu](https://t.me/Vlessforu) | 2% | 0% | 2% |
-| IgareckVPN | [igareck/vpn-configs-for-russia](https://github.com/igareck/vpn-configs-for-russia) | 16% | 0% | 2% |
+| Subzio | [Subzio/subzio](https://github.com/Subzio/subzio) | 12% | 0.94% | 28% |
+| NosokVPN | [aviamastersgh/vpn-free-russia](https://github.com/aviamastersgh/vpn-free-russia) | 13% | 1% | 25% |
+| FastNodes | [rtwo2/FastNodes](https://github.com/rtwo2/FastNodes) | 7% | 1% | 16% |
+| MyAppVPN | [indelingDanil/MyAppVPN-subs](https://github.com/indelingDanil/MyAppVPN-subs) | 13% | 0.66% | 12% |
+| AetrisVPN | [flaafix/AetrisVPN](https://github.com/flaafix/AetrisVPN) | 27% | 0.6% | 6% |
+| RJSXRD | [whoahaow/rjsxrd](https://github.com/whoahaow/rjsxrd) | 52% | 2% | 4% |
+| FlareFeed | [svinakraft-maker/FlareFeed](https://github.com/svinakraft-maker/FlareFeed) | 0% | 2% | 4% |
+| IgareckVPN | [igareck/vpn-configs-for-russia](https://github.com/igareck/vpn-configs-for-russia) | 5% | 0% | 3% |
+| VlessForU | [https://t.me/Vlessforu](https://t.me/Vlessforu) | 0.82% | 0% | 2% |
+| Luxxuria | [luxxuria/harvester](https://github.com/luxxuria/harvester) | 0% | 0% | 0.06% |
 
 Больше всего времени заняли:
 
-1. URL Test: 7 минут (35%)
-2. Speed Test: 5 минут (29%)
-3. Определение страны: 3 минуты (17%)
-4. Проверка подмены трафика: 1 минута (8%)
-5. Поиск российских серверов: 1 минута (6%)
+1. URL Test: 7 минут (36%)
+2. Поиск российских серверов: 6 минут (29%)
+3. Speed Test: 5 минут (25%)
+4. Определение страны: 1 минута (5%)
+5. TCP Ping серверов: 22 с (2%)
 
-<sub>⚡ доля серверов качества 🌩️ и ⛈️; 💎 доля серверов в редких странах (уровни 4–6 приблизительной шкалы распространённости локаций у VPN-провайдеров; шкала оценочная, ориентир — обзор AIMultiple 2026); 🌐 доля подписки среди всех серверов. Защита: 🔒 шифрование TLS или Reality; 🔓 шифрования нет; ⚠️ сервер подменяет трафик. Лучший сервер выбирается по скорости загрузки, затем по пингу; редкий — по уровню редкости страны. Пинг с РФ измеряется только если проверки шли через российский сервер.</sub>
+<sub>⚡ доля серверов качества 🌩️ и ⛈️; 💎 доля серверов в редких странах (уровни 4–6 приблизительной шкалы распространённости локаций у VPN-провайдеров; шкала оценочная, ориентир — обзор AIMultiple 2026); 🌐 доля подписки среди всех серверов. Защита: 🔒 шифрование TLS или Reality; 🔓 шифрования нет; ⚠️ сервер подменяет трафик. Лучший сервер выбирается по скорости загрузки, затем по пингу; редкий — по уровню редкости страны. Пинг с РФ измеряется только если проверки шли через российский сервер. «Обновлено раз» считает только полные запуски начиная с 24.12.2026.</sub>
 
 <!-- /XINZIN_STATS_RU -->
 
@@ -305,107 +306,108 @@ The subscription is updated automatically every hour. One update cycle takes abo
 
 <!-- XINZIN_STATS_EN -->
 
-[![Updated](https://img.shields.io/badge/Updated-23%3A11_23.12.2026_MSK-blue)](https://github.com/XinZinVPN/XinZin-VPN/actions) ![Run time](https://img.shields.io/badge/Run_time-20_min-lightgrey) ![Servers](https://img.shields.io/badge/Servers-4774-brightgreen) ![Tested from Russia](https://img.shields.io/badge/Tested_from_Russia-no-red)
+[![Updated](https://img.shields.io/badge/Updated-02%3A23_24.12.2026_MSK-blue)](https://github.com/XinZinVPN/XinZin-VPN/actions) ![Run time](https://img.shields.io/badge/Run_time-22_min-lightgrey) ![Servers](https://img.shields.io/badge/Servers-5260-brightgreen) ![Tested from Russia](https://img.shields.io/badge/Tested_from_Russia-no-red) ![Last test from Russia](https://img.shields.io/badge/Last_test_from_Russia-Not_yet-lightgrey) ![Times updated](https://img.shields.io/badge/Times_updated-1-blueviolet)
 
 **Active servers:**
 
 | Country | Servers | 🌐 | 🔒 | 🔓 | ⚠️ | ☁️ | 🌧️ | 🌩️ | ⛈️ |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| 🌐 Total | 4774 | 100% | 93% | 7% | 0% | 2208 | 2026 | 431 | 109 |
-| <img src="pics/Active.webp" width="16" height="16" align="absmiddle" alt="">&nbsp;🇺🇸 | 1616 | 34% | 91% | 9% | 0% | 165 | 918 | 424 | 109 |
-| <img src="pics/Active.webp" width="16" height="16" align="absmiddle" alt="">&nbsp;🇩🇪 | 630 | 13% | 90% | 10% | 0% | 414 | 216 | 0 | 0 |
-| <img src="pics/Active.webp" width="16" height="16" align="absmiddle" alt="">&nbsp;🇳🇱 | 387 | 8% | 97% | 3% | 0% | 161 | 226 | 0 | 0 |
-| <img src="pics/Active.webp" width="16" height="16" align="absmiddle" alt="">&nbsp;🇫🇷 | 308 | 6% | 96% | 4% | 0% | 221 | 87 | 0 | 0 |
-| <img src="pics/Active.webp" width="16" height="16" align="absmiddle" alt="">&nbsp;🇨🇭 | 174 | 4% | 95% | 5% | 0% | 129 | 45 | 0 | 0 |
-| <img src="pics/Active.webp" width="16" height="16" align="absmiddle" alt="">&nbsp;🇧🇪 | 168 | 4% | 96% | 4% | 0% | 94 | 74 | 0 | 0 |
-| <img src="pics/Active.webp" width="16" height="16" align="absmiddle" alt="">&nbsp;🇨🇦 | 165 | 3% | 91% | 9% | 0% | 23 | 142 | 0 | 0 |
-| <img src="pics/Active.webp" width="16" height="16" align="absmiddle" alt="">&nbsp;🇬🇧 | 146 | 3% | 92% | 8% | 0% | 59 | 87 | 0 | 0 |
-| <img src="pics/Active.webp" width="16" height="16" align="absmiddle" alt="">&nbsp;🇸🇪 | 142 | 3% | 96% | 4% | 0% | 114 | 28 | 0 | 0 |
-| <img src="pics/Active.webp" width="16" height="16" align="absmiddle" alt="">&nbsp;🇮🇹 | 137 | 3% | 91% | 9% | 0% | 97 | 40 | 0 | 0 |
-| <img src="pics/Active.webp" width="16" height="16" align="absmiddle" alt="">&nbsp;🇸🇬 | 111 | 2% | 90% | 10% | 0% | 108 | 3 | 0 | 0 |
-| <img src="pics/Active.webp" width="16" height="16" align="absmiddle" alt="">&nbsp;🇪🇸 | 98 | 2% | 95% | 5% | 0% | 85 | 13 | 0 | 0 |
-| <img src="pics/Active.webp" width="16" height="16" align="absmiddle" alt="">&nbsp;🇵🇱 | 72 | 2% | 100% | 0% | 0% | 66 | 6 | 0 | 0 |
-| <img src="pics/Active.webp" width="16" height="16" align="absmiddle" alt="">&nbsp;🇯🇵 | 47 | 0.98% | 94% | 6% | 0% | 43 | 4 | 0 | 0 |
-| <img src="pics/Active.webp" width="16" height="16" align="absmiddle" alt="">&nbsp;🇦🇹 | 45 | 0.94% | 96% | 4% | 0% | 35 | 10 | 0 | 0 |
-| <img src="pics/Active.webp" width="16" height="16" align="absmiddle" alt="">&nbsp;🇫🇮 | 41 | 0.86% | 100% | 0% | 0% | 40 | 1 | 0 | 0 |
-| <img src="pics/Active.webp" width="16" height="16" align="absmiddle" alt="">&nbsp;🇳🇴 | 26 | 0.54% | 100% | 0% | 0% | 16 | 10 | 0 | 0 |
-| <img src="pics/Active.webp" width="16" height="16" align="absmiddle" alt="">&nbsp;🇦🇺 | 23 | 0.48% | 87% | 13% | 0% | 22 | 1 | 0 | 0 |
-| <img src="pics/Active.webp" width="16" height="16" align="absmiddle" alt="">&nbsp;🇪🇪 | 23 | 0.48% | 96% | 4% | 0% | 16 | 7 | 0 | 0 |
-| <img src="pics/Active.webp" width="16" height="16" align="absmiddle" alt="">&nbsp;🇲🇽 | 20 | 0.42% | 75% | 25% | 0% | 1 | 12 | 7 | 0 |
-| <img src="pics/Active.webp" width="16" height="16" align="absmiddle" alt="">&nbsp;🇹🇷 | 19 | 0.4% | 100% | 0% | 0% | 17 | 2 | 0 | 0 |
-| <img src="pics/Active.webp" width="16" height="16" align="absmiddle" alt="">&nbsp;🇮🇪 | 18 | 0.38% | 94% | 6% | 0% | 7 | 11 | 0 | 0 |
-| <img src="pics/Active.webp" width="16" height="16" align="absmiddle" alt="">&nbsp;🇰🇷 | 18 | 0.38% | 89% | 11% | 0% | 18 | 0 | 0 | 0 |
-| <img src="pics/Active.webp" width="16" height="16" align="absmiddle" alt="">&nbsp;🇹🇲 | 17 | 0.36% | 100% | 0% | 0% | 8 | 9 | 0 | 0 |
-| <img src="pics/Active.webp" width="16" height="16" align="absmiddle" alt="">&nbsp;🇭🇰 | 15 | 0.31% | 93% | 7% | 0% | 15 | 0 | 0 | 0 |
-| <img src="pics/Active.webp" width="16" height="16" align="absmiddle" alt="">&nbsp;🇱🇹 | 15 | 0.31% | 100% | 0% | 0% | 11 | 4 | 0 | 0 |
-| <img src="pics/Active.webp" width="16" height="16" align="absmiddle" alt="">&nbsp;🇱🇺 | 15 | 0.31% | 93% | 7% | 0% | 5 | 10 | 0 | 0 |
-| <img src="pics/Active.webp" width="16" height="16" align="absmiddle" alt="">&nbsp;🇮🇳 | 14 | 0.29% | 93% | 7% | 0% | 14 | 0 | 0 | 0 |
-| <img src="pics/Active.webp" width="16" height="16" align="absmiddle" alt="">&nbsp;🇹🇯 | 14 | 0.29% | 93% | 7% | 0% | 7 | 7 | 0 | 0 |
-| <img src="pics/Active.webp" width="16" height="16" align="absmiddle" alt="">&nbsp;🇮🇸 | 13 | 0.27% | 92% | 8% | 0% | 5 | 8 | 0 | 0 |
-| <img src="pics/Active.webp" width="16" height="16" align="absmiddle" alt="">&nbsp;🇷🇴 | 13 | 0.27% | 100% | 0% | 0% | 13 | 0 | 0 | 0 |
-| <img src="pics/Active.webp" width="16" height="16" align="absmiddle" alt="">&nbsp;🇱🇻 | 12 | 0.25% | 100% | 0% | 0% | 5 | 7 | 0 | 0 |
-| <img src="pics/Active.webp" width="16" height="16" align="absmiddle" alt="">&nbsp;🇩🇰 | 11 | 0.23% | 100% | 0% | 0% | 9 | 2 | 0 | 0 |
-| <img src="pics/Active.webp" width="16" height="16" align="absmiddle" alt="">&nbsp;🇬🇷 | 11 | 0.23% | 100% | 0% | 0% | 11 | 0 | 0 | 0 |
-| <img src="pics/Active.webp" width="16" height="16" align="absmiddle" alt="">&nbsp;🇽🇽 | 11 | 0.23% | 100% | 0% | 0% | 7 | 4 | 0 | 0 |
-| <img src="pics/Active.webp" width="16" height="16" align="absmiddle" alt="">&nbsp;🇭🇷 | 10 | 0.21% | 80% | 20% | 0% | 6 | 4 | 0 | 0 |
-| <img src="pics/Active.webp" width="16" height="16" align="absmiddle" alt="">&nbsp;🇲🇩 | 10 | 0.21% | 100% | 0% | 0% | 2 | 8 | 0 | 0 |
-| <img src="pics/Active.webp" width="16" height="16" align="absmiddle" alt="">&nbsp;🇷🇸 | 10 | 0.21% | 100% | 0% | 0% | 6 | 4 | 0 | 0 |
-| <img src="pics/Active.webp" width="16" height="16" align="absmiddle" alt="">&nbsp;🇧🇷 | 9 | 0.19% | 100% | 0% | 0% | 7 | 2 | 0 | 0 |
-| <img src="pics/Active.webp" width="16" height="16" align="absmiddle" alt="">&nbsp;🇪🇬 | 9 | 0.19% | 100% | 0% | 0% | 5 | 4 | 0 | 0 |
-| <img src="pics/Active.webp" width="16" height="16" align="absmiddle" alt="">&nbsp;🇵🇭 | 9 | 0.19% | 78% | 22% | 0% | 8 | 1 | 0 | 0 |
-| <img src="pics/Active.webp" width="16" height="16" align="absmiddle" alt="">&nbsp;🇵🇹 | 9 | 0.19% | 89% | 11% | 0% | 9 | 0 | 0 | 0 |
-| <img src="pics/Active.webp" width="16" height="16" align="absmiddle" alt="">&nbsp;🇸🇰 | 9 | 0.19% | 89% | 11% | 0% | 9 | 0 | 0 | 0 |
-| <img src="pics/Active.webp" width="16" height="16" align="absmiddle" alt="">&nbsp;🇧🇬 | 8 | 0.17% | 75% | 25% | 0% | 8 | 0 | 0 | 0 |
-| <img src="pics/Active.webp" width="16" height="16" align="absmiddle" alt="">&nbsp;🇮🇱 | 8 | 0.17% | 100% | 0% | 0% | 8 | 0 | 0 | 0 |
-| <img src="pics/Active.webp" width="16" height="16" align="absmiddle" alt="">&nbsp;🇱🇰 | 8 | 0.17% | 100% | 0% | 0% | 8 | 0 | 0 | 0 |
-| <img src="pics/Active.webp" width="16" height="16" align="absmiddle" alt="">&nbsp;🇦🇷 | 7 | 0.15% | 100% | 0% | 0% | 7 | 0 | 0 | 0 |
-| <img src="pics/Active.webp" width="16" height="16" align="absmiddle" alt="">&nbsp;🇨🇴 | 7 | 0.15% | 100% | 0% | 0% | 2 | 5 | 0 | 0 |
-| <img src="pics/Active.webp" width="16" height="16" align="absmiddle" alt="">&nbsp;🇳🇿 | 7 | 0.15% | 100% | 0% | 0% | 7 | 0 | 0 | 0 |
-| <img src="pics/Active.webp" width="16" height="16" align="absmiddle" alt="">&nbsp;🇺🇦 | 7 | 0.15% | 100% | 0% | 0% | 6 | 1 | 0 | 0 |
-| <img src="pics/Active.webp" width="16" height="16" align="absmiddle" alt="">&nbsp;🇭🇺 | 6 | 0.13% | 100% | 0% | 0% | 6 | 0 | 0 | 0 |
-| <img src="pics/Active.webp" width="16" height="16" align="absmiddle" alt="">&nbsp;🇨🇿 | 5 | 0.1% | 100% | 0% | 0% | 4 | 1 | 0 | 0 |
-| <img src="pics/Active.webp" width="16" height="16" align="absmiddle" alt="">&nbsp;🇮🇩 | 5 | 0.1% | 100% | 0% | 0% | 4 | 1 | 0 | 0 |
-| <img src="pics/Active.webp" width="16" height="16" align="absmiddle" alt="">&nbsp;🇰🇭 | 5 | 0.1% | 80% | 20% | 0% | 5 | 0 | 0 | 0 |
-| <img src="pics/Active.webp" width="16" height="16" align="absmiddle" alt="">&nbsp;🇳🇵 | 5 | 0.1% | 100% | 0% | 0% | 5 | 0 | 0 | 0 |
-| <img src="pics/Active.webp" width="16" height="16" align="absmiddle" alt="">&nbsp;🇿🇦 | 5 | 0.1% | 100% | 0% | 0% | 5 | 0 | 0 | 0 |
-| <img src="pics/Active.webp" width="16" height="16" align="absmiddle" alt="">&nbsp;🇦🇱 | 4 | 0.08% | 100% | 0% | 0% | 4 | 0 | 0 | 0 |
-| <img src="pics/Active.webp" width="16" height="16" align="absmiddle" alt="">&nbsp;🇨🇱 | 4 | 0.08% | 100% | 0% | 0% | 4 | 0 | 0 | 0 |
-| <img src="pics/Active.webp" width="16" height="16" align="absmiddle" alt="">&nbsp;🇳🇬 | 3 | 0.06% | 100% | 0% | 0% | 3 | 0 | 0 | 0 |
-| <img src="pics/Active.webp" width="16" height="16" align="absmiddle" alt="">&nbsp;🇦🇲 | 2 | 0.04% | 100% | 0% | 0% | 2 | 0 | 0 | 0 |
-| <img src="pics/Active.webp" width="16" height="16" align="absmiddle" alt="">&nbsp;🇧🇾 | 2 | 0.04% | 100% | 0% | 0% | 2 | 0 | 0 | 0 |
-| <img src="pics/Active.webp" width="16" height="16" align="absmiddle" alt="">&nbsp;🇲🇾 | 2 | 0.04% | 100% | 0% | 0% | 2 | 0 | 0 | 0 |
-| <img src="pics/Active.webp" width="16" height="16" align="absmiddle" alt="">&nbsp;🇵🇪 | 2 | 0.04% | 100% | 0% | 0% | 2 | 0 | 0 | 0 |
-| <img src="pics/Active.webp" width="16" height="16" align="absmiddle" alt="">&nbsp;🇦🇪 | 1 | 0.02% | 100% | 0% | 0% | 0 | 1 | 0 | 0 |
-| <img src="pics/Active.webp" width="16" height="16" align="absmiddle" alt="">&nbsp;🇹🇭 | 1 | 0.02% | 0% | 100% | 0% | 1 | 0 | 0 | 0 |
+| 🌐 Total | 5260 | 100% | 92% | 8% | 0% | 2215 | 2346 | 620 | 79 |
+| <img src="pics/Active.gif" width="14" height="14" alt="">&nbsp;🇺🇸 | 1834 | 35% | 89% | 11% | 0% | 273 | 937 | 547 | 77 |
+| <img src="pics/Active.gif" width="14" height="14" alt="">&nbsp;🇩🇪 | 700 | 13% | 90% | 10% | 0% | 387 | 313 | 0 | 0 |
+| <img src="pics/Active.gif" width="14" height="14" alt="">&nbsp;🇳🇱 | 466 | 9% | 97% | 3% | 0% | 224 | 242 | 0 | 0 |
+| <img src="pics/Active.gif" width="14" height="14" alt="">&nbsp;🇫🇷 | 331 | 6% | 95% | 5% | 0% | 128 | 203 | 0 | 0 |
+| <img src="pics/Active.gif" width="14" height="14" alt="">&nbsp;🇨🇭 | 181 | 3% | 95% | 5% | 0% | 86 | 95 | 0 | 0 |
+| <img src="pics/Active.gif" width="14" height="14" alt="">&nbsp;🇧🇪 | 168 | 3% | 95% | 5% | 0% | 92 | 76 | 0 | 0 |
+| <img src="pics/Active.gif" width="14" height="14" alt="">&nbsp;🇬🇧 | 168 | 3% | 92% | 8% | 0% | 78 | 90 | 0 | 0 |
+| <img src="pics/Active.gif" width="14" height="14" alt="">&nbsp;🇨🇦 | 150 | 3% | 91% | 9% | 0% | 14 | 68 | 66 | 2 |
+| <img src="pics/Active.gif" width="14" height="14" alt="">&nbsp;🇮🇹 | 142 | 3% | 89% | 11% | 0% | 75 | 67 | 0 | 0 |
+| <img src="pics/Active.gif" width="14" height="14" alt="">&nbsp;🇸🇪 | 135 | 3% | 96% | 4% | 0% | 95 | 40 | 0 | 0 |
+| <img src="pics/Active.gif" width="14" height="14" alt="">&nbsp;🇸🇬 | 113 | 2% | 89% | 11% | 0% | 113 | 0 | 0 | 0 |
+| <img src="pics/Active.gif" width="14" height="14" alt="">&nbsp;🇪🇸 | 96 | 2% | 95% | 5% | 0% | 65 | 31 | 0 | 0 |
+| <img src="pics/Active.gif" width="14" height="14" alt="">&nbsp;🇯🇵 | 95 | 2% | 97% | 3% | 0% | 92 | 3 | 0 | 0 |
+| <img src="pics/Active.gif" width="14" height="14" alt="">&nbsp;🇵🇱 | 92 | 2% | 100% | 0% | 0% | 70 | 22 | 0 | 0 |
+| <img src="pics/Active.gif" width="14" height="14" alt="">&nbsp;🇫🇮 | 53 | 1% | 100% | 0% | 0% | 41 | 12 | 0 | 0 |
+| <img src="pics/Active.gif" width="14" height="14" alt="">&nbsp;🇦🇹 | 45 | 0.86% | 96% | 4% | 0% | 27 | 18 | 0 | 0 |
+| <img src="pics/Active.gif" width="14" height="14" alt="">&nbsp;🇳🇴 | 27 | 0.51% | 100% | 0% | 0% | 21 | 6 | 0 | 0 |
+| <img src="pics/Active.gif" width="14" height="14" alt="">&nbsp;🇦🇺 | 25 | 0.48% | 88% | 12% | 0% | 25 | 0 | 0 | 0 |
+| <img src="pics/Active.gif" width="14" height="14" alt="">&nbsp;🇱🇹 | 22 | 0.42% | 100% | 0% | 0% | 18 | 4 | 0 | 0 |
+| <img src="pics/Active.gif" width="14" height="14" alt="">&nbsp;🇲🇽 | 22 | 0.42% | 82% | 18% | 0% | 2 | 13 | 7 | 0 |
+| <img src="pics/Active.gif" width="14" height="14" alt="">&nbsp;🇪🇪 | 21 | 0.4% | 95% | 5% | 0% | 12 | 9 | 0 | 0 |
+| <img src="pics/Active.gif" width="14" height="14" alt="">&nbsp;🇰🇷 | 21 | 0.4% | 90% | 10% | 0% | 21 | 0 | 0 | 0 |
+| <img src="pics/Active.gif" width="14" height="14" alt="">&nbsp;🇹🇷 | 21 | 0.4% | 95% | 5% | 0% | 14 | 7 | 0 | 0 |
+| <img src="pics/Active.gif" width="14" height="14" alt="">&nbsp;🇭🇰 | 18 | 0.34% | 83% | 17% | 0% | 18 | 0 | 0 | 0 |
+| <img src="pics/Active.gif" width="14" height="14" alt="">&nbsp;🇮🇳 | 17 | 0.32% | 94% | 6% | 0% | 17 | 0 | 0 | 0 |
+| <img src="pics/Active.gif" width="14" height="14" alt="">&nbsp;🇹🇲 | 16 | 0.3% | 100% | 0% | 0% | 7 | 9 | 0 | 0 |
+| <img src="pics/Active.gif" width="14" height="14" alt="">&nbsp;🇮🇪 | 15 | 0.29% | 93% | 7% | 0% | 11 | 4 | 0 | 0 |
+| <img src="pics/Active.gif" width="14" height="14" alt="">&nbsp;🇱🇺 | 14 | 0.27% | 93% | 7% | 0% | 8 | 6 | 0 | 0 |
+| <img src="pics/Active.gif" width="14" height="14" alt="">&nbsp;🇱🇻 | 14 | 0.27% | 100% | 0% | 0% | 9 | 5 | 0 | 0 |
+| <img src="pics/Active.gif" width="14" height="14" alt="">&nbsp;🇮🇸 | 13 | 0.25% | 92% | 8% | 0% | 3 | 10 | 0 | 0 |
+| <img src="pics/Active.gif" width="14" height="14" alt="">&nbsp;🇷🇴 | 12 | 0.23% | 100% | 0% | 0% | 4 | 8 | 0 | 0 |
+| <img src="pics/Active.gif" width="14" height="14" alt="">&nbsp;🇹🇯 | 12 | 0.23% | 92% | 8% | 0% | 4 | 8 | 0 | 0 |
+| <img src="pics/Active.gif" width="14" height="14" alt="">&nbsp;🇬🇷 | 11 | 0.21% | 100% | 0% | 0% | 11 | 0 | 0 | 0 |
+| <img src="pics/Active.gif" width="14" height="14" alt="">&nbsp;🇧🇷 | 10 | 0.19% | 100% | 0% | 0% | 5 | 5 | 0 | 0 |
+| <img src="pics/Active.gif" width="14" height="14" alt="">&nbsp;🇭🇷 | 10 | 0.19% | 80% | 20% | 0% | 6 | 4 | 0 | 0 |
+| <img src="pics/Active.gif" width="14" height="14" alt="">&nbsp;🇲🇩 | 10 | 0.19% | 100% | 0% | 0% | 4 | 6 | 0 | 0 |
+| <img src="pics/Active.gif" width="14" height="14" alt="">&nbsp;🇩🇰 | 9 | 0.17% | 100% | 0% | 0% | 7 | 2 | 0 | 0 |
+| <img src="pics/Active.gif" width="14" height="14" alt="">&nbsp;🇵🇭 | 9 | 0.17% | 78% | 22% | 0% | 9 | 0 | 0 | 0 |
+| <img src="pics/Active.gif" width="14" height="14" alt="">&nbsp;🇷🇸 | 9 | 0.17% | 100% | 0% | 0% | 6 | 3 | 0 | 0 |
+| <img src="pics/Active.gif" width="14" height="14" alt="">&nbsp;🇦🇷 | 8 | 0.15% | 100% | 0% | 0% | 8 | 0 | 0 | 0 |
+| <img src="pics/Active.gif" width="14" height="14" alt="">&nbsp;🇧🇬 | 8 | 0.15% | 75% | 25% | 0% | 8 | 0 | 0 | 0 |
+| <img src="pics/Active.gif" width="14" height="14" alt="">&nbsp;🇨🇴 | 8 | 0.15% | 100% | 0% | 0% | 3 | 5 | 0 | 0 |
+| <img src="pics/Active.gif" width="14" height="14" alt="">&nbsp;🇪🇬 | 8 | 0.15% | 100% | 0% | 0% | 5 | 3 | 0 | 0 |
+| <img src="pics/Active.gif" width="14" height="14" alt="">&nbsp;🇮🇱 | 8 | 0.15% | 100% | 0% | 0% | 7 | 1 | 0 | 0 |
+| <img src="pics/Active.gif" width="14" height="14" alt="">&nbsp;🇱🇰 | 8 | 0.15% | 100% | 0% | 0% | 8 | 0 | 0 | 0 |
+| <img src="pics/Active.gif" width="14" height="14" alt="">&nbsp;🇳🇿 | 7 | 0.13% | 100% | 0% | 0% | 7 | 0 | 0 | 0 |
+| <img src="pics/Active.gif" width="14" height="14" alt="">&nbsp;🇸🇰 | 7 | 0.13% | 86% | 14% | 0% | 4 | 3 | 0 | 0 |
+| <img src="pics/Active.gif" width="14" height="14" alt="">&nbsp;🇺🇦 | 7 | 0.13% | 100% | 0% | 0% | 6 | 1 | 0 | 0 |
+| <img src="pics/Active.gif" width="14" height="14" alt="">&nbsp;🇨🇿 | 6 | 0.11% | 100% | 0% | 0% | 4 | 2 | 0 | 0 |
+| <img src="pics/Active.gif" width="14" height="14" alt="">&nbsp;🇭🇺 | 6 | 0.11% | 100% | 0% | 0% | 6 | 0 | 0 | 0 |
+| <img src="pics/Active.gif" width="14" height="14" alt="">&nbsp;🇮🇩 | 6 | 0.11% | 100% | 0% | 0% | 6 | 0 | 0 | 0 |
+| <img src="pics/Active.gif" width="14" height="14" alt="">&nbsp;🇿🇦 | 6 | 0.11% | 100% | 0% | 0% | 6 | 0 | 0 | 0 |
+| <img src="pics/Active.gif" width="14" height="14" alt="">&nbsp;🇰🇭 | 5 | 0.1% | 80% | 20% | 0% | 5 | 0 | 0 | 0 |
+| <img src="pics/Active.gif" width="14" height="14" alt="">&nbsp;🇳🇵 | 5 | 0.1% | 100% | 0% | 0% | 5 | 0 | 0 | 0 |
+| <img src="pics/Active.gif" width="14" height="14" alt="">&nbsp;🇵🇹 | 5 | 0.1% | 100% | 0% | 0% | 5 | 0 | 0 | 0 |
+| <img src="pics/Active.gif" width="14" height="14" alt="">&nbsp;🇦🇱 | 4 | 0.08% | 100% | 0% | 0% | 0 | 4 | 0 | 0 |
+| <img src="pics/Active.gif" width="14" height="14" alt="">&nbsp;🇨🇱 | 4 | 0.08% | 100% | 0% | 0% | 4 | 0 | 0 | 0 |
+| <img src="pics/Active.gif" width="14" height="14" alt="">&nbsp;🇦🇲 | 3 | 0.06% | 100% | 0% | 0% | 3 | 0 | 0 | 0 |
+| <img src="pics/Active.gif" width="14" height="14" alt="">&nbsp;🇧🇾 | 3 | 0.06% | 100% | 0% | 0% | 3 | 0 | 0 | 0 |
+| <img src="pics/Active.gif" width="14" height="14" alt="">&nbsp;🇳🇬 | 3 | 0.06% | 100% | 0% | 0% | 3 | 0 | 0 | 0 |
+| <img src="pics/Active.gif" width="14" height="14" alt="">&nbsp;🇦🇪 | 2 | 0.04% | 50% | 50% | 0% | 2 | 0 | 0 | 0 |
+| <img src="pics/Active.gif" width="14" height="14" alt="">&nbsp;🇲🇾 | 2 | 0.04% | 100% | 0% | 0% | 2 | 0 | 0 | 0 |
+| <img src="pics/Active.gif" width="14" height="14" alt="">&nbsp;🇵🇪 | 2 | 0.04% | 100% | 0% | 0% | 2 | 0 | 0 | 0 |
+| <img src="pics/Active.gif" width="14" height="14" alt="">&nbsp;🇹🇭 | 1 | 0.02% | 0% | 100% | 0% | 1 | 0 | 0 | 0 |
+| <img src="pics/Active.gif" width="14" height="14" alt="">&nbsp;🇽🇽 | 1 | 0.02% | 100% | 0% | 0% | 0 | 1 | 0 | 0 |
 
 | | Country | MB/s | Address | Security | Ping from the runner (US) | Ping from Russia | File |
 | --- | --- | ---: | --- | :---: | ---: | ---: | --- |
-| ⚡ Best | 🇺🇸 | 10.48 | 95.215.201.18:19999 | 🔒 | 970 ms | ??? | [BestServer.txt](https://raw.githubusercontent.com/XinZinVPN/XinZin-VPN/refs/heads/main/BestServer.txt) |
-| 💎 Rarest | 🇹🇲 | 0.85 | 212.60.154.9:19999 | 🔒 | 2030 ms | ??? | [Rarest.txt](https://raw.githubusercontent.com/XinZinVPN/XinZin-VPN/refs/heads/main/Rarest.txt) |
+| ⚡ Best | 🇺🇸 | 11.77 | 45.86.51.18:19999 | 🔒 | 200 ms | ??? | [BestServer.txt](https://raw.githubusercontent.com/XinZinVPN/XinZin-VPN/refs/heads/main/BestServer.txt) |
+| 💎 Rarest | 🇹🇲 | 1.23 | 212.60.154.18:19999 | 🔒 | 1100 ms | ??? | [Rarest.txt](https://raw.githubusercontent.com/XinZinVPN/XinZin-VPN/refs/heads/main/Rarest.txt) |
 
 **Subscriptions:**
 
 | Subscription | Link | ⚡ | 💎 | 🌐 |
 | --- | --- | ---: | ---: | ---: |
-| Subzio | [Subzio/subzio](https://github.com/Subzio/subzio) | 17% | 0.98% | 28% |
-| NosokVPN | [aviamastersgh/vpn-free-russia](https://github.com/aviamastersgh/vpn-free-russia) | 11% | 1% | 25% |
-| FastNodes | [rtwo2/FastNodes](https://github.com/rtwo2/FastNodes) | 9% | 1% | 17% |
-| MyAppVPN | [indelingDanil/MyAppVPN-subs](https://github.com/indelingDanil/MyAppVPN-subs) | 4% | 0.87% | 12% |
-| AetrisVPN | [flaafix/AetrisVPN](https://github.com/flaafix/AetrisVPN) | 15% | 0.93% | 7% |
-| FlareFeed | [svinakraft-maker/FlareFeed](https://github.com/svinakraft-maker/FlareFeed) | 0% | 3% | 4% |
-| RJSXRD | [whoahaow/rjsxrd](https://github.com/whoahaow/rjsxrd) | 22% | 1% | 4% |
-| VlessForU | [https://t.me/Vlessforu](https://t.me/Vlessforu) | 2% | 0% | 2% |
-| IgareckVPN | [igareck/vpn-configs-for-russia](https://github.com/igareck/vpn-configs-for-russia) | 16% | 0% | 2% |
+| Subzio | [Subzio/subzio](https://github.com/Subzio/subzio) | 12% | 0.94% | 28% |
+| NosokVPN | [aviamastersgh/vpn-free-russia](https://github.com/aviamastersgh/vpn-free-russia) | 13% | 1% | 25% |
+| FastNodes | [rtwo2/FastNodes](https://github.com/rtwo2/FastNodes) | 7% | 1% | 16% |
+| MyAppVPN | [indelingDanil/MyAppVPN-subs](https://github.com/indelingDanil/MyAppVPN-subs) | 13% | 0.66% | 12% |
+| AetrisVPN | [flaafix/AetrisVPN](https://github.com/flaafix/AetrisVPN) | 27% | 0.6% | 6% |
+| RJSXRD | [whoahaow/rjsxrd](https://github.com/whoahaow/rjsxrd) | 52% | 2% | 4% |
+| FlareFeed | [svinakraft-maker/FlareFeed](https://github.com/svinakraft-maker/FlareFeed) | 0% | 2% | 4% |
+| IgareckVPN | [igareck/vpn-configs-for-russia](https://github.com/igareck/vpn-configs-for-russia) | 5% | 0% | 3% |
+| VlessForU | [https://t.me/Vlessforu](https://t.me/Vlessforu) | 0.82% | 0% | 2% |
+| Luxxuria | [luxxuria/harvester](https://github.com/luxxuria/harvester) | 0% | 0% | 0.06% |
 
 The most time was spent on:
 
-1. URL Test: 7 min (35%)
-2. Speed Test: 5 min (29%)
-3. Country detection: 3 min (17%)
-4. Traffic tampering check: 1 min (8%)
-5. Finding Russian servers: 1 min (6%)
+1. URL Test: 7 min (36%)
+2. Finding Russian servers: 6 min (29%)
+3. Speed Test: 5 min (25%)
+4. Country detection: 1 min (5%)
+5. TCP Ping of servers: 22 s (2%)
 
-<sub>⚡ share of servers with quality 🌩️ and ⛈️; 💎 share of servers in rare countries (levels 4–6 of an approximate scale of how widespread locations are among VPN providers; the scale is an estimate, with the AIMultiple 2026 review as a reference); 🌐 share of the subscription among all servers. Security: 🔒 TLS or Reality encryption; 🔓 no encryption; ⚠️ the server tampers with traffic. The best server is chosen by download speed, then by ping; the rarest by how rare its country is. Ping from Russia is measured only when the checks went through a Russian server.</sub>
+<sub>⚡ share of servers with quality 🌩️ and ⛈️; 💎 share of servers in rare countries (levels 4–6 of an approximate scale of how widespread locations are among VPN providers; the scale is an estimate, with the AIMultiple 2026 review as a reference); 🌐 share of the subscription among all servers. Security: 🔒 TLS or Reality encryption; 🔓 no encryption; ⚠️ the server tampers with traffic. The best server is chosen by download speed, then by ping; the rarest by how rare its country is. Ping from Russia is measured only when the checks went through a Russian server. "Times updated" counts only complete runs, starting from 24.12.2026.</sub>
 
 <!-- /XINZIN_STATS_EN -->
 
@@ -583,107 +585,108 @@ This code was written by an AI because I don't know Python and am generally not 
 
 <!-- XINZIN_STATS_FA -->
 
-[![به‌روزرسانی](https://img.shields.io/badge/%D8%A8%D9%87%E2%80%8C%D8%B1%D9%88%D8%B2%D8%B1%D8%B3%D8%A7%D9%86%DB%8C-23%3A11_23.12.2026_MSK-blue)](https://github.com/XinZinVPN/XinZin-VPN/actions) ![مدت اجرا](https://img.shields.io/badge/%D9%85%D8%AF%D8%AA_%D8%A7%D8%AC%D8%B1%D8%A7-20_%D8%AF%D9%82%DB%8C%D9%82%D9%87-lightgrey) ![سرور](https://img.shields.io/badge/%D8%B3%D8%B1%D9%88%D8%B1-4774-brightgreen) ![آزمایش از روسیه](https://img.shields.io/badge/%D8%A2%D8%B2%D9%85%D8%A7%DB%8C%D8%B4_%D8%A7%D8%B2_%D8%B1%D9%88%D8%B3%DB%8C%D9%87-%D8%A7%D9%86%D8%AC%D8%A7%D9%85_%D9%86%D8%B4%D8%AF-red)
+[![به‌روزرسانی](https://img.shields.io/badge/%D8%A8%D9%87%E2%80%8C%D8%B1%D9%88%D8%B2%D8%B1%D8%B3%D8%A7%D9%86%DB%8C-02%3A23_24.12.2026_MSK-blue)](https://github.com/XinZinVPN/XinZin-VPN/actions) ![مدت اجرا](https://img.shields.io/badge/%D9%85%D8%AF%D8%AA_%D8%A7%D8%AC%D8%B1%D8%A7-22_%D8%AF%D9%82%DB%8C%D9%82%D9%87-lightgrey) ![سرور](https://img.shields.io/badge/%D8%B3%D8%B1%D9%88%D8%B1-5260-brightgreen) ![آزمایش از روسیه](https://img.shields.io/badge/%D8%A2%D8%B2%D9%85%D8%A7%DB%8C%D8%B4_%D8%A7%D8%B2_%D8%B1%D9%88%D8%B3%DB%8C%D9%87-%D8%A7%D9%86%D8%AC%D8%A7%D9%85_%D9%86%D8%B4%D8%AF-red) ![آخرین آزمایش از روسیه](https://img.shields.io/badge/%D8%A2%D8%AE%D8%B1%DB%8C%D9%86_%D8%A2%D8%B2%D9%85%D8%A7%DB%8C%D8%B4_%D8%A7%D8%B2_%D8%B1%D9%88%D8%B3%DB%8C%D9%87-%D9%87%D9%86%D9%88%D8%B2_%D8%A7%D9%86%D8%AC%D8%A7%D9%85_%D9%86%D8%B4%D8%AF%D9%87-lightgrey) ![دفعات به‌روزرسانی](https://img.shields.io/badge/%D8%AF%D9%81%D8%B9%D8%A7%D8%AA_%D8%A8%D9%87%E2%80%8C%D8%B1%D9%88%D8%B2%D8%B1%D8%B3%D8%A7%D9%86%DB%8C-1-blueviolet)
 
 **سرورهای فعال:**
 
 | کشور | سرور | 🌐 | 🔒 | 🔓 | ⚠️ | ☁️ | 🌧️ | 🌩️ | ⛈️ |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| 🌐 مجموع | 4774 | 100% | 93% | 7% | 0% | 2208 | 2026 | 431 | 109 |
-| <img src="pics/Active.webp" width="16" height="16" align="absmiddle" alt="">&nbsp;🇺🇸 | 1616 | 34% | 91% | 9% | 0% | 165 | 918 | 424 | 109 |
-| <img src="pics/Active.webp" width="16" height="16" align="absmiddle" alt="">&nbsp;🇩🇪 | 630 | 13% | 90% | 10% | 0% | 414 | 216 | 0 | 0 |
-| <img src="pics/Active.webp" width="16" height="16" align="absmiddle" alt="">&nbsp;🇳🇱 | 387 | 8% | 97% | 3% | 0% | 161 | 226 | 0 | 0 |
-| <img src="pics/Active.webp" width="16" height="16" align="absmiddle" alt="">&nbsp;🇫🇷 | 308 | 6% | 96% | 4% | 0% | 221 | 87 | 0 | 0 |
-| <img src="pics/Active.webp" width="16" height="16" align="absmiddle" alt="">&nbsp;🇨🇭 | 174 | 4% | 95% | 5% | 0% | 129 | 45 | 0 | 0 |
-| <img src="pics/Active.webp" width="16" height="16" align="absmiddle" alt="">&nbsp;🇧🇪 | 168 | 4% | 96% | 4% | 0% | 94 | 74 | 0 | 0 |
-| <img src="pics/Active.webp" width="16" height="16" align="absmiddle" alt="">&nbsp;🇨🇦 | 165 | 3% | 91% | 9% | 0% | 23 | 142 | 0 | 0 |
-| <img src="pics/Active.webp" width="16" height="16" align="absmiddle" alt="">&nbsp;🇬🇧 | 146 | 3% | 92% | 8% | 0% | 59 | 87 | 0 | 0 |
-| <img src="pics/Active.webp" width="16" height="16" align="absmiddle" alt="">&nbsp;🇸🇪 | 142 | 3% | 96% | 4% | 0% | 114 | 28 | 0 | 0 |
-| <img src="pics/Active.webp" width="16" height="16" align="absmiddle" alt="">&nbsp;🇮🇹 | 137 | 3% | 91% | 9% | 0% | 97 | 40 | 0 | 0 |
-| <img src="pics/Active.webp" width="16" height="16" align="absmiddle" alt="">&nbsp;🇸🇬 | 111 | 2% | 90% | 10% | 0% | 108 | 3 | 0 | 0 |
-| <img src="pics/Active.webp" width="16" height="16" align="absmiddle" alt="">&nbsp;🇪🇸 | 98 | 2% | 95% | 5% | 0% | 85 | 13 | 0 | 0 |
-| <img src="pics/Active.webp" width="16" height="16" align="absmiddle" alt="">&nbsp;🇵🇱 | 72 | 2% | 100% | 0% | 0% | 66 | 6 | 0 | 0 |
-| <img src="pics/Active.webp" width="16" height="16" align="absmiddle" alt="">&nbsp;🇯🇵 | 47 | 0.98% | 94% | 6% | 0% | 43 | 4 | 0 | 0 |
-| <img src="pics/Active.webp" width="16" height="16" align="absmiddle" alt="">&nbsp;🇦🇹 | 45 | 0.94% | 96% | 4% | 0% | 35 | 10 | 0 | 0 |
-| <img src="pics/Active.webp" width="16" height="16" align="absmiddle" alt="">&nbsp;🇫🇮 | 41 | 0.86% | 100% | 0% | 0% | 40 | 1 | 0 | 0 |
-| <img src="pics/Active.webp" width="16" height="16" align="absmiddle" alt="">&nbsp;🇳🇴 | 26 | 0.54% | 100% | 0% | 0% | 16 | 10 | 0 | 0 |
-| <img src="pics/Active.webp" width="16" height="16" align="absmiddle" alt="">&nbsp;🇦🇺 | 23 | 0.48% | 87% | 13% | 0% | 22 | 1 | 0 | 0 |
-| <img src="pics/Active.webp" width="16" height="16" align="absmiddle" alt="">&nbsp;🇪🇪 | 23 | 0.48% | 96% | 4% | 0% | 16 | 7 | 0 | 0 |
-| <img src="pics/Active.webp" width="16" height="16" align="absmiddle" alt="">&nbsp;🇲🇽 | 20 | 0.42% | 75% | 25% | 0% | 1 | 12 | 7 | 0 |
-| <img src="pics/Active.webp" width="16" height="16" align="absmiddle" alt="">&nbsp;🇹🇷 | 19 | 0.4% | 100% | 0% | 0% | 17 | 2 | 0 | 0 |
-| <img src="pics/Active.webp" width="16" height="16" align="absmiddle" alt="">&nbsp;🇮🇪 | 18 | 0.38% | 94% | 6% | 0% | 7 | 11 | 0 | 0 |
-| <img src="pics/Active.webp" width="16" height="16" align="absmiddle" alt="">&nbsp;🇰🇷 | 18 | 0.38% | 89% | 11% | 0% | 18 | 0 | 0 | 0 |
-| <img src="pics/Active.webp" width="16" height="16" align="absmiddle" alt="">&nbsp;🇹🇲 | 17 | 0.36% | 100% | 0% | 0% | 8 | 9 | 0 | 0 |
-| <img src="pics/Active.webp" width="16" height="16" align="absmiddle" alt="">&nbsp;🇭🇰 | 15 | 0.31% | 93% | 7% | 0% | 15 | 0 | 0 | 0 |
-| <img src="pics/Active.webp" width="16" height="16" align="absmiddle" alt="">&nbsp;🇱🇹 | 15 | 0.31% | 100% | 0% | 0% | 11 | 4 | 0 | 0 |
-| <img src="pics/Active.webp" width="16" height="16" align="absmiddle" alt="">&nbsp;🇱🇺 | 15 | 0.31% | 93% | 7% | 0% | 5 | 10 | 0 | 0 |
-| <img src="pics/Active.webp" width="16" height="16" align="absmiddle" alt="">&nbsp;🇮🇳 | 14 | 0.29% | 93% | 7% | 0% | 14 | 0 | 0 | 0 |
-| <img src="pics/Active.webp" width="16" height="16" align="absmiddle" alt="">&nbsp;🇹🇯 | 14 | 0.29% | 93% | 7% | 0% | 7 | 7 | 0 | 0 |
-| <img src="pics/Active.webp" width="16" height="16" align="absmiddle" alt="">&nbsp;🇮🇸 | 13 | 0.27% | 92% | 8% | 0% | 5 | 8 | 0 | 0 |
-| <img src="pics/Active.webp" width="16" height="16" align="absmiddle" alt="">&nbsp;🇷🇴 | 13 | 0.27% | 100% | 0% | 0% | 13 | 0 | 0 | 0 |
-| <img src="pics/Active.webp" width="16" height="16" align="absmiddle" alt="">&nbsp;🇱🇻 | 12 | 0.25% | 100% | 0% | 0% | 5 | 7 | 0 | 0 |
-| <img src="pics/Active.webp" width="16" height="16" align="absmiddle" alt="">&nbsp;🇩🇰 | 11 | 0.23% | 100% | 0% | 0% | 9 | 2 | 0 | 0 |
-| <img src="pics/Active.webp" width="16" height="16" align="absmiddle" alt="">&nbsp;🇬🇷 | 11 | 0.23% | 100% | 0% | 0% | 11 | 0 | 0 | 0 |
-| <img src="pics/Active.webp" width="16" height="16" align="absmiddle" alt="">&nbsp;🇽🇽 | 11 | 0.23% | 100% | 0% | 0% | 7 | 4 | 0 | 0 |
-| <img src="pics/Active.webp" width="16" height="16" align="absmiddle" alt="">&nbsp;🇭🇷 | 10 | 0.21% | 80% | 20% | 0% | 6 | 4 | 0 | 0 |
-| <img src="pics/Active.webp" width="16" height="16" align="absmiddle" alt="">&nbsp;🇲🇩 | 10 | 0.21% | 100% | 0% | 0% | 2 | 8 | 0 | 0 |
-| <img src="pics/Active.webp" width="16" height="16" align="absmiddle" alt="">&nbsp;🇷🇸 | 10 | 0.21% | 100% | 0% | 0% | 6 | 4 | 0 | 0 |
-| <img src="pics/Active.webp" width="16" height="16" align="absmiddle" alt="">&nbsp;🇧🇷 | 9 | 0.19% | 100% | 0% | 0% | 7 | 2 | 0 | 0 |
-| <img src="pics/Active.webp" width="16" height="16" align="absmiddle" alt="">&nbsp;🇪🇬 | 9 | 0.19% | 100% | 0% | 0% | 5 | 4 | 0 | 0 |
-| <img src="pics/Active.webp" width="16" height="16" align="absmiddle" alt="">&nbsp;🇵🇭 | 9 | 0.19% | 78% | 22% | 0% | 8 | 1 | 0 | 0 |
-| <img src="pics/Active.webp" width="16" height="16" align="absmiddle" alt="">&nbsp;🇵🇹 | 9 | 0.19% | 89% | 11% | 0% | 9 | 0 | 0 | 0 |
-| <img src="pics/Active.webp" width="16" height="16" align="absmiddle" alt="">&nbsp;🇸🇰 | 9 | 0.19% | 89% | 11% | 0% | 9 | 0 | 0 | 0 |
-| <img src="pics/Active.webp" width="16" height="16" align="absmiddle" alt="">&nbsp;🇧🇬 | 8 | 0.17% | 75% | 25% | 0% | 8 | 0 | 0 | 0 |
-| <img src="pics/Active.webp" width="16" height="16" align="absmiddle" alt="">&nbsp;🇮🇱 | 8 | 0.17% | 100% | 0% | 0% | 8 | 0 | 0 | 0 |
-| <img src="pics/Active.webp" width="16" height="16" align="absmiddle" alt="">&nbsp;🇱🇰 | 8 | 0.17% | 100% | 0% | 0% | 8 | 0 | 0 | 0 |
-| <img src="pics/Active.webp" width="16" height="16" align="absmiddle" alt="">&nbsp;🇦🇷 | 7 | 0.15% | 100% | 0% | 0% | 7 | 0 | 0 | 0 |
-| <img src="pics/Active.webp" width="16" height="16" align="absmiddle" alt="">&nbsp;🇨🇴 | 7 | 0.15% | 100% | 0% | 0% | 2 | 5 | 0 | 0 |
-| <img src="pics/Active.webp" width="16" height="16" align="absmiddle" alt="">&nbsp;🇳🇿 | 7 | 0.15% | 100% | 0% | 0% | 7 | 0 | 0 | 0 |
-| <img src="pics/Active.webp" width="16" height="16" align="absmiddle" alt="">&nbsp;🇺🇦 | 7 | 0.15% | 100% | 0% | 0% | 6 | 1 | 0 | 0 |
-| <img src="pics/Active.webp" width="16" height="16" align="absmiddle" alt="">&nbsp;🇭🇺 | 6 | 0.13% | 100% | 0% | 0% | 6 | 0 | 0 | 0 |
-| <img src="pics/Active.webp" width="16" height="16" align="absmiddle" alt="">&nbsp;🇨🇿 | 5 | 0.1% | 100% | 0% | 0% | 4 | 1 | 0 | 0 |
-| <img src="pics/Active.webp" width="16" height="16" align="absmiddle" alt="">&nbsp;🇮🇩 | 5 | 0.1% | 100% | 0% | 0% | 4 | 1 | 0 | 0 |
-| <img src="pics/Active.webp" width="16" height="16" align="absmiddle" alt="">&nbsp;🇰🇭 | 5 | 0.1% | 80% | 20% | 0% | 5 | 0 | 0 | 0 |
-| <img src="pics/Active.webp" width="16" height="16" align="absmiddle" alt="">&nbsp;🇳🇵 | 5 | 0.1% | 100% | 0% | 0% | 5 | 0 | 0 | 0 |
-| <img src="pics/Active.webp" width="16" height="16" align="absmiddle" alt="">&nbsp;🇿🇦 | 5 | 0.1% | 100% | 0% | 0% | 5 | 0 | 0 | 0 |
-| <img src="pics/Active.webp" width="16" height="16" align="absmiddle" alt="">&nbsp;🇦🇱 | 4 | 0.08% | 100% | 0% | 0% | 4 | 0 | 0 | 0 |
-| <img src="pics/Active.webp" width="16" height="16" align="absmiddle" alt="">&nbsp;🇨🇱 | 4 | 0.08% | 100% | 0% | 0% | 4 | 0 | 0 | 0 |
-| <img src="pics/Active.webp" width="16" height="16" align="absmiddle" alt="">&nbsp;🇳🇬 | 3 | 0.06% | 100% | 0% | 0% | 3 | 0 | 0 | 0 |
-| <img src="pics/Active.webp" width="16" height="16" align="absmiddle" alt="">&nbsp;🇦🇲 | 2 | 0.04% | 100% | 0% | 0% | 2 | 0 | 0 | 0 |
-| <img src="pics/Active.webp" width="16" height="16" align="absmiddle" alt="">&nbsp;🇧🇾 | 2 | 0.04% | 100% | 0% | 0% | 2 | 0 | 0 | 0 |
-| <img src="pics/Active.webp" width="16" height="16" align="absmiddle" alt="">&nbsp;🇲🇾 | 2 | 0.04% | 100% | 0% | 0% | 2 | 0 | 0 | 0 |
-| <img src="pics/Active.webp" width="16" height="16" align="absmiddle" alt="">&nbsp;🇵🇪 | 2 | 0.04% | 100% | 0% | 0% | 2 | 0 | 0 | 0 |
-| <img src="pics/Active.webp" width="16" height="16" align="absmiddle" alt="">&nbsp;🇦🇪 | 1 | 0.02% | 100% | 0% | 0% | 0 | 1 | 0 | 0 |
-| <img src="pics/Active.webp" width="16" height="16" align="absmiddle" alt="">&nbsp;🇹🇭 | 1 | 0.02% | 0% | 100% | 0% | 1 | 0 | 0 | 0 |
+| 🌐 مجموع | 5260 | 100% | 92% | 8% | 0% | 2215 | 2346 | 620 | 79 |
+| <img src="pics/Active.gif" width="14" height="14" alt="">&nbsp;🇺🇸 | 1834 | 35% | 89% | 11% | 0% | 273 | 937 | 547 | 77 |
+| <img src="pics/Active.gif" width="14" height="14" alt="">&nbsp;🇩🇪 | 700 | 13% | 90% | 10% | 0% | 387 | 313 | 0 | 0 |
+| <img src="pics/Active.gif" width="14" height="14" alt="">&nbsp;🇳🇱 | 466 | 9% | 97% | 3% | 0% | 224 | 242 | 0 | 0 |
+| <img src="pics/Active.gif" width="14" height="14" alt="">&nbsp;🇫🇷 | 331 | 6% | 95% | 5% | 0% | 128 | 203 | 0 | 0 |
+| <img src="pics/Active.gif" width="14" height="14" alt="">&nbsp;🇨🇭 | 181 | 3% | 95% | 5% | 0% | 86 | 95 | 0 | 0 |
+| <img src="pics/Active.gif" width="14" height="14" alt="">&nbsp;🇧🇪 | 168 | 3% | 95% | 5% | 0% | 92 | 76 | 0 | 0 |
+| <img src="pics/Active.gif" width="14" height="14" alt="">&nbsp;🇬🇧 | 168 | 3% | 92% | 8% | 0% | 78 | 90 | 0 | 0 |
+| <img src="pics/Active.gif" width="14" height="14" alt="">&nbsp;🇨🇦 | 150 | 3% | 91% | 9% | 0% | 14 | 68 | 66 | 2 |
+| <img src="pics/Active.gif" width="14" height="14" alt="">&nbsp;🇮🇹 | 142 | 3% | 89% | 11% | 0% | 75 | 67 | 0 | 0 |
+| <img src="pics/Active.gif" width="14" height="14" alt="">&nbsp;🇸🇪 | 135 | 3% | 96% | 4% | 0% | 95 | 40 | 0 | 0 |
+| <img src="pics/Active.gif" width="14" height="14" alt="">&nbsp;🇸🇬 | 113 | 2% | 89% | 11% | 0% | 113 | 0 | 0 | 0 |
+| <img src="pics/Active.gif" width="14" height="14" alt="">&nbsp;🇪🇸 | 96 | 2% | 95% | 5% | 0% | 65 | 31 | 0 | 0 |
+| <img src="pics/Active.gif" width="14" height="14" alt="">&nbsp;🇯🇵 | 95 | 2% | 97% | 3% | 0% | 92 | 3 | 0 | 0 |
+| <img src="pics/Active.gif" width="14" height="14" alt="">&nbsp;🇵🇱 | 92 | 2% | 100% | 0% | 0% | 70 | 22 | 0 | 0 |
+| <img src="pics/Active.gif" width="14" height="14" alt="">&nbsp;🇫🇮 | 53 | 1% | 100% | 0% | 0% | 41 | 12 | 0 | 0 |
+| <img src="pics/Active.gif" width="14" height="14" alt="">&nbsp;🇦🇹 | 45 | 0.86% | 96% | 4% | 0% | 27 | 18 | 0 | 0 |
+| <img src="pics/Active.gif" width="14" height="14" alt="">&nbsp;🇳🇴 | 27 | 0.51% | 100% | 0% | 0% | 21 | 6 | 0 | 0 |
+| <img src="pics/Active.gif" width="14" height="14" alt="">&nbsp;🇦🇺 | 25 | 0.48% | 88% | 12% | 0% | 25 | 0 | 0 | 0 |
+| <img src="pics/Active.gif" width="14" height="14" alt="">&nbsp;🇱🇹 | 22 | 0.42% | 100% | 0% | 0% | 18 | 4 | 0 | 0 |
+| <img src="pics/Active.gif" width="14" height="14" alt="">&nbsp;🇲🇽 | 22 | 0.42% | 82% | 18% | 0% | 2 | 13 | 7 | 0 |
+| <img src="pics/Active.gif" width="14" height="14" alt="">&nbsp;🇪🇪 | 21 | 0.4% | 95% | 5% | 0% | 12 | 9 | 0 | 0 |
+| <img src="pics/Active.gif" width="14" height="14" alt="">&nbsp;🇰🇷 | 21 | 0.4% | 90% | 10% | 0% | 21 | 0 | 0 | 0 |
+| <img src="pics/Active.gif" width="14" height="14" alt="">&nbsp;🇹🇷 | 21 | 0.4% | 95% | 5% | 0% | 14 | 7 | 0 | 0 |
+| <img src="pics/Active.gif" width="14" height="14" alt="">&nbsp;🇭🇰 | 18 | 0.34% | 83% | 17% | 0% | 18 | 0 | 0 | 0 |
+| <img src="pics/Active.gif" width="14" height="14" alt="">&nbsp;🇮🇳 | 17 | 0.32% | 94% | 6% | 0% | 17 | 0 | 0 | 0 |
+| <img src="pics/Active.gif" width="14" height="14" alt="">&nbsp;🇹🇲 | 16 | 0.3% | 100% | 0% | 0% | 7 | 9 | 0 | 0 |
+| <img src="pics/Active.gif" width="14" height="14" alt="">&nbsp;🇮🇪 | 15 | 0.29% | 93% | 7% | 0% | 11 | 4 | 0 | 0 |
+| <img src="pics/Active.gif" width="14" height="14" alt="">&nbsp;🇱🇺 | 14 | 0.27% | 93% | 7% | 0% | 8 | 6 | 0 | 0 |
+| <img src="pics/Active.gif" width="14" height="14" alt="">&nbsp;🇱🇻 | 14 | 0.27% | 100% | 0% | 0% | 9 | 5 | 0 | 0 |
+| <img src="pics/Active.gif" width="14" height="14" alt="">&nbsp;🇮🇸 | 13 | 0.25% | 92% | 8% | 0% | 3 | 10 | 0 | 0 |
+| <img src="pics/Active.gif" width="14" height="14" alt="">&nbsp;🇷🇴 | 12 | 0.23% | 100% | 0% | 0% | 4 | 8 | 0 | 0 |
+| <img src="pics/Active.gif" width="14" height="14" alt="">&nbsp;🇹🇯 | 12 | 0.23% | 92% | 8% | 0% | 4 | 8 | 0 | 0 |
+| <img src="pics/Active.gif" width="14" height="14" alt="">&nbsp;🇬🇷 | 11 | 0.21% | 100% | 0% | 0% | 11 | 0 | 0 | 0 |
+| <img src="pics/Active.gif" width="14" height="14" alt="">&nbsp;🇧🇷 | 10 | 0.19% | 100% | 0% | 0% | 5 | 5 | 0 | 0 |
+| <img src="pics/Active.gif" width="14" height="14" alt="">&nbsp;🇭🇷 | 10 | 0.19% | 80% | 20% | 0% | 6 | 4 | 0 | 0 |
+| <img src="pics/Active.gif" width="14" height="14" alt="">&nbsp;🇲🇩 | 10 | 0.19% | 100% | 0% | 0% | 4 | 6 | 0 | 0 |
+| <img src="pics/Active.gif" width="14" height="14" alt="">&nbsp;🇩🇰 | 9 | 0.17% | 100% | 0% | 0% | 7 | 2 | 0 | 0 |
+| <img src="pics/Active.gif" width="14" height="14" alt="">&nbsp;🇵🇭 | 9 | 0.17% | 78% | 22% | 0% | 9 | 0 | 0 | 0 |
+| <img src="pics/Active.gif" width="14" height="14" alt="">&nbsp;🇷🇸 | 9 | 0.17% | 100% | 0% | 0% | 6 | 3 | 0 | 0 |
+| <img src="pics/Active.gif" width="14" height="14" alt="">&nbsp;🇦🇷 | 8 | 0.15% | 100% | 0% | 0% | 8 | 0 | 0 | 0 |
+| <img src="pics/Active.gif" width="14" height="14" alt="">&nbsp;🇧🇬 | 8 | 0.15% | 75% | 25% | 0% | 8 | 0 | 0 | 0 |
+| <img src="pics/Active.gif" width="14" height="14" alt="">&nbsp;🇨🇴 | 8 | 0.15% | 100% | 0% | 0% | 3 | 5 | 0 | 0 |
+| <img src="pics/Active.gif" width="14" height="14" alt="">&nbsp;🇪🇬 | 8 | 0.15% | 100% | 0% | 0% | 5 | 3 | 0 | 0 |
+| <img src="pics/Active.gif" width="14" height="14" alt="">&nbsp;🇮🇱 | 8 | 0.15% | 100% | 0% | 0% | 7 | 1 | 0 | 0 |
+| <img src="pics/Active.gif" width="14" height="14" alt="">&nbsp;🇱🇰 | 8 | 0.15% | 100% | 0% | 0% | 8 | 0 | 0 | 0 |
+| <img src="pics/Active.gif" width="14" height="14" alt="">&nbsp;🇳🇿 | 7 | 0.13% | 100% | 0% | 0% | 7 | 0 | 0 | 0 |
+| <img src="pics/Active.gif" width="14" height="14" alt="">&nbsp;🇸🇰 | 7 | 0.13% | 86% | 14% | 0% | 4 | 3 | 0 | 0 |
+| <img src="pics/Active.gif" width="14" height="14" alt="">&nbsp;🇺🇦 | 7 | 0.13% | 100% | 0% | 0% | 6 | 1 | 0 | 0 |
+| <img src="pics/Active.gif" width="14" height="14" alt="">&nbsp;🇨🇿 | 6 | 0.11% | 100% | 0% | 0% | 4 | 2 | 0 | 0 |
+| <img src="pics/Active.gif" width="14" height="14" alt="">&nbsp;🇭🇺 | 6 | 0.11% | 100% | 0% | 0% | 6 | 0 | 0 | 0 |
+| <img src="pics/Active.gif" width="14" height="14" alt="">&nbsp;🇮🇩 | 6 | 0.11% | 100% | 0% | 0% | 6 | 0 | 0 | 0 |
+| <img src="pics/Active.gif" width="14" height="14" alt="">&nbsp;🇿🇦 | 6 | 0.11% | 100% | 0% | 0% | 6 | 0 | 0 | 0 |
+| <img src="pics/Active.gif" width="14" height="14" alt="">&nbsp;🇰🇭 | 5 | 0.1% | 80% | 20% | 0% | 5 | 0 | 0 | 0 |
+| <img src="pics/Active.gif" width="14" height="14" alt="">&nbsp;🇳🇵 | 5 | 0.1% | 100% | 0% | 0% | 5 | 0 | 0 | 0 |
+| <img src="pics/Active.gif" width="14" height="14" alt="">&nbsp;🇵🇹 | 5 | 0.1% | 100% | 0% | 0% | 5 | 0 | 0 | 0 |
+| <img src="pics/Active.gif" width="14" height="14" alt="">&nbsp;🇦🇱 | 4 | 0.08% | 100% | 0% | 0% | 0 | 4 | 0 | 0 |
+| <img src="pics/Active.gif" width="14" height="14" alt="">&nbsp;🇨🇱 | 4 | 0.08% | 100% | 0% | 0% | 4 | 0 | 0 | 0 |
+| <img src="pics/Active.gif" width="14" height="14" alt="">&nbsp;🇦🇲 | 3 | 0.06% | 100% | 0% | 0% | 3 | 0 | 0 | 0 |
+| <img src="pics/Active.gif" width="14" height="14" alt="">&nbsp;🇧🇾 | 3 | 0.06% | 100% | 0% | 0% | 3 | 0 | 0 | 0 |
+| <img src="pics/Active.gif" width="14" height="14" alt="">&nbsp;🇳🇬 | 3 | 0.06% | 100% | 0% | 0% | 3 | 0 | 0 | 0 |
+| <img src="pics/Active.gif" width="14" height="14" alt="">&nbsp;🇦🇪 | 2 | 0.04% | 50% | 50% | 0% | 2 | 0 | 0 | 0 |
+| <img src="pics/Active.gif" width="14" height="14" alt="">&nbsp;🇲🇾 | 2 | 0.04% | 100% | 0% | 0% | 2 | 0 | 0 | 0 |
+| <img src="pics/Active.gif" width="14" height="14" alt="">&nbsp;🇵🇪 | 2 | 0.04% | 100% | 0% | 0% | 2 | 0 | 0 | 0 |
+| <img src="pics/Active.gif" width="14" height="14" alt="">&nbsp;🇹🇭 | 1 | 0.02% | 0% | 100% | 0% | 1 | 0 | 0 | 0 |
+| <img src="pics/Active.gif" width="14" height="14" alt="">&nbsp;🇽🇽 | 1 | 0.02% | 100% | 0% | 0% | 0 | 1 | 0 | 0 |
 
 | | کشور | MB/s | آدرس | امنیت | پینگ از رانر (US) | پینگ از روسیه | فایل |
 | --- | --- | ---: | --- | :---: | ---: | ---: | --- |
-| ⚡ بهترین | 🇺🇸 | 10.48 | 95.215.201.18:19999 | 🔒 | 970 ms | ??? | [BestServer.txt](https://raw.githubusercontent.com/XinZinVPN/XinZin-VPN/refs/heads/main/BestServer.txt) |
-| 💎 کمیاب‌ترین | 🇹🇲 | 0.85 | 212.60.154.9:19999 | 🔒 | 2030 ms | ??? | [Rarest.txt](https://raw.githubusercontent.com/XinZinVPN/XinZin-VPN/refs/heads/main/Rarest.txt) |
+| ⚡ بهترین | 🇺🇸 | 11.77 | 45.86.51.18:19999 | 🔒 | 200 ms | ??? | [BestServer.txt](https://raw.githubusercontent.com/XinZinVPN/XinZin-VPN/refs/heads/main/BestServer.txt) |
+| 💎 کمیاب‌ترین | 🇹🇲 | 1.23 | 212.60.154.18:19999 | 🔒 | 1100 ms | ??? | [Rarest.txt](https://raw.githubusercontent.com/XinZinVPN/XinZin-VPN/refs/heads/main/Rarest.txt) |
 
 **اشتراک‌ها:**
 
 | اشتراک | لینک | ⚡ | 💎 | 🌐 |
 | --- | --- | ---: | ---: | ---: |
-| Subzio | [Subzio/subzio](https://github.com/Subzio/subzio) | 17% | 0.98% | 28% |
-| NosokVPN | [aviamastersgh/vpn-free-russia](https://github.com/aviamastersgh/vpn-free-russia) | 11% | 1% | 25% |
-| FastNodes | [rtwo2/FastNodes](https://github.com/rtwo2/FastNodes) | 9% | 1% | 17% |
-| MyAppVPN | [indelingDanil/MyAppVPN-subs](https://github.com/indelingDanil/MyAppVPN-subs) | 4% | 0.87% | 12% |
-| AetrisVPN | [flaafix/AetrisVPN](https://github.com/flaafix/AetrisVPN) | 15% | 0.93% | 7% |
-| FlareFeed | [svinakraft-maker/FlareFeed](https://github.com/svinakraft-maker/FlareFeed) | 0% | 3% | 4% |
-| RJSXRD | [whoahaow/rjsxrd](https://github.com/whoahaow/rjsxrd) | 22% | 1% | 4% |
-| VlessForU | [https://t.me/Vlessforu](https://t.me/Vlessforu) | 2% | 0% | 2% |
-| IgareckVPN | [igareck/vpn-configs-for-russia](https://github.com/igareck/vpn-configs-for-russia) | 16% | 0% | 2% |
+| Subzio | [Subzio/subzio](https://github.com/Subzio/subzio) | 12% | 0.94% | 28% |
+| NosokVPN | [aviamastersgh/vpn-free-russia](https://github.com/aviamastersgh/vpn-free-russia) | 13% | 1% | 25% |
+| FastNodes | [rtwo2/FastNodes](https://github.com/rtwo2/FastNodes) | 7% | 1% | 16% |
+| MyAppVPN | [indelingDanil/MyAppVPN-subs](https://github.com/indelingDanil/MyAppVPN-subs) | 13% | 0.66% | 12% |
+| AetrisVPN | [flaafix/AetrisVPN](https://github.com/flaafix/AetrisVPN) | 27% | 0.6% | 6% |
+| RJSXRD | [whoahaow/rjsxrd](https://github.com/whoahaow/rjsxrd) | 52% | 2% | 4% |
+| FlareFeed | [svinakraft-maker/FlareFeed](https://github.com/svinakraft-maker/FlareFeed) | 0% | 2% | 4% |
+| IgareckVPN | [igareck/vpn-configs-for-russia](https://github.com/igareck/vpn-configs-for-russia) | 5% | 0% | 3% |
+| VlessForU | [https://t.me/Vlessforu](https://t.me/Vlessforu) | 0.82% | 0% | 2% |
+| Luxxuria | [luxxuria/harvester](https://github.com/luxxuria/harvester) | 0% | 0% | 0.06% |
 
 بیشترین زمان صرف شد روی:
 
-1. URL Test: 7 دقیقه (35%)
-2. Speed Test: 5 دقیقه (29%)
-3. تشخیص کشور: 3 دقیقه (17%)
-4. بررسی دستکاری ترافیک: 1 دقیقه (8%)
-5. یافتن سرورهای روسی: 1 دقیقه (6%)
+1. URL Test: 7 دقیقه (36%)
+2. یافتن سرورهای روسی: 6 دقیقه (29%)
+3. Speed Test: 5 دقیقه (25%)
+4. تشخیص کشور: 1 دقیقه (5%)
+5. TCP Ping سرورها: 22 ثانیه (2%)
 
-<sub>⚡ سهم سرورهای با کیفیت 🌩️ و ⛈️؛ 💎 سهم سرورهای کشورهای کمیاب (سطح‌های ۴ تا ۶ یک مقیاس تقریبی از میزان رواج مکان‌ها نزد ارائه‌دهندگان VPN؛ مقیاس تخمینی است و مرجع آن بررسی AIMultiple 2026 است)؛ 🌐 سهم اشتراک از کل سرورها. امنیت: 🔒 رمزنگاری TLS یا Reality؛ 🔓 بدون رمزنگاری؛ ⚠️ سرور ترافیک را دستکاری می‌کند. بهترین سرور بر اساس سرعت دانلود و سپس پینگ و کمیاب‌ترین بر اساس کمیابی کشور انتخاب می‌شود. پینگ از روسیه فقط وقتی اندازه‌گیری می‌شود که بررسی‌ها از طریق سرور روسی انجام شده باشد.</sub>
+<sub>⚡ سهم سرورهای با کیفیت 🌩️ و ⛈️؛ 💎 سهم سرورهای کشورهای کمیاب (سطح‌های ۴ تا ۶ یک مقیاس تقریبی از میزان رواج مکان‌ها نزد ارائه‌دهندگان VPN؛ مقیاس تخمینی است و مرجع آن بررسی AIMultiple 2026 است)؛ 🌐 سهم اشتراک از کل سرورها. امنیت: 🔒 رمزنگاری TLS یا Reality؛ 🔓 بدون رمزنگاری؛ ⚠️ سرور ترافیک را دستکاری می‌کند. بهترین سرور بر اساس سرعت دانلود و سپس پینگ و کمیاب‌ترین بر اساس کمیابی کشور انتخاب می‌شود. پینگ از روسیه فقط وقتی اندازه‌گیری می‌شود که بررسی‌ها از طریق سرور روسی انجام شده باشد. «دفعات به‌روزرسانی» فقط اجراهای کامل را از 24.12.2026 می‌شمارد.</sub>
 
 <!-- /XINZIN_STATS_FA -->
 
@@ -863,107 +866,108 @@ P.S.
 
 <!-- XINZIN_STATS_ZH -->
 
-[![更新](https://img.shields.io/badge/%E6%9B%B4%E6%96%B0-23%3A11_23.12.2026_MSK-blue)](https://github.com/XinZinVPN/XinZin-VPN/actions) ![运行时间](https://img.shields.io/badge/%E8%BF%90%E8%A1%8C%E6%97%B6%E9%97%B4-20_%E5%88%86%E9%92%9F-lightgrey) ![服务器](https://img.shields.io/badge/%E6%9C%8D%E5%8A%A1%E5%99%A8-4774-brightgreen) ![俄罗斯检测](https://img.shields.io/badge/%E4%BF%84%E7%BD%97%E6%96%AF%E6%A3%80%E6%B5%8B-%E6%9C%AA%E8%BF%9B%E8%A1%8C-red)
+[![更新](https://img.shields.io/badge/%E6%9B%B4%E6%96%B0-02%3A23_24.12.2026_MSK-blue)](https://github.com/XinZinVPN/XinZin-VPN/actions) ![运行时间](https://img.shields.io/badge/%E8%BF%90%E8%A1%8C%E6%97%B6%E9%97%B4-22_%E5%88%86%E9%92%9F-lightgrey) ![服务器](https://img.shields.io/badge/%E6%9C%8D%E5%8A%A1%E5%99%A8-5260-brightgreen) ![俄罗斯检测](https://img.shields.io/badge/%E4%BF%84%E7%BD%97%E6%96%AF%E6%A3%80%E6%B5%8B-%E6%9C%AA%E8%BF%9B%E8%A1%8C-red) ![上次俄罗斯检测](https://img.shields.io/badge/%E4%B8%8A%E6%AC%A1%E4%BF%84%E7%BD%97%E6%96%AF%E6%A3%80%E6%B5%8B-%E5%B0%9A%E6%9C%AA%E8%BF%9B%E8%A1%8C-lightgrey) ![更新次数](https://img.shields.io/badge/%E6%9B%B4%E6%96%B0%E6%AC%A1%E6%95%B0-1-blueviolet)
 
 **活跃服务器：**
 
 | 国家 | 服务器 | 🌐 | 🔒 | 🔓 | ⚠️ | ☁️ | 🌧️ | 🌩️ | ⛈️ |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| 🌐 总计 | 4774 | 100% | 93% | 7% | 0% | 2208 | 2026 | 431 | 109 |
-| <img src="pics/Active.webp" width="16" height="16" align="absmiddle" alt="">&nbsp;🇺🇸 | 1616 | 34% | 91% | 9% | 0% | 165 | 918 | 424 | 109 |
-| <img src="pics/Active.webp" width="16" height="16" align="absmiddle" alt="">&nbsp;🇩🇪 | 630 | 13% | 90% | 10% | 0% | 414 | 216 | 0 | 0 |
-| <img src="pics/Active.webp" width="16" height="16" align="absmiddle" alt="">&nbsp;🇳🇱 | 387 | 8% | 97% | 3% | 0% | 161 | 226 | 0 | 0 |
-| <img src="pics/Active.webp" width="16" height="16" align="absmiddle" alt="">&nbsp;🇫🇷 | 308 | 6% | 96% | 4% | 0% | 221 | 87 | 0 | 0 |
-| <img src="pics/Active.webp" width="16" height="16" align="absmiddle" alt="">&nbsp;🇨🇭 | 174 | 4% | 95% | 5% | 0% | 129 | 45 | 0 | 0 |
-| <img src="pics/Active.webp" width="16" height="16" align="absmiddle" alt="">&nbsp;🇧🇪 | 168 | 4% | 96% | 4% | 0% | 94 | 74 | 0 | 0 |
-| <img src="pics/Active.webp" width="16" height="16" align="absmiddle" alt="">&nbsp;🇨🇦 | 165 | 3% | 91% | 9% | 0% | 23 | 142 | 0 | 0 |
-| <img src="pics/Active.webp" width="16" height="16" align="absmiddle" alt="">&nbsp;🇬🇧 | 146 | 3% | 92% | 8% | 0% | 59 | 87 | 0 | 0 |
-| <img src="pics/Active.webp" width="16" height="16" align="absmiddle" alt="">&nbsp;🇸🇪 | 142 | 3% | 96% | 4% | 0% | 114 | 28 | 0 | 0 |
-| <img src="pics/Active.webp" width="16" height="16" align="absmiddle" alt="">&nbsp;🇮🇹 | 137 | 3% | 91% | 9% | 0% | 97 | 40 | 0 | 0 |
-| <img src="pics/Active.webp" width="16" height="16" align="absmiddle" alt="">&nbsp;🇸🇬 | 111 | 2% | 90% | 10% | 0% | 108 | 3 | 0 | 0 |
-| <img src="pics/Active.webp" width="16" height="16" align="absmiddle" alt="">&nbsp;🇪🇸 | 98 | 2% | 95% | 5% | 0% | 85 | 13 | 0 | 0 |
-| <img src="pics/Active.webp" width="16" height="16" align="absmiddle" alt="">&nbsp;🇵🇱 | 72 | 2% | 100% | 0% | 0% | 66 | 6 | 0 | 0 |
-| <img src="pics/Active.webp" width="16" height="16" align="absmiddle" alt="">&nbsp;🇯🇵 | 47 | 0.98% | 94% | 6% | 0% | 43 | 4 | 0 | 0 |
-| <img src="pics/Active.webp" width="16" height="16" align="absmiddle" alt="">&nbsp;🇦🇹 | 45 | 0.94% | 96% | 4% | 0% | 35 | 10 | 0 | 0 |
-| <img src="pics/Active.webp" width="16" height="16" align="absmiddle" alt="">&nbsp;🇫🇮 | 41 | 0.86% | 100% | 0% | 0% | 40 | 1 | 0 | 0 |
-| <img src="pics/Active.webp" width="16" height="16" align="absmiddle" alt="">&nbsp;🇳🇴 | 26 | 0.54% | 100% | 0% | 0% | 16 | 10 | 0 | 0 |
-| <img src="pics/Active.webp" width="16" height="16" align="absmiddle" alt="">&nbsp;🇦🇺 | 23 | 0.48% | 87% | 13% | 0% | 22 | 1 | 0 | 0 |
-| <img src="pics/Active.webp" width="16" height="16" align="absmiddle" alt="">&nbsp;🇪🇪 | 23 | 0.48% | 96% | 4% | 0% | 16 | 7 | 0 | 0 |
-| <img src="pics/Active.webp" width="16" height="16" align="absmiddle" alt="">&nbsp;🇲🇽 | 20 | 0.42% | 75% | 25% | 0% | 1 | 12 | 7 | 0 |
-| <img src="pics/Active.webp" width="16" height="16" align="absmiddle" alt="">&nbsp;🇹🇷 | 19 | 0.4% | 100% | 0% | 0% | 17 | 2 | 0 | 0 |
-| <img src="pics/Active.webp" width="16" height="16" align="absmiddle" alt="">&nbsp;🇮🇪 | 18 | 0.38% | 94% | 6% | 0% | 7 | 11 | 0 | 0 |
-| <img src="pics/Active.webp" width="16" height="16" align="absmiddle" alt="">&nbsp;🇰🇷 | 18 | 0.38% | 89% | 11% | 0% | 18 | 0 | 0 | 0 |
-| <img src="pics/Active.webp" width="16" height="16" align="absmiddle" alt="">&nbsp;🇹🇲 | 17 | 0.36% | 100% | 0% | 0% | 8 | 9 | 0 | 0 |
-| <img src="pics/Active.webp" width="16" height="16" align="absmiddle" alt="">&nbsp;🇭🇰 | 15 | 0.31% | 93% | 7% | 0% | 15 | 0 | 0 | 0 |
-| <img src="pics/Active.webp" width="16" height="16" align="absmiddle" alt="">&nbsp;🇱🇹 | 15 | 0.31% | 100% | 0% | 0% | 11 | 4 | 0 | 0 |
-| <img src="pics/Active.webp" width="16" height="16" align="absmiddle" alt="">&nbsp;🇱🇺 | 15 | 0.31% | 93% | 7% | 0% | 5 | 10 | 0 | 0 |
-| <img src="pics/Active.webp" width="16" height="16" align="absmiddle" alt="">&nbsp;🇮🇳 | 14 | 0.29% | 93% | 7% | 0% | 14 | 0 | 0 | 0 |
-| <img src="pics/Active.webp" width="16" height="16" align="absmiddle" alt="">&nbsp;🇹🇯 | 14 | 0.29% | 93% | 7% | 0% | 7 | 7 | 0 | 0 |
-| <img src="pics/Active.webp" width="16" height="16" align="absmiddle" alt="">&nbsp;🇮🇸 | 13 | 0.27% | 92% | 8% | 0% | 5 | 8 | 0 | 0 |
-| <img src="pics/Active.webp" width="16" height="16" align="absmiddle" alt="">&nbsp;🇷🇴 | 13 | 0.27% | 100% | 0% | 0% | 13 | 0 | 0 | 0 |
-| <img src="pics/Active.webp" width="16" height="16" align="absmiddle" alt="">&nbsp;🇱🇻 | 12 | 0.25% | 100% | 0% | 0% | 5 | 7 | 0 | 0 |
-| <img src="pics/Active.webp" width="16" height="16" align="absmiddle" alt="">&nbsp;🇩🇰 | 11 | 0.23% | 100% | 0% | 0% | 9 | 2 | 0 | 0 |
-| <img src="pics/Active.webp" width="16" height="16" align="absmiddle" alt="">&nbsp;🇬🇷 | 11 | 0.23% | 100% | 0% | 0% | 11 | 0 | 0 | 0 |
-| <img src="pics/Active.webp" width="16" height="16" align="absmiddle" alt="">&nbsp;🇽🇽 | 11 | 0.23% | 100% | 0% | 0% | 7 | 4 | 0 | 0 |
-| <img src="pics/Active.webp" width="16" height="16" align="absmiddle" alt="">&nbsp;🇭🇷 | 10 | 0.21% | 80% | 20% | 0% | 6 | 4 | 0 | 0 |
-| <img src="pics/Active.webp" width="16" height="16" align="absmiddle" alt="">&nbsp;🇲🇩 | 10 | 0.21% | 100% | 0% | 0% | 2 | 8 | 0 | 0 |
-| <img src="pics/Active.webp" width="16" height="16" align="absmiddle" alt="">&nbsp;🇷🇸 | 10 | 0.21% | 100% | 0% | 0% | 6 | 4 | 0 | 0 |
-| <img src="pics/Active.webp" width="16" height="16" align="absmiddle" alt="">&nbsp;🇧🇷 | 9 | 0.19% | 100% | 0% | 0% | 7 | 2 | 0 | 0 |
-| <img src="pics/Active.webp" width="16" height="16" align="absmiddle" alt="">&nbsp;🇪🇬 | 9 | 0.19% | 100% | 0% | 0% | 5 | 4 | 0 | 0 |
-| <img src="pics/Active.webp" width="16" height="16" align="absmiddle" alt="">&nbsp;🇵🇭 | 9 | 0.19% | 78% | 22% | 0% | 8 | 1 | 0 | 0 |
-| <img src="pics/Active.webp" width="16" height="16" align="absmiddle" alt="">&nbsp;🇵🇹 | 9 | 0.19% | 89% | 11% | 0% | 9 | 0 | 0 | 0 |
-| <img src="pics/Active.webp" width="16" height="16" align="absmiddle" alt="">&nbsp;🇸🇰 | 9 | 0.19% | 89% | 11% | 0% | 9 | 0 | 0 | 0 |
-| <img src="pics/Active.webp" width="16" height="16" align="absmiddle" alt="">&nbsp;🇧🇬 | 8 | 0.17% | 75% | 25% | 0% | 8 | 0 | 0 | 0 |
-| <img src="pics/Active.webp" width="16" height="16" align="absmiddle" alt="">&nbsp;🇮🇱 | 8 | 0.17% | 100% | 0% | 0% | 8 | 0 | 0 | 0 |
-| <img src="pics/Active.webp" width="16" height="16" align="absmiddle" alt="">&nbsp;🇱🇰 | 8 | 0.17% | 100% | 0% | 0% | 8 | 0 | 0 | 0 |
-| <img src="pics/Active.webp" width="16" height="16" align="absmiddle" alt="">&nbsp;🇦🇷 | 7 | 0.15% | 100% | 0% | 0% | 7 | 0 | 0 | 0 |
-| <img src="pics/Active.webp" width="16" height="16" align="absmiddle" alt="">&nbsp;🇨🇴 | 7 | 0.15% | 100% | 0% | 0% | 2 | 5 | 0 | 0 |
-| <img src="pics/Active.webp" width="16" height="16" align="absmiddle" alt="">&nbsp;🇳🇿 | 7 | 0.15% | 100% | 0% | 0% | 7 | 0 | 0 | 0 |
-| <img src="pics/Active.webp" width="16" height="16" align="absmiddle" alt="">&nbsp;🇺🇦 | 7 | 0.15% | 100% | 0% | 0% | 6 | 1 | 0 | 0 |
-| <img src="pics/Active.webp" width="16" height="16" align="absmiddle" alt="">&nbsp;🇭🇺 | 6 | 0.13% | 100% | 0% | 0% | 6 | 0 | 0 | 0 |
-| <img src="pics/Active.webp" width="16" height="16" align="absmiddle" alt="">&nbsp;🇨🇿 | 5 | 0.1% | 100% | 0% | 0% | 4 | 1 | 0 | 0 |
-| <img src="pics/Active.webp" width="16" height="16" align="absmiddle" alt="">&nbsp;🇮🇩 | 5 | 0.1% | 100% | 0% | 0% | 4 | 1 | 0 | 0 |
-| <img src="pics/Active.webp" width="16" height="16" align="absmiddle" alt="">&nbsp;🇰🇭 | 5 | 0.1% | 80% | 20% | 0% | 5 | 0 | 0 | 0 |
-| <img src="pics/Active.webp" width="16" height="16" align="absmiddle" alt="">&nbsp;🇳🇵 | 5 | 0.1% | 100% | 0% | 0% | 5 | 0 | 0 | 0 |
-| <img src="pics/Active.webp" width="16" height="16" align="absmiddle" alt="">&nbsp;🇿🇦 | 5 | 0.1% | 100% | 0% | 0% | 5 | 0 | 0 | 0 |
-| <img src="pics/Active.webp" width="16" height="16" align="absmiddle" alt="">&nbsp;🇦🇱 | 4 | 0.08% | 100% | 0% | 0% | 4 | 0 | 0 | 0 |
-| <img src="pics/Active.webp" width="16" height="16" align="absmiddle" alt="">&nbsp;🇨🇱 | 4 | 0.08% | 100% | 0% | 0% | 4 | 0 | 0 | 0 |
-| <img src="pics/Active.webp" width="16" height="16" align="absmiddle" alt="">&nbsp;🇳🇬 | 3 | 0.06% | 100% | 0% | 0% | 3 | 0 | 0 | 0 |
-| <img src="pics/Active.webp" width="16" height="16" align="absmiddle" alt="">&nbsp;🇦🇲 | 2 | 0.04% | 100% | 0% | 0% | 2 | 0 | 0 | 0 |
-| <img src="pics/Active.webp" width="16" height="16" align="absmiddle" alt="">&nbsp;🇧🇾 | 2 | 0.04% | 100% | 0% | 0% | 2 | 0 | 0 | 0 |
-| <img src="pics/Active.webp" width="16" height="16" align="absmiddle" alt="">&nbsp;🇲🇾 | 2 | 0.04% | 100% | 0% | 0% | 2 | 0 | 0 | 0 |
-| <img src="pics/Active.webp" width="16" height="16" align="absmiddle" alt="">&nbsp;🇵🇪 | 2 | 0.04% | 100% | 0% | 0% | 2 | 0 | 0 | 0 |
-| <img src="pics/Active.webp" width="16" height="16" align="absmiddle" alt="">&nbsp;🇦🇪 | 1 | 0.02% | 100% | 0% | 0% | 0 | 1 | 0 | 0 |
-| <img src="pics/Active.webp" width="16" height="16" align="absmiddle" alt="">&nbsp;🇹🇭 | 1 | 0.02% | 0% | 100% | 0% | 1 | 0 | 0 | 0 |
+| 🌐 总计 | 5260 | 100% | 92% | 8% | 0% | 2215 | 2346 | 620 | 79 |
+| <img src="pics/Active.gif" width="14" height="14" alt="">&nbsp;🇺🇸 | 1834 | 35% | 89% | 11% | 0% | 273 | 937 | 547 | 77 |
+| <img src="pics/Active.gif" width="14" height="14" alt="">&nbsp;🇩🇪 | 700 | 13% | 90% | 10% | 0% | 387 | 313 | 0 | 0 |
+| <img src="pics/Active.gif" width="14" height="14" alt="">&nbsp;🇳🇱 | 466 | 9% | 97% | 3% | 0% | 224 | 242 | 0 | 0 |
+| <img src="pics/Active.gif" width="14" height="14" alt="">&nbsp;🇫🇷 | 331 | 6% | 95% | 5% | 0% | 128 | 203 | 0 | 0 |
+| <img src="pics/Active.gif" width="14" height="14" alt="">&nbsp;🇨🇭 | 181 | 3% | 95% | 5% | 0% | 86 | 95 | 0 | 0 |
+| <img src="pics/Active.gif" width="14" height="14" alt="">&nbsp;🇧🇪 | 168 | 3% | 95% | 5% | 0% | 92 | 76 | 0 | 0 |
+| <img src="pics/Active.gif" width="14" height="14" alt="">&nbsp;🇬🇧 | 168 | 3% | 92% | 8% | 0% | 78 | 90 | 0 | 0 |
+| <img src="pics/Active.gif" width="14" height="14" alt="">&nbsp;🇨🇦 | 150 | 3% | 91% | 9% | 0% | 14 | 68 | 66 | 2 |
+| <img src="pics/Active.gif" width="14" height="14" alt="">&nbsp;🇮🇹 | 142 | 3% | 89% | 11% | 0% | 75 | 67 | 0 | 0 |
+| <img src="pics/Active.gif" width="14" height="14" alt="">&nbsp;🇸🇪 | 135 | 3% | 96% | 4% | 0% | 95 | 40 | 0 | 0 |
+| <img src="pics/Active.gif" width="14" height="14" alt="">&nbsp;🇸🇬 | 113 | 2% | 89% | 11% | 0% | 113 | 0 | 0 | 0 |
+| <img src="pics/Active.gif" width="14" height="14" alt="">&nbsp;🇪🇸 | 96 | 2% | 95% | 5% | 0% | 65 | 31 | 0 | 0 |
+| <img src="pics/Active.gif" width="14" height="14" alt="">&nbsp;🇯🇵 | 95 | 2% | 97% | 3% | 0% | 92 | 3 | 0 | 0 |
+| <img src="pics/Active.gif" width="14" height="14" alt="">&nbsp;🇵🇱 | 92 | 2% | 100% | 0% | 0% | 70 | 22 | 0 | 0 |
+| <img src="pics/Active.gif" width="14" height="14" alt="">&nbsp;🇫🇮 | 53 | 1% | 100% | 0% | 0% | 41 | 12 | 0 | 0 |
+| <img src="pics/Active.gif" width="14" height="14" alt="">&nbsp;🇦🇹 | 45 | 0.86% | 96% | 4% | 0% | 27 | 18 | 0 | 0 |
+| <img src="pics/Active.gif" width="14" height="14" alt="">&nbsp;🇳🇴 | 27 | 0.51% | 100% | 0% | 0% | 21 | 6 | 0 | 0 |
+| <img src="pics/Active.gif" width="14" height="14" alt="">&nbsp;🇦🇺 | 25 | 0.48% | 88% | 12% | 0% | 25 | 0 | 0 | 0 |
+| <img src="pics/Active.gif" width="14" height="14" alt="">&nbsp;🇱🇹 | 22 | 0.42% | 100% | 0% | 0% | 18 | 4 | 0 | 0 |
+| <img src="pics/Active.gif" width="14" height="14" alt="">&nbsp;🇲🇽 | 22 | 0.42% | 82% | 18% | 0% | 2 | 13 | 7 | 0 |
+| <img src="pics/Active.gif" width="14" height="14" alt="">&nbsp;🇪🇪 | 21 | 0.4% | 95% | 5% | 0% | 12 | 9 | 0 | 0 |
+| <img src="pics/Active.gif" width="14" height="14" alt="">&nbsp;🇰🇷 | 21 | 0.4% | 90% | 10% | 0% | 21 | 0 | 0 | 0 |
+| <img src="pics/Active.gif" width="14" height="14" alt="">&nbsp;🇹🇷 | 21 | 0.4% | 95% | 5% | 0% | 14 | 7 | 0 | 0 |
+| <img src="pics/Active.gif" width="14" height="14" alt="">&nbsp;🇭🇰 | 18 | 0.34% | 83% | 17% | 0% | 18 | 0 | 0 | 0 |
+| <img src="pics/Active.gif" width="14" height="14" alt="">&nbsp;🇮🇳 | 17 | 0.32% | 94% | 6% | 0% | 17 | 0 | 0 | 0 |
+| <img src="pics/Active.gif" width="14" height="14" alt="">&nbsp;🇹🇲 | 16 | 0.3% | 100% | 0% | 0% | 7 | 9 | 0 | 0 |
+| <img src="pics/Active.gif" width="14" height="14" alt="">&nbsp;🇮🇪 | 15 | 0.29% | 93% | 7% | 0% | 11 | 4 | 0 | 0 |
+| <img src="pics/Active.gif" width="14" height="14" alt="">&nbsp;🇱🇺 | 14 | 0.27% | 93% | 7% | 0% | 8 | 6 | 0 | 0 |
+| <img src="pics/Active.gif" width="14" height="14" alt="">&nbsp;🇱🇻 | 14 | 0.27% | 100% | 0% | 0% | 9 | 5 | 0 | 0 |
+| <img src="pics/Active.gif" width="14" height="14" alt="">&nbsp;🇮🇸 | 13 | 0.25% | 92% | 8% | 0% | 3 | 10 | 0 | 0 |
+| <img src="pics/Active.gif" width="14" height="14" alt="">&nbsp;🇷🇴 | 12 | 0.23% | 100% | 0% | 0% | 4 | 8 | 0 | 0 |
+| <img src="pics/Active.gif" width="14" height="14" alt="">&nbsp;🇹🇯 | 12 | 0.23% | 92% | 8% | 0% | 4 | 8 | 0 | 0 |
+| <img src="pics/Active.gif" width="14" height="14" alt="">&nbsp;🇬🇷 | 11 | 0.21% | 100% | 0% | 0% | 11 | 0 | 0 | 0 |
+| <img src="pics/Active.gif" width="14" height="14" alt="">&nbsp;🇧🇷 | 10 | 0.19% | 100% | 0% | 0% | 5 | 5 | 0 | 0 |
+| <img src="pics/Active.gif" width="14" height="14" alt="">&nbsp;🇭🇷 | 10 | 0.19% | 80% | 20% | 0% | 6 | 4 | 0 | 0 |
+| <img src="pics/Active.gif" width="14" height="14" alt="">&nbsp;🇲🇩 | 10 | 0.19% | 100% | 0% | 0% | 4 | 6 | 0 | 0 |
+| <img src="pics/Active.gif" width="14" height="14" alt="">&nbsp;🇩🇰 | 9 | 0.17% | 100% | 0% | 0% | 7 | 2 | 0 | 0 |
+| <img src="pics/Active.gif" width="14" height="14" alt="">&nbsp;🇵🇭 | 9 | 0.17% | 78% | 22% | 0% | 9 | 0 | 0 | 0 |
+| <img src="pics/Active.gif" width="14" height="14" alt="">&nbsp;🇷🇸 | 9 | 0.17% | 100% | 0% | 0% | 6 | 3 | 0 | 0 |
+| <img src="pics/Active.gif" width="14" height="14" alt="">&nbsp;🇦🇷 | 8 | 0.15% | 100% | 0% | 0% | 8 | 0 | 0 | 0 |
+| <img src="pics/Active.gif" width="14" height="14" alt="">&nbsp;🇧🇬 | 8 | 0.15% | 75% | 25% | 0% | 8 | 0 | 0 | 0 |
+| <img src="pics/Active.gif" width="14" height="14" alt="">&nbsp;🇨🇴 | 8 | 0.15% | 100% | 0% | 0% | 3 | 5 | 0 | 0 |
+| <img src="pics/Active.gif" width="14" height="14" alt="">&nbsp;🇪🇬 | 8 | 0.15% | 100% | 0% | 0% | 5 | 3 | 0 | 0 |
+| <img src="pics/Active.gif" width="14" height="14" alt="">&nbsp;🇮🇱 | 8 | 0.15% | 100% | 0% | 0% | 7 | 1 | 0 | 0 |
+| <img src="pics/Active.gif" width="14" height="14" alt="">&nbsp;🇱🇰 | 8 | 0.15% | 100% | 0% | 0% | 8 | 0 | 0 | 0 |
+| <img src="pics/Active.gif" width="14" height="14" alt="">&nbsp;🇳🇿 | 7 | 0.13% | 100% | 0% | 0% | 7 | 0 | 0 | 0 |
+| <img src="pics/Active.gif" width="14" height="14" alt="">&nbsp;🇸🇰 | 7 | 0.13% | 86% | 14% | 0% | 4 | 3 | 0 | 0 |
+| <img src="pics/Active.gif" width="14" height="14" alt="">&nbsp;🇺🇦 | 7 | 0.13% | 100% | 0% | 0% | 6 | 1 | 0 | 0 |
+| <img src="pics/Active.gif" width="14" height="14" alt="">&nbsp;🇨🇿 | 6 | 0.11% | 100% | 0% | 0% | 4 | 2 | 0 | 0 |
+| <img src="pics/Active.gif" width="14" height="14" alt="">&nbsp;🇭🇺 | 6 | 0.11% | 100% | 0% | 0% | 6 | 0 | 0 | 0 |
+| <img src="pics/Active.gif" width="14" height="14" alt="">&nbsp;🇮🇩 | 6 | 0.11% | 100% | 0% | 0% | 6 | 0 | 0 | 0 |
+| <img src="pics/Active.gif" width="14" height="14" alt="">&nbsp;🇿🇦 | 6 | 0.11% | 100% | 0% | 0% | 6 | 0 | 0 | 0 |
+| <img src="pics/Active.gif" width="14" height="14" alt="">&nbsp;🇰🇭 | 5 | 0.1% | 80% | 20% | 0% | 5 | 0 | 0 | 0 |
+| <img src="pics/Active.gif" width="14" height="14" alt="">&nbsp;🇳🇵 | 5 | 0.1% | 100% | 0% | 0% | 5 | 0 | 0 | 0 |
+| <img src="pics/Active.gif" width="14" height="14" alt="">&nbsp;🇵🇹 | 5 | 0.1% | 100% | 0% | 0% | 5 | 0 | 0 | 0 |
+| <img src="pics/Active.gif" width="14" height="14" alt="">&nbsp;🇦🇱 | 4 | 0.08% | 100% | 0% | 0% | 0 | 4 | 0 | 0 |
+| <img src="pics/Active.gif" width="14" height="14" alt="">&nbsp;🇨🇱 | 4 | 0.08% | 100% | 0% | 0% | 4 | 0 | 0 | 0 |
+| <img src="pics/Active.gif" width="14" height="14" alt="">&nbsp;🇦🇲 | 3 | 0.06% | 100% | 0% | 0% | 3 | 0 | 0 | 0 |
+| <img src="pics/Active.gif" width="14" height="14" alt="">&nbsp;🇧🇾 | 3 | 0.06% | 100% | 0% | 0% | 3 | 0 | 0 | 0 |
+| <img src="pics/Active.gif" width="14" height="14" alt="">&nbsp;🇳🇬 | 3 | 0.06% | 100% | 0% | 0% | 3 | 0 | 0 | 0 |
+| <img src="pics/Active.gif" width="14" height="14" alt="">&nbsp;🇦🇪 | 2 | 0.04% | 50% | 50% | 0% | 2 | 0 | 0 | 0 |
+| <img src="pics/Active.gif" width="14" height="14" alt="">&nbsp;🇲🇾 | 2 | 0.04% | 100% | 0% | 0% | 2 | 0 | 0 | 0 |
+| <img src="pics/Active.gif" width="14" height="14" alt="">&nbsp;🇵🇪 | 2 | 0.04% | 100% | 0% | 0% | 2 | 0 | 0 | 0 |
+| <img src="pics/Active.gif" width="14" height="14" alt="">&nbsp;🇹🇭 | 1 | 0.02% | 0% | 100% | 0% | 1 | 0 | 0 | 0 |
+| <img src="pics/Active.gif" width="14" height="14" alt="">&nbsp;🇽🇽 | 1 | 0.02% | 100% | 0% | 0% | 0 | 1 | 0 | 0 |
 
 | | 国家 | MB/s | 地址 | 安全 | 运行器延迟 (US) | 俄罗斯延迟 | 文件 |
 | --- | --- | ---: | --- | :---: | ---: | ---: | --- |
-| ⚡ 最佳 | 🇺🇸 | 10.48 | 95.215.201.18:19999 | 🔒 | 970 ms | ??? | [BestServer.txt](https://raw.githubusercontent.com/XinZinVPN/XinZin-VPN/refs/heads/main/BestServer.txt) |
-| 💎 最稀有 | 🇹🇲 | 0.85 | 212.60.154.9:19999 | 🔒 | 2030 ms | ??? | [Rarest.txt](https://raw.githubusercontent.com/XinZinVPN/XinZin-VPN/refs/heads/main/Rarest.txt) |
+| ⚡ 最佳 | 🇺🇸 | 11.77 | 45.86.51.18:19999 | 🔒 | 200 ms | ??? | [BestServer.txt](https://raw.githubusercontent.com/XinZinVPN/XinZin-VPN/refs/heads/main/BestServer.txt) |
+| 💎 最稀有 | 🇹🇲 | 1.23 | 212.60.154.18:19999 | 🔒 | 1100 ms | ??? | [Rarest.txt](https://raw.githubusercontent.com/XinZinVPN/XinZin-VPN/refs/heads/main/Rarest.txt) |
 
 **订阅：**
 
 | 订阅 | 链接 | ⚡ | 💎 | 🌐 |
 | --- | --- | ---: | ---: | ---: |
-| Subzio | [Subzio/subzio](https://github.com/Subzio/subzio) | 17% | 0.98% | 28% |
-| NosokVPN | [aviamastersgh/vpn-free-russia](https://github.com/aviamastersgh/vpn-free-russia) | 11% | 1% | 25% |
-| FastNodes | [rtwo2/FastNodes](https://github.com/rtwo2/FastNodes) | 9% | 1% | 17% |
-| MyAppVPN | [indelingDanil/MyAppVPN-subs](https://github.com/indelingDanil/MyAppVPN-subs) | 4% | 0.87% | 12% |
-| AetrisVPN | [flaafix/AetrisVPN](https://github.com/flaafix/AetrisVPN) | 15% | 0.93% | 7% |
-| FlareFeed | [svinakraft-maker/FlareFeed](https://github.com/svinakraft-maker/FlareFeed) | 0% | 3% | 4% |
-| RJSXRD | [whoahaow/rjsxrd](https://github.com/whoahaow/rjsxrd) | 22% | 1% | 4% |
-| VlessForU | [https://t.me/Vlessforu](https://t.me/Vlessforu) | 2% | 0% | 2% |
-| IgareckVPN | [igareck/vpn-configs-for-russia](https://github.com/igareck/vpn-configs-for-russia) | 16% | 0% | 2% |
+| Subzio | [Subzio/subzio](https://github.com/Subzio/subzio) | 12% | 0.94% | 28% |
+| NosokVPN | [aviamastersgh/vpn-free-russia](https://github.com/aviamastersgh/vpn-free-russia) | 13% | 1% | 25% |
+| FastNodes | [rtwo2/FastNodes](https://github.com/rtwo2/FastNodes) | 7% | 1% | 16% |
+| MyAppVPN | [indelingDanil/MyAppVPN-subs](https://github.com/indelingDanil/MyAppVPN-subs) | 13% | 0.66% | 12% |
+| AetrisVPN | [flaafix/AetrisVPN](https://github.com/flaafix/AetrisVPN) | 27% | 0.6% | 6% |
+| RJSXRD | [whoahaow/rjsxrd](https://github.com/whoahaow/rjsxrd) | 52% | 2% | 4% |
+| FlareFeed | [svinakraft-maker/FlareFeed](https://github.com/svinakraft-maker/FlareFeed) | 0% | 2% | 4% |
+| IgareckVPN | [igareck/vpn-configs-for-russia](https://github.com/igareck/vpn-configs-for-russia) | 5% | 0% | 3% |
+| VlessForU | [https://t.me/Vlessforu](https://t.me/Vlessforu) | 0.82% | 0% | 2% |
+| Luxxuria | [luxxuria/harvester](https://github.com/luxxuria/harvester) | 0% | 0% | 0.06% |
 
 耗时最多的阶段：
 
-1. URL Test: 7 分钟 (35%)
-2. Speed Test: 5 分钟 (29%)
-3. 国家识别: 3 分钟 (17%)
-4. 流量篡改检测: 1 分钟 (8%)
-5. 寻找俄罗斯服务器: 1 分钟 (6%)
+1. URL Test: 7 分钟 (36%)
+2. 寻找俄罗斯服务器: 6 分钟 (29%)
+3. Speed Test: 5 分钟 (25%)
+4. 国家识别: 1 分钟 (5%)
+5. 服务器 TCP Ping: 22 秒 (2%)
 
-<sub>⚡ 质量为 🌩️ 和 ⛈️ 的服务器占比；💎 位于稀有国家的服务器占比（近似的 VPN 提供商地点普及度量表的 4–6 级；该量表为估算，参考 AIMultiple 2026 评测）；🌐 该订阅在全部服务器中的占比。安全：🔒 TLS 或 Reality 加密；🔓 无加密；⚠️ 服务器篡改流量。最佳服务器按下载速度、再按延迟选出；最稀有服务器按国家稀有程度选出。仅当检测经由俄罗斯服务器进行时才会测量俄罗斯延迟。</sub>
+<sub>⚡ 质量为 🌩️ 和 ⛈️ 的服务器占比；💎 位于稀有国家的服务器占比（近似的 VPN 提供商地点普及度量表的 4–6 级；该量表为估算，参考 AIMultiple 2026 评测）；🌐 该订阅在全部服务器中的占比。安全：🔒 TLS 或 Reality 加密；🔓 无加密；⚠️ 服务器篡改流量。最佳服务器按下载速度、再按延迟选出；最稀有服务器按国家稀有程度选出。仅当检测经由俄罗斯服务器进行时才会测量俄罗斯延迟。 “更新次数”仅统计自 24.12.2026 起完整完成的运行。</sub>
 
 <!-- /XINZIN_STATS_ZH -->
 
@@ -1145,107 +1149,108 @@ Abonelik her saat otomatik olarak güncellenir. Bir güncelleme döngüsü yakla
 
 <!-- XINZIN_STATS_TR -->
 
-[![Güncelleme](https://img.shields.io/badge/G%C3%BCncelleme-23%3A11_23.12.2026_MSK-blue)](https://github.com/XinZinVPN/XinZin-VPN/actions) ![Süre](https://img.shields.io/badge/S%C3%BCre-20_dk-lightgrey) ![Sunucu](https://img.shields.io/badge/Sunucu-4774-brightgreen) ![Rusya'dan test](https://img.shields.io/badge/Rusya%27dan_test-yap%C4%B1lmad%C4%B1-red)
+[![Güncelleme](https://img.shields.io/badge/G%C3%BCncelleme-02%3A23_24.12.2026_MSK-blue)](https://github.com/XinZinVPN/XinZin-VPN/actions) ![Süre](https://img.shields.io/badge/S%C3%BCre-22_dk-lightgrey) ![Sunucu](https://img.shields.io/badge/Sunucu-5260-brightgreen) ![Rusya'dan test](https://img.shields.io/badge/Rusya%27dan_test-yap%C4%B1lmad%C4%B1-red) ![Rusya'dan son test](https://img.shields.io/badge/Rusya%27dan_son_test-Hen%C3%BCz_yap%C4%B1lmad%C4%B1-lightgrey) ![Güncelleme sayısı](https://img.shields.io/badge/G%C3%BCncelleme_say%C4%B1s%C4%B1-1-blueviolet)
 
 **Aktif sunucular:**
 
 | Ülke | Sunucu | 🌐 | 🔒 | 🔓 | ⚠️ | ☁️ | 🌧️ | 🌩️ | ⛈️ |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| 🌐 Toplam | 4774 | 100% | 93% | 7% | 0% | 2208 | 2026 | 431 | 109 |
-| <img src="pics/Active.webp" width="16" height="16" align="absmiddle" alt="">&nbsp;🇺🇸 | 1616 | 34% | 91% | 9% | 0% | 165 | 918 | 424 | 109 |
-| <img src="pics/Active.webp" width="16" height="16" align="absmiddle" alt="">&nbsp;🇩🇪 | 630 | 13% | 90% | 10% | 0% | 414 | 216 | 0 | 0 |
-| <img src="pics/Active.webp" width="16" height="16" align="absmiddle" alt="">&nbsp;🇳🇱 | 387 | 8% | 97% | 3% | 0% | 161 | 226 | 0 | 0 |
-| <img src="pics/Active.webp" width="16" height="16" align="absmiddle" alt="">&nbsp;🇫🇷 | 308 | 6% | 96% | 4% | 0% | 221 | 87 | 0 | 0 |
-| <img src="pics/Active.webp" width="16" height="16" align="absmiddle" alt="">&nbsp;🇨🇭 | 174 | 4% | 95% | 5% | 0% | 129 | 45 | 0 | 0 |
-| <img src="pics/Active.webp" width="16" height="16" align="absmiddle" alt="">&nbsp;🇧🇪 | 168 | 4% | 96% | 4% | 0% | 94 | 74 | 0 | 0 |
-| <img src="pics/Active.webp" width="16" height="16" align="absmiddle" alt="">&nbsp;🇨🇦 | 165 | 3% | 91% | 9% | 0% | 23 | 142 | 0 | 0 |
-| <img src="pics/Active.webp" width="16" height="16" align="absmiddle" alt="">&nbsp;🇬🇧 | 146 | 3% | 92% | 8% | 0% | 59 | 87 | 0 | 0 |
-| <img src="pics/Active.webp" width="16" height="16" align="absmiddle" alt="">&nbsp;🇸🇪 | 142 | 3% | 96% | 4% | 0% | 114 | 28 | 0 | 0 |
-| <img src="pics/Active.webp" width="16" height="16" align="absmiddle" alt="">&nbsp;🇮🇹 | 137 | 3% | 91% | 9% | 0% | 97 | 40 | 0 | 0 |
-| <img src="pics/Active.webp" width="16" height="16" align="absmiddle" alt="">&nbsp;🇸🇬 | 111 | 2% | 90% | 10% | 0% | 108 | 3 | 0 | 0 |
-| <img src="pics/Active.webp" width="16" height="16" align="absmiddle" alt="">&nbsp;🇪🇸 | 98 | 2% | 95% | 5% | 0% | 85 | 13 | 0 | 0 |
-| <img src="pics/Active.webp" width="16" height="16" align="absmiddle" alt="">&nbsp;🇵🇱 | 72 | 2% | 100% | 0% | 0% | 66 | 6 | 0 | 0 |
-| <img src="pics/Active.webp" width="16" height="16" align="absmiddle" alt="">&nbsp;🇯🇵 | 47 | 0.98% | 94% | 6% | 0% | 43 | 4 | 0 | 0 |
-| <img src="pics/Active.webp" width="16" height="16" align="absmiddle" alt="">&nbsp;🇦🇹 | 45 | 0.94% | 96% | 4% | 0% | 35 | 10 | 0 | 0 |
-| <img src="pics/Active.webp" width="16" height="16" align="absmiddle" alt="">&nbsp;🇫🇮 | 41 | 0.86% | 100% | 0% | 0% | 40 | 1 | 0 | 0 |
-| <img src="pics/Active.webp" width="16" height="16" align="absmiddle" alt="">&nbsp;🇳🇴 | 26 | 0.54% | 100% | 0% | 0% | 16 | 10 | 0 | 0 |
-| <img src="pics/Active.webp" width="16" height="16" align="absmiddle" alt="">&nbsp;🇦🇺 | 23 | 0.48% | 87% | 13% | 0% | 22 | 1 | 0 | 0 |
-| <img src="pics/Active.webp" width="16" height="16" align="absmiddle" alt="">&nbsp;🇪🇪 | 23 | 0.48% | 96% | 4% | 0% | 16 | 7 | 0 | 0 |
-| <img src="pics/Active.webp" width="16" height="16" align="absmiddle" alt="">&nbsp;🇲🇽 | 20 | 0.42% | 75% | 25% | 0% | 1 | 12 | 7 | 0 |
-| <img src="pics/Active.webp" width="16" height="16" align="absmiddle" alt="">&nbsp;🇹🇷 | 19 | 0.4% | 100% | 0% | 0% | 17 | 2 | 0 | 0 |
-| <img src="pics/Active.webp" width="16" height="16" align="absmiddle" alt="">&nbsp;🇮🇪 | 18 | 0.38% | 94% | 6% | 0% | 7 | 11 | 0 | 0 |
-| <img src="pics/Active.webp" width="16" height="16" align="absmiddle" alt="">&nbsp;🇰🇷 | 18 | 0.38% | 89% | 11% | 0% | 18 | 0 | 0 | 0 |
-| <img src="pics/Active.webp" width="16" height="16" align="absmiddle" alt="">&nbsp;🇹🇲 | 17 | 0.36% | 100% | 0% | 0% | 8 | 9 | 0 | 0 |
-| <img src="pics/Active.webp" width="16" height="16" align="absmiddle" alt="">&nbsp;🇭🇰 | 15 | 0.31% | 93% | 7% | 0% | 15 | 0 | 0 | 0 |
-| <img src="pics/Active.webp" width="16" height="16" align="absmiddle" alt="">&nbsp;🇱🇹 | 15 | 0.31% | 100% | 0% | 0% | 11 | 4 | 0 | 0 |
-| <img src="pics/Active.webp" width="16" height="16" align="absmiddle" alt="">&nbsp;🇱🇺 | 15 | 0.31% | 93% | 7% | 0% | 5 | 10 | 0 | 0 |
-| <img src="pics/Active.webp" width="16" height="16" align="absmiddle" alt="">&nbsp;🇮🇳 | 14 | 0.29% | 93% | 7% | 0% | 14 | 0 | 0 | 0 |
-| <img src="pics/Active.webp" width="16" height="16" align="absmiddle" alt="">&nbsp;🇹🇯 | 14 | 0.29% | 93% | 7% | 0% | 7 | 7 | 0 | 0 |
-| <img src="pics/Active.webp" width="16" height="16" align="absmiddle" alt="">&nbsp;🇮🇸 | 13 | 0.27% | 92% | 8% | 0% | 5 | 8 | 0 | 0 |
-| <img src="pics/Active.webp" width="16" height="16" align="absmiddle" alt="">&nbsp;🇷🇴 | 13 | 0.27% | 100% | 0% | 0% | 13 | 0 | 0 | 0 |
-| <img src="pics/Active.webp" width="16" height="16" align="absmiddle" alt="">&nbsp;🇱🇻 | 12 | 0.25% | 100% | 0% | 0% | 5 | 7 | 0 | 0 |
-| <img src="pics/Active.webp" width="16" height="16" align="absmiddle" alt="">&nbsp;🇩🇰 | 11 | 0.23% | 100% | 0% | 0% | 9 | 2 | 0 | 0 |
-| <img src="pics/Active.webp" width="16" height="16" align="absmiddle" alt="">&nbsp;🇬🇷 | 11 | 0.23% | 100% | 0% | 0% | 11 | 0 | 0 | 0 |
-| <img src="pics/Active.webp" width="16" height="16" align="absmiddle" alt="">&nbsp;🇽🇽 | 11 | 0.23% | 100% | 0% | 0% | 7 | 4 | 0 | 0 |
-| <img src="pics/Active.webp" width="16" height="16" align="absmiddle" alt="">&nbsp;🇭🇷 | 10 | 0.21% | 80% | 20% | 0% | 6 | 4 | 0 | 0 |
-| <img src="pics/Active.webp" width="16" height="16" align="absmiddle" alt="">&nbsp;🇲🇩 | 10 | 0.21% | 100% | 0% | 0% | 2 | 8 | 0 | 0 |
-| <img src="pics/Active.webp" width="16" height="16" align="absmiddle" alt="">&nbsp;🇷🇸 | 10 | 0.21% | 100% | 0% | 0% | 6 | 4 | 0 | 0 |
-| <img src="pics/Active.webp" width="16" height="16" align="absmiddle" alt="">&nbsp;🇧🇷 | 9 | 0.19% | 100% | 0% | 0% | 7 | 2 | 0 | 0 |
-| <img src="pics/Active.webp" width="16" height="16" align="absmiddle" alt="">&nbsp;🇪🇬 | 9 | 0.19% | 100% | 0% | 0% | 5 | 4 | 0 | 0 |
-| <img src="pics/Active.webp" width="16" height="16" align="absmiddle" alt="">&nbsp;🇵🇭 | 9 | 0.19% | 78% | 22% | 0% | 8 | 1 | 0 | 0 |
-| <img src="pics/Active.webp" width="16" height="16" align="absmiddle" alt="">&nbsp;🇵🇹 | 9 | 0.19% | 89% | 11% | 0% | 9 | 0 | 0 | 0 |
-| <img src="pics/Active.webp" width="16" height="16" align="absmiddle" alt="">&nbsp;🇸🇰 | 9 | 0.19% | 89% | 11% | 0% | 9 | 0 | 0 | 0 |
-| <img src="pics/Active.webp" width="16" height="16" align="absmiddle" alt="">&nbsp;🇧🇬 | 8 | 0.17% | 75% | 25% | 0% | 8 | 0 | 0 | 0 |
-| <img src="pics/Active.webp" width="16" height="16" align="absmiddle" alt="">&nbsp;🇮🇱 | 8 | 0.17% | 100% | 0% | 0% | 8 | 0 | 0 | 0 |
-| <img src="pics/Active.webp" width="16" height="16" align="absmiddle" alt="">&nbsp;🇱🇰 | 8 | 0.17% | 100% | 0% | 0% | 8 | 0 | 0 | 0 |
-| <img src="pics/Active.webp" width="16" height="16" align="absmiddle" alt="">&nbsp;🇦🇷 | 7 | 0.15% | 100% | 0% | 0% | 7 | 0 | 0 | 0 |
-| <img src="pics/Active.webp" width="16" height="16" align="absmiddle" alt="">&nbsp;🇨🇴 | 7 | 0.15% | 100% | 0% | 0% | 2 | 5 | 0 | 0 |
-| <img src="pics/Active.webp" width="16" height="16" align="absmiddle" alt="">&nbsp;🇳🇿 | 7 | 0.15% | 100% | 0% | 0% | 7 | 0 | 0 | 0 |
-| <img src="pics/Active.webp" width="16" height="16" align="absmiddle" alt="">&nbsp;🇺🇦 | 7 | 0.15% | 100% | 0% | 0% | 6 | 1 | 0 | 0 |
-| <img src="pics/Active.webp" width="16" height="16" align="absmiddle" alt="">&nbsp;🇭🇺 | 6 | 0.13% | 100% | 0% | 0% | 6 | 0 | 0 | 0 |
-| <img src="pics/Active.webp" width="16" height="16" align="absmiddle" alt="">&nbsp;🇨🇿 | 5 | 0.1% | 100% | 0% | 0% | 4 | 1 | 0 | 0 |
-| <img src="pics/Active.webp" width="16" height="16" align="absmiddle" alt="">&nbsp;🇮🇩 | 5 | 0.1% | 100% | 0% | 0% | 4 | 1 | 0 | 0 |
-| <img src="pics/Active.webp" width="16" height="16" align="absmiddle" alt="">&nbsp;🇰🇭 | 5 | 0.1% | 80% | 20% | 0% | 5 | 0 | 0 | 0 |
-| <img src="pics/Active.webp" width="16" height="16" align="absmiddle" alt="">&nbsp;🇳🇵 | 5 | 0.1% | 100% | 0% | 0% | 5 | 0 | 0 | 0 |
-| <img src="pics/Active.webp" width="16" height="16" align="absmiddle" alt="">&nbsp;🇿🇦 | 5 | 0.1% | 100% | 0% | 0% | 5 | 0 | 0 | 0 |
-| <img src="pics/Active.webp" width="16" height="16" align="absmiddle" alt="">&nbsp;🇦🇱 | 4 | 0.08% | 100% | 0% | 0% | 4 | 0 | 0 | 0 |
-| <img src="pics/Active.webp" width="16" height="16" align="absmiddle" alt="">&nbsp;🇨🇱 | 4 | 0.08% | 100% | 0% | 0% | 4 | 0 | 0 | 0 |
-| <img src="pics/Active.webp" width="16" height="16" align="absmiddle" alt="">&nbsp;🇳🇬 | 3 | 0.06% | 100% | 0% | 0% | 3 | 0 | 0 | 0 |
-| <img src="pics/Active.webp" width="16" height="16" align="absmiddle" alt="">&nbsp;🇦🇲 | 2 | 0.04% | 100% | 0% | 0% | 2 | 0 | 0 | 0 |
-| <img src="pics/Active.webp" width="16" height="16" align="absmiddle" alt="">&nbsp;🇧🇾 | 2 | 0.04% | 100% | 0% | 0% | 2 | 0 | 0 | 0 |
-| <img src="pics/Active.webp" width="16" height="16" align="absmiddle" alt="">&nbsp;🇲🇾 | 2 | 0.04% | 100% | 0% | 0% | 2 | 0 | 0 | 0 |
-| <img src="pics/Active.webp" width="16" height="16" align="absmiddle" alt="">&nbsp;🇵🇪 | 2 | 0.04% | 100% | 0% | 0% | 2 | 0 | 0 | 0 |
-| <img src="pics/Active.webp" width="16" height="16" align="absmiddle" alt="">&nbsp;🇦🇪 | 1 | 0.02% | 100% | 0% | 0% | 0 | 1 | 0 | 0 |
-| <img src="pics/Active.webp" width="16" height="16" align="absmiddle" alt="">&nbsp;🇹🇭 | 1 | 0.02% | 0% | 100% | 0% | 1 | 0 | 0 | 0 |
+| 🌐 Toplam | 5260 | 100% | 92% | 8% | 0% | 2215 | 2346 | 620 | 79 |
+| <img src="pics/Active.gif" width="14" height="14" alt="">&nbsp;🇺🇸 | 1834 | 35% | 89% | 11% | 0% | 273 | 937 | 547 | 77 |
+| <img src="pics/Active.gif" width="14" height="14" alt="">&nbsp;🇩🇪 | 700 | 13% | 90% | 10% | 0% | 387 | 313 | 0 | 0 |
+| <img src="pics/Active.gif" width="14" height="14" alt="">&nbsp;🇳🇱 | 466 | 9% | 97% | 3% | 0% | 224 | 242 | 0 | 0 |
+| <img src="pics/Active.gif" width="14" height="14" alt="">&nbsp;🇫🇷 | 331 | 6% | 95% | 5% | 0% | 128 | 203 | 0 | 0 |
+| <img src="pics/Active.gif" width="14" height="14" alt="">&nbsp;🇨🇭 | 181 | 3% | 95% | 5% | 0% | 86 | 95 | 0 | 0 |
+| <img src="pics/Active.gif" width="14" height="14" alt="">&nbsp;🇧🇪 | 168 | 3% | 95% | 5% | 0% | 92 | 76 | 0 | 0 |
+| <img src="pics/Active.gif" width="14" height="14" alt="">&nbsp;🇬🇧 | 168 | 3% | 92% | 8% | 0% | 78 | 90 | 0 | 0 |
+| <img src="pics/Active.gif" width="14" height="14" alt="">&nbsp;🇨🇦 | 150 | 3% | 91% | 9% | 0% | 14 | 68 | 66 | 2 |
+| <img src="pics/Active.gif" width="14" height="14" alt="">&nbsp;🇮🇹 | 142 | 3% | 89% | 11% | 0% | 75 | 67 | 0 | 0 |
+| <img src="pics/Active.gif" width="14" height="14" alt="">&nbsp;🇸🇪 | 135 | 3% | 96% | 4% | 0% | 95 | 40 | 0 | 0 |
+| <img src="pics/Active.gif" width="14" height="14" alt="">&nbsp;🇸🇬 | 113 | 2% | 89% | 11% | 0% | 113 | 0 | 0 | 0 |
+| <img src="pics/Active.gif" width="14" height="14" alt="">&nbsp;🇪🇸 | 96 | 2% | 95% | 5% | 0% | 65 | 31 | 0 | 0 |
+| <img src="pics/Active.gif" width="14" height="14" alt="">&nbsp;🇯🇵 | 95 | 2% | 97% | 3% | 0% | 92 | 3 | 0 | 0 |
+| <img src="pics/Active.gif" width="14" height="14" alt="">&nbsp;🇵🇱 | 92 | 2% | 100% | 0% | 0% | 70 | 22 | 0 | 0 |
+| <img src="pics/Active.gif" width="14" height="14" alt="">&nbsp;🇫🇮 | 53 | 1% | 100% | 0% | 0% | 41 | 12 | 0 | 0 |
+| <img src="pics/Active.gif" width="14" height="14" alt="">&nbsp;🇦🇹 | 45 | 0.86% | 96% | 4% | 0% | 27 | 18 | 0 | 0 |
+| <img src="pics/Active.gif" width="14" height="14" alt="">&nbsp;🇳🇴 | 27 | 0.51% | 100% | 0% | 0% | 21 | 6 | 0 | 0 |
+| <img src="pics/Active.gif" width="14" height="14" alt="">&nbsp;🇦🇺 | 25 | 0.48% | 88% | 12% | 0% | 25 | 0 | 0 | 0 |
+| <img src="pics/Active.gif" width="14" height="14" alt="">&nbsp;🇱🇹 | 22 | 0.42% | 100% | 0% | 0% | 18 | 4 | 0 | 0 |
+| <img src="pics/Active.gif" width="14" height="14" alt="">&nbsp;🇲🇽 | 22 | 0.42% | 82% | 18% | 0% | 2 | 13 | 7 | 0 |
+| <img src="pics/Active.gif" width="14" height="14" alt="">&nbsp;🇪🇪 | 21 | 0.4% | 95% | 5% | 0% | 12 | 9 | 0 | 0 |
+| <img src="pics/Active.gif" width="14" height="14" alt="">&nbsp;🇰🇷 | 21 | 0.4% | 90% | 10% | 0% | 21 | 0 | 0 | 0 |
+| <img src="pics/Active.gif" width="14" height="14" alt="">&nbsp;🇹🇷 | 21 | 0.4% | 95% | 5% | 0% | 14 | 7 | 0 | 0 |
+| <img src="pics/Active.gif" width="14" height="14" alt="">&nbsp;🇭🇰 | 18 | 0.34% | 83% | 17% | 0% | 18 | 0 | 0 | 0 |
+| <img src="pics/Active.gif" width="14" height="14" alt="">&nbsp;🇮🇳 | 17 | 0.32% | 94% | 6% | 0% | 17 | 0 | 0 | 0 |
+| <img src="pics/Active.gif" width="14" height="14" alt="">&nbsp;🇹🇲 | 16 | 0.3% | 100% | 0% | 0% | 7 | 9 | 0 | 0 |
+| <img src="pics/Active.gif" width="14" height="14" alt="">&nbsp;🇮🇪 | 15 | 0.29% | 93% | 7% | 0% | 11 | 4 | 0 | 0 |
+| <img src="pics/Active.gif" width="14" height="14" alt="">&nbsp;🇱🇺 | 14 | 0.27% | 93% | 7% | 0% | 8 | 6 | 0 | 0 |
+| <img src="pics/Active.gif" width="14" height="14" alt="">&nbsp;🇱🇻 | 14 | 0.27% | 100% | 0% | 0% | 9 | 5 | 0 | 0 |
+| <img src="pics/Active.gif" width="14" height="14" alt="">&nbsp;🇮🇸 | 13 | 0.25% | 92% | 8% | 0% | 3 | 10 | 0 | 0 |
+| <img src="pics/Active.gif" width="14" height="14" alt="">&nbsp;🇷🇴 | 12 | 0.23% | 100% | 0% | 0% | 4 | 8 | 0 | 0 |
+| <img src="pics/Active.gif" width="14" height="14" alt="">&nbsp;🇹🇯 | 12 | 0.23% | 92% | 8% | 0% | 4 | 8 | 0 | 0 |
+| <img src="pics/Active.gif" width="14" height="14" alt="">&nbsp;🇬🇷 | 11 | 0.21% | 100% | 0% | 0% | 11 | 0 | 0 | 0 |
+| <img src="pics/Active.gif" width="14" height="14" alt="">&nbsp;🇧🇷 | 10 | 0.19% | 100% | 0% | 0% | 5 | 5 | 0 | 0 |
+| <img src="pics/Active.gif" width="14" height="14" alt="">&nbsp;🇭🇷 | 10 | 0.19% | 80% | 20% | 0% | 6 | 4 | 0 | 0 |
+| <img src="pics/Active.gif" width="14" height="14" alt="">&nbsp;🇲🇩 | 10 | 0.19% | 100% | 0% | 0% | 4 | 6 | 0 | 0 |
+| <img src="pics/Active.gif" width="14" height="14" alt="">&nbsp;🇩🇰 | 9 | 0.17% | 100% | 0% | 0% | 7 | 2 | 0 | 0 |
+| <img src="pics/Active.gif" width="14" height="14" alt="">&nbsp;🇵🇭 | 9 | 0.17% | 78% | 22% | 0% | 9 | 0 | 0 | 0 |
+| <img src="pics/Active.gif" width="14" height="14" alt="">&nbsp;🇷🇸 | 9 | 0.17% | 100% | 0% | 0% | 6 | 3 | 0 | 0 |
+| <img src="pics/Active.gif" width="14" height="14" alt="">&nbsp;🇦🇷 | 8 | 0.15% | 100% | 0% | 0% | 8 | 0 | 0 | 0 |
+| <img src="pics/Active.gif" width="14" height="14" alt="">&nbsp;🇧🇬 | 8 | 0.15% | 75% | 25% | 0% | 8 | 0 | 0 | 0 |
+| <img src="pics/Active.gif" width="14" height="14" alt="">&nbsp;🇨🇴 | 8 | 0.15% | 100% | 0% | 0% | 3 | 5 | 0 | 0 |
+| <img src="pics/Active.gif" width="14" height="14" alt="">&nbsp;🇪🇬 | 8 | 0.15% | 100% | 0% | 0% | 5 | 3 | 0 | 0 |
+| <img src="pics/Active.gif" width="14" height="14" alt="">&nbsp;🇮🇱 | 8 | 0.15% | 100% | 0% | 0% | 7 | 1 | 0 | 0 |
+| <img src="pics/Active.gif" width="14" height="14" alt="">&nbsp;🇱🇰 | 8 | 0.15% | 100% | 0% | 0% | 8 | 0 | 0 | 0 |
+| <img src="pics/Active.gif" width="14" height="14" alt="">&nbsp;🇳🇿 | 7 | 0.13% | 100% | 0% | 0% | 7 | 0 | 0 | 0 |
+| <img src="pics/Active.gif" width="14" height="14" alt="">&nbsp;🇸🇰 | 7 | 0.13% | 86% | 14% | 0% | 4 | 3 | 0 | 0 |
+| <img src="pics/Active.gif" width="14" height="14" alt="">&nbsp;🇺🇦 | 7 | 0.13% | 100% | 0% | 0% | 6 | 1 | 0 | 0 |
+| <img src="pics/Active.gif" width="14" height="14" alt="">&nbsp;🇨🇿 | 6 | 0.11% | 100% | 0% | 0% | 4 | 2 | 0 | 0 |
+| <img src="pics/Active.gif" width="14" height="14" alt="">&nbsp;🇭🇺 | 6 | 0.11% | 100% | 0% | 0% | 6 | 0 | 0 | 0 |
+| <img src="pics/Active.gif" width="14" height="14" alt="">&nbsp;🇮🇩 | 6 | 0.11% | 100% | 0% | 0% | 6 | 0 | 0 | 0 |
+| <img src="pics/Active.gif" width="14" height="14" alt="">&nbsp;🇿🇦 | 6 | 0.11% | 100% | 0% | 0% | 6 | 0 | 0 | 0 |
+| <img src="pics/Active.gif" width="14" height="14" alt="">&nbsp;🇰🇭 | 5 | 0.1% | 80% | 20% | 0% | 5 | 0 | 0 | 0 |
+| <img src="pics/Active.gif" width="14" height="14" alt="">&nbsp;🇳🇵 | 5 | 0.1% | 100% | 0% | 0% | 5 | 0 | 0 | 0 |
+| <img src="pics/Active.gif" width="14" height="14" alt="">&nbsp;🇵🇹 | 5 | 0.1% | 100% | 0% | 0% | 5 | 0 | 0 | 0 |
+| <img src="pics/Active.gif" width="14" height="14" alt="">&nbsp;🇦🇱 | 4 | 0.08% | 100% | 0% | 0% | 0 | 4 | 0 | 0 |
+| <img src="pics/Active.gif" width="14" height="14" alt="">&nbsp;🇨🇱 | 4 | 0.08% | 100% | 0% | 0% | 4 | 0 | 0 | 0 |
+| <img src="pics/Active.gif" width="14" height="14" alt="">&nbsp;🇦🇲 | 3 | 0.06% | 100% | 0% | 0% | 3 | 0 | 0 | 0 |
+| <img src="pics/Active.gif" width="14" height="14" alt="">&nbsp;🇧🇾 | 3 | 0.06% | 100% | 0% | 0% | 3 | 0 | 0 | 0 |
+| <img src="pics/Active.gif" width="14" height="14" alt="">&nbsp;🇳🇬 | 3 | 0.06% | 100% | 0% | 0% | 3 | 0 | 0 | 0 |
+| <img src="pics/Active.gif" width="14" height="14" alt="">&nbsp;🇦🇪 | 2 | 0.04% | 50% | 50% | 0% | 2 | 0 | 0 | 0 |
+| <img src="pics/Active.gif" width="14" height="14" alt="">&nbsp;🇲🇾 | 2 | 0.04% | 100% | 0% | 0% | 2 | 0 | 0 | 0 |
+| <img src="pics/Active.gif" width="14" height="14" alt="">&nbsp;🇵🇪 | 2 | 0.04% | 100% | 0% | 0% | 2 | 0 | 0 | 0 |
+| <img src="pics/Active.gif" width="14" height="14" alt="">&nbsp;🇹🇭 | 1 | 0.02% | 0% | 100% | 0% | 1 | 0 | 0 | 0 |
+| <img src="pics/Active.gif" width="14" height="14" alt="">&nbsp;🇽🇽 | 1 | 0.02% | 100% | 0% | 0% | 0 | 1 | 0 | 0 |
 
 | | Ülke | MB/s | Adres | Güvenlik | Runner'dan ping (US) | Rusya'dan ping | Dosya |
 | --- | --- | ---: | --- | :---: | ---: | ---: | --- |
-| ⚡ En iyi | 🇺🇸 | 10.48 | 95.215.201.18:19999 | 🔒 | 970 ms | ??? | [BestServer.txt](https://raw.githubusercontent.com/XinZinVPN/XinZin-VPN/refs/heads/main/BestServer.txt) |
-| 💎 En nadir | 🇹🇲 | 0.85 | 212.60.154.9:19999 | 🔒 | 2030 ms | ??? | [Rarest.txt](https://raw.githubusercontent.com/XinZinVPN/XinZin-VPN/refs/heads/main/Rarest.txt) |
+| ⚡ En iyi | 🇺🇸 | 11.77 | 45.86.51.18:19999 | 🔒 | 200 ms | ??? | [BestServer.txt](https://raw.githubusercontent.com/XinZinVPN/XinZin-VPN/refs/heads/main/BestServer.txt) |
+| 💎 En nadir | 🇹🇲 | 1.23 | 212.60.154.18:19999 | 🔒 | 1100 ms | ??? | [Rarest.txt](https://raw.githubusercontent.com/XinZinVPN/XinZin-VPN/refs/heads/main/Rarest.txt) |
 
 **Abonelikler:**
 
 | Abonelik | Bağlantı | ⚡ | 💎 | 🌐 |
 | --- | --- | ---: | ---: | ---: |
-| Subzio | [Subzio/subzio](https://github.com/Subzio/subzio) | 17% | 0.98% | 28% |
-| NosokVPN | [aviamastersgh/vpn-free-russia](https://github.com/aviamastersgh/vpn-free-russia) | 11% | 1% | 25% |
-| FastNodes | [rtwo2/FastNodes](https://github.com/rtwo2/FastNodes) | 9% | 1% | 17% |
-| MyAppVPN | [indelingDanil/MyAppVPN-subs](https://github.com/indelingDanil/MyAppVPN-subs) | 4% | 0.87% | 12% |
-| AetrisVPN | [flaafix/AetrisVPN](https://github.com/flaafix/AetrisVPN) | 15% | 0.93% | 7% |
-| FlareFeed | [svinakraft-maker/FlareFeed](https://github.com/svinakraft-maker/FlareFeed) | 0% | 3% | 4% |
-| RJSXRD | [whoahaow/rjsxrd](https://github.com/whoahaow/rjsxrd) | 22% | 1% | 4% |
-| VlessForU | [https://t.me/Vlessforu](https://t.me/Vlessforu) | 2% | 0% | 2% |
-| IgareckVPN | [igareck/vpn-configs-for-russia](https://github.com/igareck/vpn-configs-for-russia) | 16% | 0% | 2% |
+| Subzio | [Subzio/subzio](https://github.com/Subzio/subzio) | 12% | 0.94% | 28% |
+| NosokVPN | [aviamastersgh/vpn-free-russia](https://github.com/aviamastersgh/vpn-free-russia) | 13% | 1% | 25% |
+| FastNodes | [rtwo2/FastNodes](https://github.com/rtwo2/FastNodes) | 7% | 1% | 16% |
+| MyAppVPN | [indelingDanil/MyAppVPN-subs](https://github.com/indelingDanil/MyAppVPN-subs) | 13% | 0.66% | 12% |
+| AetrisVPN | [flaafix/AetrisVPN](https://github.com/flaafix/AetrisVPN) | 27% | 0.6% | 6% |
+| RJSXRD | [whoahaow/rjsxrd](https://github.com/whoahaow/rjsxrd) | 52% | 2% | 4% |
+| FlareFeed | [svinakraft-maker/FlareFeed](https://github.com/svinakraft-maker/FlareFeed) | 0% | 2% | 4% |
+| IgareckVPN | [igareck/vpn-configs-for-russia](https://github.com/igareck/vpn-configs-for-russia) | 5% | 0% | 3% |
+| VlessForU | [https://t.me/Vlessforu](https://t.me/Vlessforu) | 0.82% | 0% | 2% |
+| Luxxuria | [luxxuria/harvester](https://github.com/luxxuria/harvester) | 0% | 0% | 0.06% |
 
 En çok zaman harcanan aşamalar:
 
-1. URL Test: 7 dk (35%)
-2. Speed Test: 5 dk (29%)
-3. Ülke tespiti: 3 dk (17%)
-4. Trafik müdahalesi kontrolü: 1 dk (8%)
-5. Rus sunucuları bulma: 1 dk (6%)
+1. URL Test: 7 dk (36%)
+2. Rus sunucuları bulma: 6 dk (29%)
+3. Speed Test: 5 dk (25%)
+4. Ülke tespiti: 1 dk (5%)
+5. Sunucuların TCP Ping'i: 22 sn (2%)
 
-<sub>⚡ kalitesi 🌩️ ve ⛈️ olan sunucuların oranı; 💎 nadir ülkelerdeki sunucuların oranı (VPN sağlayıcılarında konumların yaygınlığına dair yaklaşık bir ölçeğin 4–6. seviyeleri; ölçek tahminidir, referans AIMultiple 2026 incelemesidir); 🌐 aboneliğin tüm sunucular içindeki payı. Güvenlik: 🔒 TLS veya Reality şifrelemesi; 🔓 şifreleme yok; ⚠️ sunucu trafiğe müdahale ediyor. En iyi sunucu indirme hızına, sonra pinge göre; en nadir sunucu ülkesinin nadirliğine göre seçilir. Rusya'dan ping yalnızca kontroller Rus sunucu üzerinden yapıldıysa ölçülür.</sub>
+<sub>⚡ kalitesi 🌩️ ve ⛈️ olan sunucuların oranı; 💎 nadir ülkelerdeki sunucuların oranı (VPN sağlayıcılarında konumların yaygınlığına dair yaklaşık bir ölçeğin 4–6. seviyeleri; ölçek tahminidir, referans AIMultiple 2026 incelemesidir); 🌐 aboneliğin tüm sunucular içindeki payı. Güvenlik: 🔒 TLS veya Reality şifrelemesi; 🔓 şifreleme yok; ⚠️ sunucu trafiğe müdahale ediyor. En iyi sunucu indirme hızına, sonra pinge göre; en nadir sunucu ülkesinin nadirliğine göre seçilir. Rusya'dan ping yalnızca kontroller Rus sunucu üzerinden yapıldıysa ölçülür. "Güncelleme sayısı" yalnızca 24.12.2026'dan itibaren tamamlanan çalışmaları sayar.</sub>
 
 <!-- /XINZIN_STATS_TR -->
 
