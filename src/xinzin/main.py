@@ -8,6 +8,7 @@ import yaml
 
 from parsers import parse_link, parse_error, link_name, identity_key
 from sanitize import ALLOWED_SCHEMES, sanitize_link
+from ru_proxies import limit_proxies, parse_proxies
 from ru_probe import probe_russia
 from asn import filter_by_asn
 import log
@@ -192,6 +193,21 @@ def main():
                 print(f"downloaded {ru_name}: {len(found)} servers")
                 ru_nodes += found
             ru_nodes = list({(node["address"], node["port"]): node for node in reversed(ru_nodes)}.values())
+            proxy_groups = []
+            for proxy_source in settings["ru_proxy_sources"]:
+                try:
+                    found = parse_proxies(download(proxy_source["url"]), proxy_source["name"], proxy_source["scheme"])
+                except Exception as error:
+                    log.warn("Russian proxies", proxy_source["name"] + ": " + type(error).__name__ + " " + str(error)[:100])
+                    continue
+                print(f"downloaded {proxy_source['name']}: {len(found)} proxies")
+                proxy_groups.append(found)
+            preferred = proxy_groups[:1]
+            others = [node for group in proxy_groups[1:] for node in group]
+            proxies = limit_proxies(preferred + [others], settings["ru_proxy_limit"])
+            print(f"Russian proxies to test: {len(proxies)}")
+            taken = {(node["address"], node["port"]) for node in ru_nodes}
+            ru_nodes += [node for node in proxies if (node["address"], node["port"]) not in taken]
             saved_nodes = pool_nodes(ru_pool)
             print(f"saved Russian-exit servers from earlier runs: {len(saved_nodes)}")
             known = {(node["address"], node["port"]) for node in saved_nodes}
