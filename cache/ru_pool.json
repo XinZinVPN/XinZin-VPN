@@ -1,6 +1,6 @@
 {
 "109.69.16.33:443": {
-"fails": 0,
+"fails": 1,
 "first_seen": 1798035537.557993,
 "last_ok": 1798035537.5579937,
 "link": "vless://3ca537a3-33d8-4c79-9a95-06f6744f9d39@109.69.16.33:443?encryption=none&security=reality&type=xhttp&sni=gta6streams.online&fp=chrome&pbk=J8WKDVkTqNxKRXnXHSqUcTFXdM16lYqp1oRuzge96yQ&sid=fdb93de741be710e&path=/6ceb7a618276/b3217081&host=gta6streams.online&mode=auto",
@@ -9,54 +9,61 @@
 "152.175.12.244:55619": {
 "fails": 0,
 "first_seen": 1798035537.55798,
-"last_ok": 1798035537.5579817,
+"last_ok": 1798055577.33959,
 "link": "trojan://ec372a36-5e22-4901-84dc-a1b1f68bcb20@152.175.12.244:55619?security=tls&type=tcp&sni=www.biliimg.com&allowInsecure=1",
 "protocol": "trojan"
 },
 "188.72.112.1:443": {
-"fails": 0,
+"fails": 1,
 "first_seen": 1797977299.624392,
 "last_ok": 1798035537.557988,
 "link": "vless://111023e9-68bf-40e9-bcf5-e2bcdaa87688@188.72.112.1:443?encryption=none&security=tls&type=xhttp&sni=content-delivery-02.keno.su&fp=edge&path=/api/uploadFile/&host=content-delivery-02.keno.su&mode=packet-up&extra=%7B%22scMaxEachPostBytes%22:%224096%22,%22uplinkDataKey%22:%22X-Payload%22,%22uplinkDataPlacement%22:%22header%22,%22uplinkHTTPMethod%22:%22GET%22,%22xmux%22:%7B%22cMaxLifetimeMs%22:300000,%22cMaxReuseTimes%22:%22100%22,%22hKeepAlivePeriod%22:30,%22maxConcurrency%22:%2216-32%22,%22maxConnections%22:%220%22%7D%7D",
 "protocol": "vless"
 },
+"31.129.111.234:443": {
+"fails": 0,
+"first_seen": 1798056590.9158354,
+"last_ok": 1798056590.9158363,
+"link": "vless://bebdd83f-bcd8-45be-8aec-81fea9eb9f26@31.129.111.234:443?encryption=none&security=reality&type=xhttp&sni=gta6api.space&fp=firefox&pbk=HkD6TYmaB1xNvGhI0JyHtGFDQJevBjrmhTemkbZQWms&sid=3288e1bf02b37402&path=/e1dc3e8fde20/8b8a72da&host=gta6api.space&mode=auto",
+"protocol": "vless"
+},
 "31.76.65.68:443": {
 "fails": 0,
 "first_seen": 1797718708.2690334,
-"last_ok": 1798035537.5579958,
+"last_ok": 1798056590.9158332,
 "link": "vless://378fe1ae-f8a3-4047-81fe-75df2225c707@31.76.65.68:443?encryption=none&security=reality&type=xhttp&sni=us1.larp.k.vu&fp=chrome&pbk=NHDnXXU9GZBYte7kjOQ5xxEUOHpWcKv2BDkhR9EDFws&sid=3d42f7a26fea77de&path=/7e6832bf8692178f8ac368a3&host=us1.larp.k.vu&mode=auto",
 "protocol": "vless"
 },
 "3ac64dg.msk5.hopnode.icu:443": {
-"fails": 1,
+"fails": 2,
 "first_seen": 1797987048.707382,
 "last_ok": 1798008007.1126816,
 "link": "vless://45e66283-51ea-4184-8104-bef27b73b989@3ac64dg.msk5.hopnode.icu:443?encryption=none&security=reality&type=grpc&sni=3ac64dg.msk5.hopnode.icu&fp=ios&pbk=4nhF89BIEKCqs1qhHMVjYYh-cxtyd1_OlSQ43szlLn0&sid=36042356472229fd&serviceName=df15f9ab7ee1",
 "protocol": "vless"
 },
 "48.102.218.208:2052": {
-"fails": 3,
+"fails": 4,
 "first_seen": 1797977299.624384,
 "last_ok": 1797977299.6243863,
 "link": "vless://e15cf973-ea3f-4414-8872-47e886354356@48.102.218.208:2052?encryption=none&security=reality&type=grpc&sni=www.abb.com&fp=ios&pbk=JFs_ZCfxsdAEyOk86u0eGaPwqZYOTnKsejirT5oxA3E&sid=9a4c71e82b50d36f&serviceName=grpc",
 "protocol": "vless"
 },
 "48.102.218.208:2086": {
-"fails": 3,
+"fails": 4,
 "first_seen": 1797977299.624398,
 "last_ok": 1797977299.6243992,
 "link": "vless://e15cf973-ea3f-4414-8872-47e886354356@48.102.218.208:2086?encryption=none&security=reality&type=xhttp&sni=www.abb.com&fp=ios&pbk=JFs_ZCfxsdAEyOk86u0eGaPwqZYOTnKsejirT5oxA3E&sid=9a4c71e82b50d36f&path=/&mode=auto",
 "protocol": "vless"
 },
 "92.243.66.100:443": {
-"fails": 1,
+"fails": 2,
 "first_seen": 1798008007.112672,
 "last_ok": 1798008007.112684,
 "link": "vless://45e66283-51ea-4184-8104-bef27b73b989@92.243.66.100:443?encryption=none&flow=xtls-rprx-vision&security=reality&type=tcp&sni=9a7c6ct.msk5.hopnode.icu&fp=chrome&pbk=lVM40OLZvRWajtVCTFyPY7fZpy0xtAO_w39kNS52Wj4&sid=2c88f347d4db6b6c",
 "protocol": "vless"
 },
 "9a7c6ct.msk5.hopnode.icu:443": {
-"fails": 1,
+"fails": 2,
 "first_seen": 1797987048.7073786,
 "last_ok": 1798008007.1126764,
 "link": "vless://45e66283-51ea-4184-8104-bef27b73b989@9a7c6ct.msk5.hopnode.icu:443?encryption=none&flow=xtls-rprx-vision&security=reality&type=tcp&sni=9a7c6ct.msk5.hopnode.icu&fp=chrome&pbk=lVM40OLZvRWajtVCTFyPY7fZpy0xtAO_w39kNS52Wj4&sid=2c88f347d4db6b6c",
@@ -65,7 +72,7 @@
 "russia-tcp.h1.vpnprime.ru:443": {
 "fails": 0,
 "first_seen": 1797921889.0102856,
-"last_ok": 1798035537.5579734,
+"last_ok": 1798056590.915824,
 "link": "vless://70dbe40d-1974-49ab-a293-cf6063298321@russia-tcp.h1.vpnprime.ru:443?encryption=none&security=reality&type=tcp&sni=90ac46t.msk1.safetunn.shop&fp=firefox&pbk=Xvy11cxX-uOLKEGpc7l-UMGuyNDPqh7xfknjsurMs24&sid=ec25ece1e3a2ca63",
 "protocol": "vless"
 }
