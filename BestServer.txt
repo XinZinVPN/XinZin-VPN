@@ -2,5 +2,5 @@
 #profile-update-interval: 1
 #support-url: https://github.com/XinZinVPN/XinZin-VPN
 #profile-web-page-url: https://github.com/XinZinVPN/XinZin-VPN
-#announce: 1 servers · updated 11:15 26/12/2026 MSK
-ss://YWVzLTI1Ni1nY206WlJwZ2FCZUd4dEVOSVhndmhwa1pCS3o5R25XUlMyZFljeDlPK2EyaXdOND0@68.67.199.198:19999#%F0%9F%87%BA%F0%9F%87%B8%7C%E2%9B%88%EF%B8%8F%7C%F0%9F%95%B0%EF%B8%8F%7C%F0%9F%94%92%7CRU%20XinZinVPN
+#announce: 1 servers · updated 17:49 26/12/2026 MSK
+vless://525253ff-1c7d-4303-a11a-5de41ad00ae1@66.179.95.26:443?encryption=none&security=reality&type=xhttp&sni=us1.waspguard.ru&fp=safari&pbk=HNG3LMuumgm0WC7-8cvvQseY0Iz-1jyQfY_S1RMEsw8&sid=ae15116a1fb99374&path=/api/geo/hjgkhjgkhjgk&host=us1.waspguard.ru&mode=auto&extra=%7B%22xmux%22:%7B%22hKeepAlivePeriod%22:0,%22hMaxReusableSecs%22:%221800-3000%22,%22maxConcurrency%22:%220%22,%22maxConnections%22:%223%22%7D%7D#%F0%9F%87%BA%F0%9F%87%B8%7C%F0%9F%8C%A9%EF%B8%8F%7C%F0%9F%95%B0%EF%B8%8F%7C%F0%9F%94%92%7CUS%20XinZinVPN
