@@ -2,26 +2,26 @@
 "136.176.124.7:52014": {
 "fails": 0,
 "first_seen": 1798313190.3635325,
-"last_ok": 1798324984.24388,
+"last_ok": 1798336699.9675143,
 "link": "vless://652c1a22-1b2a-42f0-8b01-16de5ca99da3@136.176.124.7:52014?encryption=none&flow=xtls-rprx-vision&security=reality&type=tcp&sni=cloudflare.com&fp=chrome&pbk=JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s&sid=d4b7e8c1a9f2b3e5",
 "protocol": "vless"
 },
 "136.176.124.9:19999": {
 "fails": 0,
 "first_seen": 1798313190.3635418,
-"last_ok": 1798325921.0873919,
+"last_ok": 1798337634.068546,
 "link": "ss://YWVzLTI1Ni1nY206WlJwZ2FCZUd4dEVOSVhndmhwa1pCS3o5R25XUlMyZFljeDlPK2EyaXdOND0@136.176.124.9:19999",
 "protocol": "ss"
 },
 "155.212.185.162:19464": {
-"fails": 4,
+"fails": 5,
 "first_seen": 1798249640.1098137,
 "last_ok": 1798249640.109814,
 "link": "vless://c7e6ab00-89dd-48b5-acf0-759eb3ade519@155.212.185.162:19464?encryption=none&security=reality&type=xhttp&sni=155.212.185.162&fp=chrome&pbk=yTp9bUl9Y7NPqJWS8cLP4lhmvHw4XcILWQg9F0ZbBwE&sid=c4e81a2b7d90f13e&path=/vectra-xhttp-test&mode=auto",
 "protocol": "vless"
 },
 "176.108.251.220:9443": {
-"fails": 4,
+"fails": 5,
 "first_seen": 1798249640.1097991,
 "last_ok": 1798249640.1097999,
 "link": "vless://277dd0f2-2a43-43bd-b5f1-a5c5d44c3124@176.108.251.220:9443?encryption=none&flow=xtls-rprx-vision&security=reality&type=tcp&sni=www.io.ozone.ru&fp=chrome&pbk=im7-98zxWz_OGimQfeoN_Y5p1tAy8KoZCxOe2wOeWS4",
@@ -30,75 +30,61 @@
 "178.219.43.226:443": {
 "fails": 0,
 "first_seen": 1798150397.687201,
-"last_ok": 1798324984.2438889,
+"last_ok": 1798336699.967527,
 "link": "https://178.219.43.226:443",
 "protocol": "https"
 },
 "185.78.113.230:81": {
-"fails": 4,
+"fails": 5,
 "first_seen": 1798248999.5548017,
 "last_ok": 1798248999.5548031,
 "link": "http://185.78.113.230:81",
 "protocol": "http"
 },
 "187.52.41.236:19464": {
-"fails": 4,
+"fails": 5,
 "first_seen": 1798151370.5990357,
 "last_ok": 1798249640.1098118,
 "link": "vless://c7e6ab00-89dd-48b5-acf0-759eb3ade519@187.52.41.236:19464?encryption=none&security=reality&type=xhttp&sni=187.52.41.236&fp=chrome&pbk=yTp9bUl9Y7NPqJWS8cLP4lhmvHw4XcILWQg9F0ZbBwE&sid=c4e81a2b7d90f13e&path=/vectra-xhttp-test&mode=auto",
 "protocol": "vless"
 },
 "187.52.41.236:19478": {
-"fails": 4,
+"fails": 5,
 "first_seen": 1798249640.1098018,
 "last_ok": 1798249640.109802,
 "link": "vless://c7e6ab00-89dd-48b5-acf0-759eb3ade519@187.52.41.236:19478?encryption=none&security=reality&type=grpc&sni=m.vk.com&fp=chrome&pbk=yTp9bUl9Y7NPqJWS8cLP4lhmvHw4XcILWQg9F0ZbBwE&sid=c4e81a2b7d90f13e&serviceName=MediaStreamService",
 "protocol": "vless"
 },
 "212.46.245.189:1080": {
-"fails": 3,
+"fails": 0,
 "first_seen": 1798271679.965049,
-"last_ok": 1798271679.9650521,
+"last_ok": 1798336699.9675333,
 "link": "socks5://212.46.245.189:1080",
 "protocol": "socks5"
 },
 "31.76.65.253:41697": {
-"fails": 4,
+"fails": 5,
 "first_seen": 1798235596.5725567,
 "last_ok": 1798248999.5521574,
 "link": "ss://Y2hhY2hhMjAtaWV0Zi1wb2x5MTMwNTp3VkxlR0pOZkRYd3FRZmxMQ1NyeXEy@31.76.65.253:41697",
 "protocol": "ss"
 },
 "31.77.143.194:41697": {
-"fails": 4,
+"fails": 5,
 "first_seen": 1798191805.5787525,
 "last_ok": 1798248999.5521607,
 "link": "ss://Y2hhY2hhMjAtaWV0Zi1wb2x5MTMwNTp3VkxlR0pOZkRYd3FRZmxMQ1NyeXEy@31.77.143.194:41697",
 "protocol": "ss"
 },
-"45.92.143.76:443": {
-"fails": 5,
-"first_seen": 1798235596.5725427,
-"last_ok": 1798235596.5725453,
-"link": "vless://1a8cc0eb-42e0-4ab1-a75a-1a94e387acb0@45.92.143.76:443?encryption=none&flow=xtls-rprx-vision&security=reality&type=tcp&sni=ru-234-0dph.tunel-to-russia.site&fp=firefox&pbk=oJcYaLJiUlg1HCdbqBUUQi7krMienYLepO-QjrpLLDE&sid=29e66522568a8d25",
-"protocol": "vless"
-},
-"45.92.143.76:8444": {
-"fails": 5,
-"first_seen": 1798235596.5725589,
-"last_ok": 1798235596.572559,
-"link": "vless://1a8cc0eb-42e0-4ab1-a75a-1a94e387acb0@45.92.143.76:8444?encryption=none&security=tls&type=xhttp&sni=ru-234-0dph.tunel-to-russia.site&fp=firefox&alpn=h2,http/1.1&path=/xh&host=ru-234-0dph.tunel-to-russia.site&mode=auto",
-"protocol": "vless"
-},
 "82.137.178.74:443": {
 "fails": 0,
 "first_seen": 1798067295.3529825,
-"last_ok": 1798324984.2438998,
+"last_ok": 1798336699.9675412,
 "link": "https://82.137.178.74:443",
 "protocol": "https"
 },
 "84.237.50.68:8444": {
-"fails": 0,
+"fails": 1,
 "first_seen": 1798067295.3529744,
 "last_ok": 1798324984.2439008,
 "link": "https://84.237.50.68:8444",
@@ -107,61 +93,47 @@
 "89.188.125.42:443": {
 "fails": 0,
 "first_seen": 1798150397.6871946,
-"last_ok": 1798324984.243902,
+"last_ok": 1798336699.9675438,
 "link": "https://89.188.125.42:443",
 "protocol": "https"
 },
 "91.246.116.84:443": {
 "fails": 0,
 "first_seen": 1798110172.9506207,
-"last_ok": 1798324984.243903,
+"last_ok": 1798336699.9675453,
 "link": "https://91.246.116.84:443",
 "protocol": "https"
 },
 "92.242.41.77:443": {
-"fails": 1,
+"fails": 0,
 "first_seen": 1798084240.2156098,
-"last_ok": 1798311882.4887145,
+"last_ok": 1798336699.967547,
 "link": "https://92.242.41.77:443",
 "protocol": "https"
 },
 "94.228.173.228:443": {
 "fails": 0,
 "first_seen": 1798313190.363526,
-"last_ok": 1798324984.2439048,
+"last_ok": 1798336699.9675484,
 "link": "vless://70dbe40d-1974-49ab-a293-cf6063298321@94.228.173.228:443?encryption=none&security=reality&type=tcp&sni=90ac46t.msk1.safetunn.shop&fp=firefox&pbk=Xvy11cxX-uOLKEGpc7l-UMGuyNDPqh7xfknjsurMs24&sid=ec25ece1e3a2ca63",
 "protocol": "vless"
 },
 "az-ru.anti-zapret.com:443": {
-"fails": 4,
+"fails": 5,
 "first_seen": 1798249640.1098056,
 "last_ok": 1798249640.10981,
 "link": "vless://6b2f9383-6c96-4eef-af83-76cdc2f7402e@az-ru.anti-zapret.com:443?encryption=none&flow=xtls-rprx-vision&security=reality&type=tcp&sni=ru.srv.anti-zapret.com&fp=safari&pbk=0AVsyS7udTbxKRdSyQ2rtFC63icDQOVWq8FvAhhU-WY&sid=17faf32cb516c9cb",
 "protocol": "vless"
 },
-"ru-234-0dph.tunel-to-russia.site:443": {
-"fails": 5,
-"first_seen": 1798235596.5725474,
-"last_ok": 1798235596.5725482,
-"link": "vless://1a8cc0eb-42e0-4ab1-a75a-1a94e387acb0@ru-234-0dph.tunel-to-russia.site:443?encryption=none&flow=xtls-rprx-vision&security=reality&type=tcp&sni=ru-234-0dph.tunel-to-russia.site&fp=firefox&pbk=oJcYaLJiUlg1HCdbqBUUQi7krMienYLepO-QjrpLLDE&sid=29e66522568a8d25",
-"protocol": "vless"
-},
-"ru-234-0dph.tunel-to-russia.site:8444": {
-"fails": 5,
-"first_seen": 1798235596.5725603,
-"last_ok": 1798235596.5725608,
-"link": "vless://1a8cc0eb-42e0-4ab1-a75a-1a94e387acb0@ru-234-0dph.tunel-to-russia.site:8444?encryption=none&security=tls&type=xhttp&sni=ru-234-0dph.tunel-to-russia.site&fp=firefox&alpn=h2,http/1.1&path=/xh&host=ru-234-0dph.tunel-to-russia.site&mode=auto",
-"protocol": "vless"
-},
 "rucr.zanity.net:41697": {
-"fails": 4,
+"fails": 5,
 "first_seen": 1798218188.1453779,
 "last_ok": 1798249640.1098037,
 "link": "ss://Y2hhY2hhMjAtaWV0Zi1wb2x5MTMwNTp3VkxlR0pOZkRYd3FRZmxMQ1NyeXEy@rucr.zanity.net:41697",
 "protocol": "ss"
 },
 "russia-tcp.h1.vpnprime.ru:443": {
-"fails": 1,
+"fails": 2,
 "first_seen": 1797921889.0102856,
 "last_ok": 1798313190.3635387,
 "link": "vless://70dbe40d-1974-49ab-a293-cf6063298321@russia-tcp.h1.vpnprime.ru:443?encryption=none&security=reality&type=tcp&sni=90ac46t.msk1.safetunn.shop&fp=edge&pbk=Xvy11cxX-uOLKEGpc7l-UMGuyNDPqh7xfknjsurMs24&sid=ec25ece1e3a2ca63",

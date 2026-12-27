@@ -2,5 +2,5 @@
 #profile-update-interval: 1
 #support-url: https://github.com/XinZinVPN/XinZin-VPN
 #profile-web-page-url: https://github.com/XinZinVPN/XinZin-VPN
-#announce: 1 servers · updated 01:58 27/12/2026 MSK
-vless://d2285863-72f2-4ba5-8046-21f5066877ab@joyfuller-altruists.quick-cdn.net:443?encryption=none&security=tls&type=ws&sni=joyfuller-altruists.quick-cdn.net&fp=chrome&path=/ws&host=joyfuller-altruists.quick-cdn.net#%F0%9F%87%BA%F0%9F%87%B8%7C%F0%9F%8C%A7%EF%B8%8F%7C%F0%9F%86%95%7C%F0%9F%94%92%7CRU%20XinZinVPN
+#announce: 1 servers · updated 05:14 27/12/2026 MSK
+vless://a7c21f9e-dc40-4fbe-a805-ba20e5f8c6c9@us.puflino.com:443?encryption=none&security=tls&type=tcp&sni=us.ruclanoutpost.net&fp=firefox#%F0%9F%87%BA%F0%9F%87%B8%7C%E2%9B%88%EF%B8%8F%7C%F0%9F%86%95%7C%F0%9F%94%92%7CRU%20XinZinVPN
