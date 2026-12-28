@@ -217,7 +217,7 @@ def main():
             for reason, count in vantage_stats.items():
                 print(f"  {count} x {reason}")
             pool_stats = update_checked(ru_pool, saved_nodes, settings["ru_pool_max_fails"])
-            confirmed = [node for node in ru_nodes if node.get("ru_exit") == "RU" and not node.get("unblocked") and node["source"] != "RU-pool"]
+            confirmed = [node for node in ru_nodes if node.get("ru_exit") == "RU" and not node.get("unblocked") and node.get("ru_ok") and node["source"] != "RU-pool"]
             pool_stats["new from lists"] = add_found(ru_pool, confirmed)
             print("Russian pool: " + ", ".join(f"{count} {reason}" for reason, count in pool_stats.items()) + f"; in pool now: {len(ru_pool)}")
             save_pool(pool_path, ru_pool)
@@ -421,6 +421,13 @@ def main():
         for reason, count in probe_stats.items():
             print(f"  {count} x {reason}")
         note("After Russia probe", len(passed))
+    limit = settings["runner_max_servers"]
+    if vantage is None and settings["runner_country"] != "RU" and len(passed) > limit:
+        section("Server limit (test ran outside Russia)")
+        before = len(passed)
+        passed = sorted(passed, key=lambda node: (-node.get("speed", 0), node.get("latency") or 99))[:limit]
+        print(f"removed the slowest: {before - len(passed)}, left: {len(passed)}")
+        note("After server limit", len(passed))
     time_left = settings["run_limit_seconds"] - (time.time() - run_started)
     if settings.get("tamper_check_enabled"):
         started = time.time()
