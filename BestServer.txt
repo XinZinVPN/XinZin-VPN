@@ -2,5 +2,5 @@
 #profile-update-interval: 1
 #support-url: https://github.com/XinZinVPN/XinZin-VPN
 #profile-web-page-url: https://github.com/XinZinVPN/XinZin-VPN
-#announce: 1 servers · updated 13:27 28/12/2026 MSK
-vless://535dc4e2-6a46-423e-9dd8-256fbd31d1c6@54.148.89.32:443?encryption=none&security=tls&type=ws&sni=aws27-a0b2.ir-learn.com&fp=chrome&alpn=http/1.1&path=/Cpanel/Api/Logs/key%3Dqy790m4udxr3zizd2jr4b3wit3n2cvwa7oqpyvn4a43sojmxeggxy1s1m0x1si60#%F0%9F%87%BA%F0%9F%87%B8%7C%E2%9B%88%EF%B8%8F%7C%F0%9F%95%B0%EF%B8%8F%7C%F0%9F%94%92%7CUS%20XinZinVPN
+#announce: 1 servers · updated 15:08 28/12/2026 MSK
+vmess://eyJ2IjogIjIiLCAicHMiOiAi8J+HuvCfh7h84puI77iPfPCflbDvuI988J+UknxVUyBYaW5aaW5WUE4iLCAiYWRkIjogIjE4NS4yMzAuMjMwLjgiLCAicG9ydCI6ICIxMjcwIiwgImlkIjogIjVjMDQwZjFkLTQ1ZGItNDNiZC04ZDQ2LWU0OTUwZTQzMzczNSIsICJhaWQiOiAiMCIsICJzY3kiOiAiYXV0byIsICJuZXQiOiAidGNwIiwgInR5cGUiOiAibm9uZSIsICJob3N0IjogInhtZmhscHkuY29tIiwgInBhdGgiOiAiIiwgInRscyI6ICJ0bHMiLCAic25pIjogInhtZmhscHkuY29tIiwgImFscG4iOiAiIn0=
