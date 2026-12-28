@@ -27,6 +27,7 @@ sources:
   - name: RJSXRD_Bypass_All
     url: https://raw.githubusercontent.com/whoahaow/rjsxrd/refs/heads/main/githubmirror/bypass/bypass-all.txt
     priority: 1
+    ru_tested: true
   - name: FLAT447_BLACK_FULL
     url: https://raw.githubusercontent.com/FLAT447/v2ray-lists/refs/heads/main/BLACK_FULL.txt
     priority: 1
@@ -96,3 +97,26 @@ sources:
   - name: ForceRun
     url: https://raw.githubusercontent.com/F0rc3Run/F0rc3Run/refs/heads/main/Best-Results/proxies.txt
     priority: 0
+  - name: MosHub_WL
+    url: https://hub.mos.ru/rkp/subs/-/raw/main/wl
+    priority: 1
+    ru_tested: true
+  - name: MosHub_BL
+    url: https://hub.mos.ru/rkp/subs/-/raw/main/bl
+    priority: 1
+    ru_tested: true
+  - name: Luxxuria_NonRU
+    url: https://raw.githubusercontent.com/luxxuria/harvester/main/non_ru.txt
+    priority: 1
+    ru_tested: true
+  - name: Alley_Other
+    url: https://alley.serv00.net/other
+    priority: 1
+    ru_tested: true
+  - name: SplateVPN_AI
+    url: https://raw.githubusercontent.com/splatedk-web/vless-splate-configs-country/main/subscriptions/ai.txt
+    priority: 1
+    ru_tested: true
+  - name: SplateVPN_Whitelist
+    url: https://raw.githubusercontent.com/splatedk-web/vless-splate-configs-country/main/subscriptions/whitelist.txt
+    priority: 1
