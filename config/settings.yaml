@@ -9,6 +9,7 @@ speed_download_bytes: 1048576
 speed_timeout_seconds: 15
 speed_parallel: 50
 speed_min_mbps: 1
+runner_max_servers: 4000
 ru_probe_enabled: true
 ru_probe_nodes: 4
 ru_probe_parallel: 15
@@ -80,3 +81,6 @@ project_links:
   MyAppVPN: https://github.com/indelingDanil/MyAppVPN-subs
   RJSXRD: https://github.com/whoahaow/rjsxrd
   FLAT447: https://github.com/FLAT447/v2ray-lists
+  MosHub: https://hub.mos.ru/rkp/subs
+  Alley: https://alley.serv00.net/other
+  SplateVPN: https://github.com/splatedk-web/vless-splate-configs-country
