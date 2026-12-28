@@ -1,4 +1,5 @@
 import socket
+import ssl
 import time
 import urllib.error
 import urllib.request
@@ -18,6 +19,8 @@ from singbox import filter_valid, run_check
 
 BLOCKED_SITES = ["https://www.youtube.com/", "https://discord.com/", "https://www.instagram.com/", "https://x.com/", "https://www.patreon.com/", "https://www.linkedin.com/"]
 BLOCKED_SITES_LIMIT = 2
+RUSSIAN_SITES = ["https://max.ru/", "https://yandex.com/", "https://vk.ru/", "https://www.gosuslugi.ru/"]
+RUSSIAN_SITES_MIN = 3
 
 
 def site_opens(port, url, timeout):
@@ -38,11 +41,14 @@ def site_opens(port, url, timeout):
         return True
     except urllib.error.HTTPError:
         return True
+    except urllib.error.URLError as error:
+        return url in RUSSIAN_SITES and isinstance(error.reason, ssl.SSLCertVerificationError)
     except Exception:
         return False
 
 
-def opened_blocked_sites(pairs, timeout):
+def opened_sites(pairs, timeout):
+    sites = BLOCKED_SITES + RUSSIAN_SITES
     if not pairs:
         return []
     with ProxyBatch(pairs) as proxies:
@@ -50,9 +56,9 @@ def opened_blocked_sites(pairs, timeout):
             return [None for _ in pairs]
 
         def work(index):
-            with ThreadPoolExecutor(max_workers=len(BLOCKED_SITES)) as pool:
-                results = list(pool.map(lambda url: site_opens(BASE_PORT + index, url, timeout), BLOCKED_SITES))
-            return [url.split("/")[2] for url, ok in zip(BLOCKED_SITES, results) if ok]
+            with ThreadPoolExecutor(max_workers=len(sites)) as pool:
+                results = list(pool.map(lambda url: site_opens(BASE_PORT + index, url, timeout), sites))
+            return {url for url, ok in zip(sites, results) if ok}
 
         with ThreadPoolExecutor(max_workers=min(len(pairs), 20)) as pool:
             return list(pool.map(work, range(len(pairs))))
@@ -173,15 +179,22 @@ def find_vantage(nodes, settings):
             log.debug("russian server " + node["address"] + ":" + str(node["port"]) + " exit IP country " + (node["ru_exit"] or "not detected"))
             continue
         russian.append((node, outbound))
-    for (node, outbound), opened in zip(russian, opened_blocked_sites(russian, settings["ru_vantage_url_timeout_seconds"])):
+    for (node, outbound), opened in zip(russian, opened_sites(russian, settings["ru_vantage_url_timeout_seconds"])):
         server = node["address"] + ":" + str(node["port"])
         if opened is None:
-            stats["blocked sites check did not start"] += 1
+            stats["sites check did not start"] += 1
             continue
-        if len(opened) >= BLOCKED_SITES_LIMIT:
+        blocked = [url.split("/")[2] for url in BLOCKED_SITES if url in opened]
+        if len(blocked) >= BLOCKED_SITES_LIMIT:
             node["unblocked"] = True
             stats["Russian exit, but bypasses blocking (rejected)"] += 1
-            print("  rejected " + server + ": opens " + ", ".join(opened), flush=True)
+            print("  rejected " + server + ": opens " + ", ".join(blocked), flush=True)
+            continue
+        missing = [url.split("/")[2] for url in RUSSIAN_SITES if url not in opened]
+        if len(RUSSIAN_SITES) - len(missing) < RUSSIAN_SITES_MIN:
+            node["ru_ok"] = False
+            stats["Russian exit, but Russian sites do not open (rejected)"] += 1
+            print("  rejected " + server + ": does not open " + ", ".join(missing), flush=True)
             continue
         if node["latency"] > settings["ru_vantage_max_latency_seconds"]:
             stats["Russian exit, but too slow to answer (latency)"] += 1
