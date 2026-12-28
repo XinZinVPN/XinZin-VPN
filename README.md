@@ -22,8 +22,11 @@
 10. RJSXRD
 11. FLAT447
 12. VlessForU
+13. MosHub (hub.mos.ru)
+14. Alley
+15. SplateVPN
 
-Подписка обновляется автоматически каждый час. Один цикл обновления занимает около 30–80 минут.
+Подписка обновляется автоматически: новые запуски идут так часто, как позволяет GitHub Actions. Один цикл занимает примерно 20–80 минут.
 
 <!-- XINZIN_STATS_RU -->
 
@@ -150,7 +153,7 @@
 
 **2. Российский сервер как точка проверки**
 
-Скачивается список российских серверов (https://raw.githubusercontent.com/3inker/v2ray-subscription/main/subs/all_ru.txt). Они проходят те же проверки (TCP, URL Test, Speed Test), что и остальные, но напрямую с GitHub. Затем у лучших из них проверяется IP-адрес выхода: сервер принимается, только если не менее двух сервисов геолокации подтверждают страну RU, потому что в списке могут оказаться и нероссийские серверы. Лучший (по скорости и отклику: не менее 1 Мбит/с и отклик не более 3 с) становится точкой проверки, ещё четыре остаются запасными. Серверы на UDP-протоколах и XHTTP в этой роли не используются. Серверы, у которых при определении страны найден выход в России (из подписки они исключаются), сохраняются в файл cache/ru_pool.json и участвуют в этом поиске при следующих запусках: мёртвые удаляются (после 6 неудач подряд), а сменившие страну выхода исключаются сразу. Кроме списка 3inker берутся списки серверов по странам (в адрес подставляется код страны RU): сейчас это v2hive и rzashakeri. Точкой проверки становится только сервер, у которого IP выхода подтверждён как российский. Сервер, через который открываются 2 или более сайта из списка youtube.com, discord.com, instagram.com, x.com, patreon.com, linkedin.com, обходит блокировки и отклоняется.
+Скачивается список российских серверов (https://raw.githubusercontent.com/3inker/v2ray-subscription/main/subs/all_ru.txt). Они проходят те же проверки (TCP, URL Test, Speed Test), что и остальные, но напрямую с GitHub. Затем у лучших из них проверяется IP-адрес выхода: сервер принимается, только если не менее двух сервисов геолокации подтверждают страну RU, потому что в списке могут оказаться и нероссийские серверы. Лучший (по скорости и отклику: не менее 1 Мбит/с и отклик не более 3 с) становится точкой проверки, ещё четыре остаются запасными. Серверы на UDP-протоколах и XHTTP в этой роли не используются. Серверы, у которых при определении страны найден выход в России (из подписки они исключаются), сохраняются в файл cache/ru_pool.json и участвуют в этом поиске при следующих запусках: мёртвые удаляются (после 6 неудач подряд), а сменившие страну выхода исключаются сразу. Кроме списка 3inker берутся списки серверов по странам (в адрес подставляется код страны RU): сейчас это v2hive, rzashakeri, 4Diana, apex-parser и FlareFeed (ru, ru1). Дополнительно берутся списки российских HTTP, HTTPS и SOCKS-прокси (proxifly, SoliSpirit): они используются только как точка проверки и в подписку не попадают. Точкой проверки становится только сервер, у которого IP выхода подтверждён как российский. Сервер, через который открываются 2 или более сайта из списка youtube.com, discord.com, instagram.com, x.com, patreon.com, linkedin.com, обходит блокировки и отклоняется. Он также должен открывать не меньше 3 из 4 российских сайтов (max.ru, yandex.com, vk.ru, gosuslugi.ru), иначе отклоняется.
 
 Если подходящего российского сервера нет, все проверки выполняются как раньше, с серверов GitHub (режим раннера).
 
@@ -168,7 +171,7 @@
 
 Через каждый сервер загружается страница https://www.wikipedia.org/. Сервер проходит проверку, если за отведённое время возвращает корректный ответ с реальным содержимым страницы (5 секунд и одна повторная попытка; в российском режиме 8 секунд). Также измеряется время отклика.
 
-В российском режиме запрос идёт по цепочке: GitHub, российский сервер, проверяемый сервер, сайт (до 15 запросов одновременно). Сервер проходит проверку, только если он работает при подключении с российского IP, в том числе отсеиваются серверы, на которых трафик обрывается после первых ~16 КБ. Отклик в названии рассчитывается как время цепочки минус время самого российского сервера. Серверы на UDP-протоколах и XHTTP по цепочке не проверяются и тестируются напрямую с GitHub.
+В российском режиме запрос идёт по цепочке: GitHub, российский сервер, проверяемый сервер, сайт (до 200 запросов одновременно). Сервер проходит проверку, только если он работает при подключении с российского IP, в том числе отсеиваются серверы, на которых трафик обрывается после первых ~16 КБ. Отклик в названии рассчитывается как время цепочки минус время самого российского сервера. Серверы на UDP-протоколах и XHTTP по цепочке не проверяются и тестируются напрямую с GitHub.
 
 Если через российский сервер прошло меньше 10 серверов или он перестал отвечать, а запасные тоже не помогли, этап повторяется в режиме раннера.
 
@@ -194,9 +197,9 @@
 
 Доступность каждого сервера по TCP дополнительно проверяется с нескольких российских узлов сервиса check-host.net. Сервер исключается только в том случае, если он недоступен со всех ответивших узлов (ответить должны не менее двух). Результаты сохраняются на 12 часов.
 
-Эта проверка не применяется к серверам на UDP-протоколах и к серверам из списков IgareckVPN, AetrisVPN, MyAppVPN и Luxxuria, ориентированных на Россию. Если сервис проверки недоступен, этап пропускается и серверы не исключаются.
+Эта проверка не применяется к серверам на UDP-протоколах и к серверам из списков IgareckVPN, AetrisVPN, MyAppVPN, Luxxuria, VlessForU, RJSXRD, MosHub, Alley, SplateVPN, ориентированных на Россию. Если сервис проверки недоступен, этап пропускается и серверы не исключаются.
 
-Перед проверкой с российских узлов применяется фильтр по диапазонам IP. В России зарубежный трафик к целым диапазонам IP ряда хостингов и CDN обрывается после первых ~16 КБ: соединение устанавливается, но данные перестают идти. Такие серверы проходят все проверки из облака, но не работают. Поэтому у каждого сервера определяется автономная система (ASN) через бесплатный DNS-сервис Team Cymru. Серверы из источников, которые их авторы проверяют из России (IgareckVPN, AetrisVPN, MyAppVPN, Luxxuria), считаются подтверждёнными. Остальные серверы остаются, только если их подсеть /24 или их ASN (не менее двух подтверждённых серверов, значение настраивается) есть среди подтверждённых. Если определить ASN не удалось или подтверждённых серверов слишком мало, фильтр не применяется.
+Перед проверкой с российских узлов применяется фильтр по диапазонам IP. В России зарубежный трафик к целым диапазонам IP ряда хостингов и CDN обрывается после первых ~16 КБ: соединение устанавливается, но данные перестают идти. Такие серверы проходят все проверки из облака, но не работают. Поэтому у каждого сервера определяется автономная система (ASN) через бесплатный DNS-сервис Team Cymru. Серверы из источников, которые их авторы проверяют из России (IgareckVPN, AetrisVPN, MyAppVPN, Luxxuria, VlessForU, RJSXRD, MosHub, Alley, SplateVPN), считаются подтверждёнными. Остальные серверы остаются, только если их подсеть /24 или их ASN (не менее двух подтверждённых серверов, значение настраивается) есть среди подтверждённых. Если определить ASN не удалось или подтверждённых серверов слишком мало, фильтр не применяется.
 
 **10. Проверка подмены трафика**
 
@@ -214,7 +217,7 @@
 - Безопасность: 🔒 трафик защищён TLS или Reality; 🔓 шифрования TLS нет или отключена проверка сертификата (клиенты вроде Throne помечают такие серверы как небезопасные); ⚠️ сервер подменяет содержимое страниц (клиенты это не показывают, поэтому значок важно учитывать); ❓ проверить подмену не удалось, такой сервер считайте подозрительным.
 - Откуда шла проверка: RU значит, что TCP и URL Test выполнялись через российский сервер; другой код (например, US или NL) — это страна сервера GitHub, с которого шла проверка.
 
-Ограничений на количество серверов нет: публикуются все серверы, прошедшие проверки, даже если их стало меньше, чем в прошлый раз. Если новый список оказался совсем пустым (например, все источники были недоступны), он не публикуется, и остаётся предыдущая версия.
+В российском режиме ограничения на количество серверов нет. Если же проверка шла с GitHub вне России, публикуется не больше 4000 серверов: лишние, самые медленные, удаляются. Публикация происходит, даже если серверов стало меньше, чем в прошлый раз. Если новый список оказался совсем пустым (например, все источники были недоступны), он не публикуется, и остаётся предыдущая версия.
 
 В начало подписки добавляются служебные данные (название, ссылки и объявление со сводкой по количеству серверов и стран). Они отображаются в клиентах, которые поддерживают такую информацию, например в Throne.
 
@@ -288,6 +291,9 @@ P.S.
 - **RJSXRD:** https://github.com/whoahaow/rjsxrd
 - **FLAT447:** https://github.com/FLAT447/v2ray-lists
 - **VlessForU:** https://github.com/bobrinaw/vlessforu
+- **MosHub:** https://hub.mos.ru/rkp/subs
+- **Alley:** https://alley.serv00.net/other
+- **SplateVPN:** https://github.com/splatedk-web/vless-splate-configs-country
 
 ## 🇬🇧 English (En)
 
@@ -307,8 +313,11 @@ P.S.
 10. RJSXRD
 11. FLAT447
 12. VlessForU
+13. MosHub (hub.mos.ru)
+14. Alley
+15. SplateVPN
 
-The subscription is updated automatically every hour. One update cycle takes about 30–80 minutes.
+The subscription is updated automatically: new runs start as often as GitHub Actions allows. One cycle takes about 20–80 minutes.
 
 <!-- XINZIN_STATS_EN -->
 
@@ -435,7 +444,7 @@ Duplicates are detected by the "address + port" pair: if the same server appears
 
 **2. Russian server as a test vantage point**
 
-The list of Russian servers (https://raw.githubusercontent.com/3inker/v2ray-subscription/main/subs/all_ru.txt) is downloaded. They go through the same checks (TCP, URL Test, Speed Test) as the others, but directly from GitHub. Then the exit IP of the best ones is checked: a server is accepted only if at least two geolocation services confirm the country RU, because the list may also contain non-Russian servers. The best one (by speed and response time: at least 1 Mbit/s and at most 3 s) becomes the test vantage point, four more are kept as spares. UDP-based and XHTTP servers are not used in this role. Servers whose exit country turns out to be Russia during the country check (they are excluded from the subscription) are saved to cache/ru_pool.json and take part in this search on later runs: dead ones are removed (after 6 failures in a row), and those that changed their exit country are removed at once. Besides the 3inker list, per-country server lists are used (the country code RU is substituted into the address): currently v2hive and rzashakeri. Only a server whose exit IP is confirmed as Russian can become the test vantage point. A server that opens 2 or more of youtube.com, discord.com, instagram.com, x.com, patreon.com, linkedin.com bypasses the blocking and is rejected.
+The list of Russian servers (https://raw.githubusercontent.com/3inker/v2ray-subscription/main/subs/all_ru.txt) is downloaded. They go through the same checks (TCP, URL Test, Speed Test) as the others, but directly from GitHub. Then the exit IP of the best ones is checked: a server is accepted only if at least two geolocation services confirm the country RU, because the list may also contain non-Russian servers. The best one (by speed and response time: at least 1 Mbit/s and at most 3 s) becomes the test vantage point, four more are kept as spares. UDP-based and XHTTP servers are not used in this role. Servers whose exit country turns out to be Russia during the country check (they are excluded from the subscription) are saved to cache/ru_pool.json and take part in this search on later runs: dead ones are removed (after 6 failures in a row), and those that changed their exit country are removed at once. Besides the 3inker list, per-country server lists are used (the country code RU is substituted into the address): currently v2hive, rzashakeri, 4Diana, apex-parser and FlareFeed (ru, ru1). Lists of Russian HTTP, HTTPS and SOCKS proxies (proxifly, SoliSpirit) are used too, only as test vantage points; they never get into the subscription. Only a server whose exit IP is confirmed as Russian can become the test vantage point. A server that opens 2 or more of youtube.com, discord.com, instagram.com, x.com, patreon.com, linkedin.com bypasses the blocking and is rejected. It must also open at least 3 of 4 Russian sites (max.ru, yandex.com, vk.ru, gosuslugi.ru), otherwise it is rejected.
 
 If there is no suitable Russian server, all checks run as before, from GitHub servers (runner mode).
 
@@ -453,7 +462,7 @@ Each server is converted into a sing-box configuration and checked for validity.
 
 The page https://www.wikipedia.org/ is loaded through each server. A server passes if it returns a correct response with real page content in the allowed time (5 seconds and one retry; 8 seconds in Russian mode). The response time is also measured.
 
-In Russian mode the request goes through a chain: GitHub, Russian server, tested server, website (up to 15 requests at a time). A server passes only if it works when connected from a Russian IP, which also removes servers where traffic is cut after the first ~16 KB. The response time in the name is the chain time minus the time of the Russian server itself. UDP-based and XHTTP servers are not tested through the chain and are tested directly from GitHub.
+In Russian mode the request goes through a chain: GitHub, Russian server, tested server, website (up to 200 requests at a time). A server passes only if it works when connected from a Russian IP, which also removes servers where traffic is cut after the first ~16 KB. The response time in the name is the chain time minus the time of the Russian server itself. UDP-based and XHTTP servers are not tested through the chain and are tested directly from GitHub.
 
 If fewer than 10 servers passed through the Russian server, or it stopped responding and the spares did not help either, the stage is repeated in runner mode.
 
@@ -479,9 +488,9 @@ This check runs only in runner mode. In Russian mode it is replaced by the real 
 
 TCP reachability of each server is additionally checked from several Russian nodes of the check-host.net service. A server is removed only if it is unreachable from all nodes that responded (at least two must respond). Results are cached for 12 hours.
 
-This check is not applied to servers using UDP-based protocols or to servers from the Russia-oriented IgareckVPN, AetrisVPN, MyAppVPN and Luxxuria lists. If the checking service is unavailable, the stage is skipped and no servers are removed.
+This check is not applied to servers using UDP-based protocols or to servers from the Russia-oriented IgareckVPN, AetrisVPN, MyAppVPN, Luxxuria, VlessForU, RJSXRD, MosHub, Alley and SplateVPN lists. If the checking service is unavailable, the stage is skipped and no servers are removed.
 
-Before the check from Russian nodes, a filter by IP ranges is applied. In Russia, foreign traffic to whole IP ranges of a number of hosting providers and CDNs is cut off after the first ~16 KB: the connection is established, but data stops flowing. Such servers pass every check from the cloud but do not work. So the autonomous system (ASN) of every server is determined through the free Team Cymru DNS service. Servers from sources that their authors verify from Russia (IgareckVPN, AetrisVPN, MyAppVPN, Luxxuria) count as proven. Other servers are kept only if their /24 subnet or their ASN (at least two proven servers, configurable) appears among the proven ones. If the ASN cannot be determined or there are too few proven servers, the filter is not applied.
+Before the check from Russian nodes, a filter by IP ranges is applied. In Russia, foreign traffic to whole IP ranges of a number of hosting providers and CDNs is cut off after the first ~16 KB: the connection is established, but data stops flowing. Such servers pass every check from the cloud but do not work. So the autonomous system (ASN) of every server is determined through the free Team Cymru DNS service. Servers from sources that their authors verify from Russia (IgareckVPN, AetrisVPN, MyAppVPN, Luxxuria, VlessForU, RJSXRD, MosHub, Alley, SplateVPN) count as proven. Other servers are kept only if their /24 subnet or their ASN (at least two proven servers, configurable) appears among the proven ones. If the ASN cannot be determined or there are too few proven servers, the filter is not applied.
 
 **10. Traffic tampering check**
 
@@ -499,7 +508,7 @@ Icons in the name:
 - Security: 🔒 traffic is protected by TLS or Reality; 🔓 there is no TLS encryption or certificate verification is disabled (clients such as Throne mark these servers as insecure); ⚠️ the server modifies page content (clients do not show this, so the icon matters); ❓ the tampering check could not be completed, so treat the server as suspicious.
 - Where the check ran: RU means the TCP and URL Test checks went through a Russian server; any other code (for example US or NL) is the country of the GitHub server that ran them.
 
-There is no limit on the number of servers: every server that passes the checks is published, even if there are fewer than last time. If the new list turns out to be completely empty (for example, all sources were unreachable), it is not published and the previous version is kept.
+In Russian mode there is no limit on the number of servers. If the checks ran from GitHub outside Russia, at most 4000 servers are published and the slowest ones are dropped. The list is published even if it has fewer servers than last time. If the new list turns out to be completely empty (for example, all sources were unreachable), it is not published and the previous version is kept.
 
 Service information (title, links and an announcement with the number of servers and countries) is added at the top of the subscription. It is displayed by clients that support such information, for example Throne.
 
@@ -573,6 +582,9 @@ This code was written by an AI because I don't know Python and am generally not 
 - **RJSXRD:** https://github.com/whoahaow/rjsxrd
 - **FLAT447:** https://github.com/FLAT447/v2ray-lists
 - **VlessForU:** https://github.com/bobrinaw/vlessforu
+- **MosHub:** https://hub.mos.ru/rkp/subs
+- **Alley:** https://alley.serv00.net/other
+- **SplateVPN:** https://github.com/splatedk-web/vless-splate-configs-country
 
 ## 🇮🇷 فارسی (Fa)
 
@@ -592,8 +604,11 @@ This code was written by an AI because I don't know Python and am generally not 
 10. RJSXRD
 11. FLAT447
 12. VlessForU
+13. MosHub (hub.mos.ru)
+14. Alley
+15. SplateVPN
 
-این اشتراک به‌صورت خودکار هر ساعت به‌روزرسانی می‌شود. هر چرخه به‌روزرسانی حدود ۳۰ تا ۸۰ دقیقه طول می‌کشد.
+اشتراک به‌صورت خودکار به‌روزرسانی می‌شود: اجراهای تازه تا جایی که GitHub Actions اجازه دهد شروع می‌شوند. هر چرخه حدود ۲۰ تا ۸۰ دقیقه طول می‌کشد.
 
 <!-- XINZIN_STATS_FA -->
 
@@ -720,7 +735,7 @@ This code was written by an AI because I don't know Python and am generally not 
 
 **۲. سرور روسی به‌عنوان نقطه آزمایش**
 
-فهرست سرورهای روسیه (https://raw.githubusercontent.com/3inker/v2ray-subscription/main/subs/all_ru.txt) دریافت می‌شود. این سرورها همان بررسی‌ها (TCP، URL Test و Speed Test) را مستقیماً از GitHub پشت سر می‌گذارند. سپس IP خروجی بهترین‌ها بررسی می‌شود: سرور فقط وقتی پذیرفته می‌شود که دست‌کم دو سرویس موقعیت‌یابی کشور RU را تأیید کنند، زیرا ممکن است در فهرست سرورهای غیرروسی هم باشد. بهترین سرور (دست‌کم ۱ مگابیت بر ثانیه و زمان پاسخ حداکثر ۳ ثانیه) نقطه آزمایش می‌شود و چهار سرور دیگر به‌عنوان یدک می‌مانند. سرورهای UDP و XHTTP برای این نقش استفاده نمی‌شوند. سرورهایی که در تشخیص کشور خروجی آن‌ها روسیه باشد (از اشتراک حذف می‌شوند) در فایل cache/ru_pool.json ذخیره می‌شوند و در اجراهای بعدی در این جست‌وجو شرکت می‌کنند: سرورهای مرده (پس از ۶ شکست پیاپی) حذف می‌شوند و سرورهایی که کشور خروجی‌شان تغییر کند بلافاصله کنار گذاشته می‌شوند. علاوه بر فهرست 3inker از فهرست‌های سرور بر اساس کشور استفاده می‌شود (کد کشور RU در آدرس جایگزین می‌شود): فعلاً v2hive و rzashakeri. فقط سروری که IP خروجی‌اش روسی تأیید شود می‌تواند نقطه آزمایش شود. سروری که ۲ سایت یا بیشتر از youtube.com، discord.com، instagram.com، x.com، patreon.com و linkedin.com را باز کند مسدودسازی را دور می‌زند و رد می‌شود.
+فهرست سرورهای روسیه (https://raw.githubusercontent.com/3inker/v2ray-subscription/main/subs/all_ru.txt) دریافت می‌شود. این سرورها همان بررسی‌ها (TCP، URL Test و Speed Test) را مستقیماً از GitHub پشت سر می‌گذارند. سپس IP خروجی بهترین‌ها بررسی می‌شود: سرور فقط وقتی پذیرفته می‌شود که دست‌کم دو سرویس موقعیت‌یابی کشور RU را تأیید کنند، زیرا ممکن است در فهرست سرورهای غیرروسی هم باشد. بهترین سرور (دست‌کم ۱ مگابیت بر ثانیه و زمان پاسخ حداکثر ۳ ثانیه) نقطه آزمایش می‌شود و چهار سرور دیگر به‌عنوان یدک می‌مانند. سرورهای UDP و XHTTP برای این نقش استفاده نمی‌شوند. سرورهایی که در تشخیص کشور خروجی آن‌ها روسیه باشد (از اشتراک حذف می‌شوند) در فایل cache/ru_pool.json ذخیره می‌شوند و در اجراهای بعدی در این جست‌وجو شرکت می‌کنند: سرورهای مرده (پس از ۶ شکست پیاپی) حذف می‌شوند و سرورهایی که کشور خروجی‌شان تغییر کند بلافاصله کنار گذاشته می‌شوند. علاوه بر فهرست 3inker از فهرست‌های سرور بر اساس کشور استفاده می‌شود (کد کشور RU در آدرس جایگزین می‌شود): فعلاً v2hive، rzashakeri، 4Diana، apex-parser و FlareFeed (ru، ru1). فهرست پروکسی‌های HTTP، HTTPS و SOCKS روسیه (proxifly، SoliSpirit) هم فقط به‌عنوان نقطه آزمایش استفاده می‌شود و وارد اشتراک نمی‌شود. فقط سروری که IP خروجی‌اش روسی تأیید شود می‌تواند نقطه آزمایش شود. سروری که ۲ سایت یا بیشتر از youtube.com، discord.com، instagram.com، x.com، patreon.com و linkedin.com را باز کند مسدودسازی را دور می‌زند و رد می‌شود. همچنین باید دست‌کم ۳ سایت از ۴ سایت روسی (max.ru، yandex.com، vk.ru، gosuslugi.ru) را باز کند، وگرنه رد می‌شود.
 
 اگر سرور روسی مناسبی نباشد، همه بررسی‌ها مانند قبل از سرورهای GitHub انجام می‌شود (حالت رانر).
 
@@ -738,7 +753,7 @@ This code was written by an AI because I don't know Python and am generally not 
 
 صفحه https://www.wikipedia.org/ از طریق هر سرور بارگیری می‌شود. سرور وقتی قبول می‌شود که در زمان مجاز (۵ ثانیه و یک تلاش مجدد؛ در حالت روسی ۸ ثانیه) پاسخ درست با محتوای واقعی صفحه بدهد. زمان پاسخ نیز اندازه‌گیری می‌شود.
 
-در حالت روسی درخواست از یک زنجیره عبور می‌کند: GitHub، سرور روسی، سرور مورد آزمایش، وب‌سایت (تا ۳۰ درخواست همزمان). سرور فقط در صورتی قبول می‌شود که با اتصال از IP روسی کار کند؛ سرورهایی که ترافیکشان پس از حدود ۱۶ کیلوبایت اول قطع می‌شود هم حذف می‌شوند. زمان پاسخ در نام سرور برابر زمان زنجیره منهای زمان خود سرور روسی است. سرورهای UDP و XHTTP از زنجیره بررسی نمی‌شوند و مستقیماً از GitHub آزمایش می‌شوند.
+در حالت روسی درخواست از یک زنجیره عبور می‌کند: GitHub، سرور روسی، سرور مورد آزمایش، وب‌سایت (تا ۲۰۰ درخواست همزمان). سرور فقط در صورتی قبول می‌شود که با اتصال از IP روسی کار کند؛ سرورهایی که ترافیکشان پس از حدود ۱۶ کیلوبایت اول قطع می‌شود هم حذف می‌شوند. زمان پاسخ در نام سرور برابر زمان زنجیره منهای زمان خود سرور روسی است. سرورهای UDP و XHTTP از زنجیره بررسی نمی‌شوند و مستقیماً از GitHub آزمایش می‌شوند.
 
 اگر کمتر از ۱۰ سرور از سرور روسی عبور کنند یا پاسخ‌دهی آن قطع شود و یدک‌ها هم کمک نکنند، این مرحله در حالت رانر تکرار می‌شود.
 
@@ -764,9 +779,9 @@ This code was written by an AI because I don't know Python and am generally not 
 
 دسترسی TCP هر سرور علاوه بر این از چند گره روسیه‌ای سرویس check-host.net نیز بررسی می‌شود. سرور فقط زمانی حذف می‌شود که از همه گره‌های پاسخ‌دهنده در دسترس نباشد (دست‌کم دو گره باید پاسخ دهند). نتایج به مدت ۱۲ ساعت ذخیره می‌شوند.
 
-این بررسی روی سرورهای مبتنی بر پروتکل‌های UDP و سرورهای فهرست‌های IgareckVPN، AetrisVPN، MyAppVPN و Luxxuria که برای روسیه تهیه شده‌اند اعمال نمی‌شود. اگر سرویس بررسی در دسترس نباشد، این مرحله رد می‌شود و هیچ سروری حذف نمی‌شود.
+این بررسی روی سرورهای مبتنی بر پروتکل‌های UDP و سرورهای فهرست‌های IgareckVPN، AetrisVPN، MyAppVPN، Luxxuria، VlessForU، RJSXRD، MosHub، Alley و SplateVPN که برای روسیه تهیه شده‌اند اعمال نمی‌شود. اگر سرویس بررسی در دسترس نباشد، این مرحله رد می‌شود و هیچ سروری حذف نمی‌شود.
 
-پیش از بررسی از گره‌های روسیه، فیلتری بر اساس محدوده‌های IP اعمال می‌شود. در روسیه ترافیک خارجی به کل محدوده‌های IP برخی هاستینگ‌ها و CDNها پس از حدود ۱۶ کیلوبایت اول قطع می‌شود: اتصال برقرار می‌شود اما داده‌ای عبور نمی‌کند. چنین سرورهایی همه بررسی‌های ابری را رد می‌کنند اما کار نمی‌کنند. به همین دلیل سیستم خودمختار (ASN) هر سرور از طریق سرویس رایگان DNS به نام Team Cymru تعیین می‌شود. سرورهای منابعی که سازندگانشان آن‌ها را از روسیه بررسی می‌کنند (IgareckVPN، AetrisVPN، MyAppVPN و Luxxuria) تأییدشده محسوب می‌شوند. سایر سرورها فقط در صورتی می‌مانند که زیرشبکه /24 یا ASN آن‌ها (دست‌کم دو سرور تأییدشده، قابل تنظیم) میان تأییدشده‌ها باشد. اگر تعیین ASN ممکن نباشد یا سرور تأییدشده کم باشد، فیلتر اعمال نمی‌شود.
+پیش از بررسی از گره‌های روسیه، فیلتری بر اساس محدوده‌های IP اعمال می‌شود. در روسیه ترافیک خارجی به کل محدوده‌های IP برخی هاستینگ‌ها و CDNها پس از حدود ۱۶ کیلوبایت اول قطع می‌شود: اتصال برقرار می‌شود اما داده‌ای عبور نمی‌کند. چنین سرورهایی همه بررسی‌های ابری را رد می‌کنند اما کار نمی‌کنند. به همین دلیل سیستم خودمختار (ASN) هر سرور از طریق سرویس رایگان DNS به نام Team Cymru تعیین می‌شود. سرورهای منابعی که سازندگانشان آن‌ها را از روسیه بررسی می‌کنند (IgareckVPN، AetrisVPN، MyAppVPN، Luxxuria، VlessForU، RJSXRD، MosHub، Alley و SplateVPN) تأییدشده محسوب می‌شوند. سایر سرورها فقط در صورتی می‌مانند که زیرشبکه /24 یا ASN آن‌ها (دست‌کم دو سرور تأییدشده، قابل تنظیم) میان تأییدشده‌ها باشد. اگر تعیین ASN ممکن نباشد یا سرور تأییدشده کم باشد، فیلتر اعمال نمی‌شود.
 
 **۱۰. بررسی دستکاری ترافیک**
 
@@ -784,7 +799,7 @@ This code was written by an AI because I don't know Python and am generally not 
 - محل بررسی: RU یعنی بررسی‌های TCP و URL Test از طریق سرور روسی انجام شده‌اند؛ کد دیگر (مثلاً US یا NL) کشور سرور GitHub است که بررسی از آن انجام شده.
 - سن: 🆕 سرور کمتر از یک روز در اشتراک بوده است؛ 🕰️ یک روز یا بیشتر.
 
-محدودیتی برای تعداد سرورها وجود ندارد: همه سرورهایی که از بررسی‌ها عبور کنند منتشر می‌شوند، حتی اگر کمتر از دفعه قبل باشند. اگر فهرست جدید کاملاً خالی باشد (مثلاً همه منابع در دسترس نباشند)، منتشر نمی‌شود و نسخه قبلی باقی می‌ماند.
+در حالت روسی محدودیتی برای تعداد سرورها وجود ندارد. اگر بررسی‌ها از GitHub خارج از روسیه انجام شده باشد، حداکثر ۴۰۰۰ سرور منتشر می‌شود و کندترین‌ها حذف می‌شوند. فهرست حتی اگر کمتر از دفعه قبل باشد منتشر می‌شود. اگر فهرست جدید کاملاً خالی باشد (مثلاً همه منابع در دسترس نباشند)، منتشر نمی‌شود و نسخه قبلی باقی می‌ماند.
 
 اطلاعات سرویس (عنوان، لینک‌ها و یک اعلان شامل تعداد سرورها و کشورها) در ابتدای اشتراک اضافه می‌شود. این اطلاعات در کلاینت‌هایی که از آن پشتیبانی می‌کنند، مانند Throne، نمایش داده می‌شود.
 
@@ -858,6 +873,9 @@ P.S.
 - **RJSXRD:** https://github.com/whoahaow/rjsxrd
 - **FLAT447:** https://github.com/FLAT447/v2ray-lists
 - **VlessForU:** https://github.com/bobrinaw/vlessforu
+- **MosHub:** https://hub.mos.ru/rkp/subs
+- **Alley:** https://alley.serv00.net/other
+- **SplateVPN:** https://github.com/splatedk-web/vless-splate-configs-country
 
 ## 🇨🇳 简体中文 (Zh-CN)
 
@@ -879,8 +897,11 @@ P.S.
 10. RJSXRD
 11. FLAT447
 12. VlessForU
+13. MosHub (hub.mos.ru)
+14. Alley
+15. SplateVPN
 
-订阅每小时自动更新一次，一个更新周期大约需要 30–80 分钟。
+订阅自动更新：按 GitHub Actions 允许的最高频率启动新的运行。一个周期大约需要 20–80 分钟。
 
 <!-- XINZIN_STATS_ZH -->
 
@@ -1007,7 +1028,7 @@ P.S.
 
 **2. 将俄罗斯服务器作为检测起点**
 
-项目会下载俄罗斯服务器列表（https://raw.githubusercontent.com/3inker/v2ray-subscription/main/subs/all_ru.txt）。这些服务器先从 GitHub 直接接受与其他服务器相同的检测（TCP、URL Test、Speed Test）。随后检查其中最佳服务器的出口 IP：只有至少两个地理位置服务确认国家为 RU 才会被接受，因为列表中可能混有非俄罗斯服务器。最佳的一个（速度不低于 1 Mbit/s，响应时间不超过 3 秒）成为检测起点，另外四个作为备用。基于 UDP 的服务器和 XHTTP 服务器不会担任此角色。在国家识别中发现出口位于俄罗斯的服务器（它们会从订阅中排除）会被保存到 cache/ru_pool.json，并在之后的运行中参与这一搜索：失效的服务器（连续失败 6 次后）会被删除，出口国家发生变化的服务器会立即被排除。除 3inker 列表外，还使用按国家划分的服务器列表（地址中代入国家代码 RU）：目前为 v2hive 和 rzashakeri。只有出口 IP 被确认位于俄罗斯的服务器才能成为检测起点。若服务器能打开 youtube.com、discord.com、instagram.com、x.com、patreon.com、linkedin.com 中的 2 个或更多，说明它绕过了封锁，会被拒绝。
+项目会下载俄罗斯服务器列表（https://raw.githubusercontent.com/3inker/v2ray-subscription/main/subs/all_ru.txt）。这些服务器先从 GitHub 直接接受与其他服务器相同的检测（TCP、URL Test、Speed Test）。随后检查其中最佳服务器的出口 IP：只有至少两个地理位置服务确认国家为 RU 才会被接受，因为列表中可能混有非俄罗斯服务器。最佳的一个（速度不低于 1 Mbit/s，响应时间不超过 3 秒）成为检测起点，另外四个作为备用。基于 UDP 的服务器和 XHTTP 服务器不会担任此角色。在国家识别中发现出口位于俄罗斯的服务器（它们会从订阅中排除）会被保存到 cache/ru_pool.json，并在之后的运行中参与这一搜索：失效的服务器（连续失败 6 次后）会被删除，出口国家发生变化的服务器会立即被排除。除 3inker 列表外，还使用按国家划分的服务器列表（地址中代入国家代码 RU）：目前为 v2hive、rzashakeri、4Diana、apex-parser 和 FlareFeed（ru、ru1）。另外还使用俄罗斯的 HTTP、HTTPS 和 SOCKS 代理列表（proxifly、SoliSpirit），它们仅作为检测起点，不会进入订阅。只有出口 IP 被确认位于俄罗斯的服务器才能成为检测起点。若服务器能打开 youtube.com、discord.com、instagram.com、x.com、patreon.com、linkedin.com 中的 2 个或更多，说明它绕过了封锁，会被拒绝。它还必须能打开 4 个俄罗斯网站（max.ru、yandex.com、vk.ru、gosuslugi.ru）中的至少 3 个，否则同样会被拒绝。
 
 如果没有合适的俄罗斯服务器，所有检测与以前一样从 GitHub 服务器进行（运行器模式）。
 
@@ -1025,7 +1046,7 @@ P.S.
 
 通过每个服务器加载页面 https://www.wikipedia.org/。若服务器在规定时间内（5 秒，重试一次；俄罗斯模式为 8 秒）返回包含真实页面内容的正确响应，则通过。同时测量响应时间。
 
-在俄罗斯模式下，请求经过一条链路：GitHub、俄罗斯服务器、被测服务器、网站（同时最多 30 个请求）。只有从俄罗斯 IP 连接时仍能工作的服务器才会通过，流量在最初约 16 KB 后被切断的服务器也会因此被排除。名称中的响应时间等于链路时间减去俄罗斯服务器自身的时间。UDP 和 XHTTP 服务器不经链路检测，而是直接从 GitHub 测试。
+在俄罗斯模式下，请求经过一条链路：GitHub、俄罗斯服务器、被测服务器、网站（同时最多 200 个请求）。只有从俄罗斯 IP 连接时仍能工作的服务器才会通过，流量在最初约 16 KB 后被切断的服务器也会因此被排除。名称中的响应时间等于链路时间减去俄罗斯服务器自身的时间。UDP 和 XHTTP 服务器不经链路检测，而是直接从 GitHub 测试。
 
 如果通过俄罗斯服务器的服务器少于 10 个，或它停止响应且备用服务器也无济于事，该阶段会以运行器模式重做。
 
@@ -1051,9 +1072,9 @@ P.S.
 
 此外，还会通过 check-host.net 服务的多个俄罗斯节点检测每台服务器的 TCP 可达性。只有当所有有响应的节点都无法访问该服务器时才会将其移除（至少需要两个节点响应）。检测结果会缓存 12 小时。
 
-此检测不适用于基于 UDP 的协议的服务器，也不适用于面向俄罗斯的 IgareckVPN 和 AetrisVPN 列表中的服务器。如果检测服务不可用，则跳过此步骤，不会移除任何服务器。
+此检测不适用于基于 UDP 的协议的服务器，也不适用于面向俄罗斯的 IgareckVPN、AetrisVPN、MyAppVPN、Luxxuria、VlessForU、RJSXRD、MosHub、Alley 和 SplateVPN 列表中的服务器。如果检测服务不可用，则跳过此步骤，不会移除任何服务器。
 
-在使用俄罗斯节点检测之前，会先按 IP 段进行过滤。在俄罗斯，前往部分托管商和 CDN 整段 IP 的境外流量会在前约 16 KB 之后被中断：连接可以建立，但数据不再传输。这类服务器能通过云端的所有检测，却无法使用。因此会通过免费的 Team Cymru DNS 服务确定每台服务器的自治系统（ASN）。来源作者在俄罗斯本地验证过的列表（IgareckVPN、AetrisVPN）中的服务器视为已验证。其他服务器只有在其 /24 子网或其 ASN（至少两台已验证服务器，可配置）出现在已验证服务器中时才会保留。如果无法确定 ASN 或已验证服务器太少，则不应用该过滤。
+在使用俄罗斯节点检测之前，会先按 IP 段进行过滤。在俄罗斯，前往部分托管商和 CDN 整段 IP 的境外流量会在前约 16 KB 之后被中断：连接可以建立，但数据不再传输。这类服务器能通过云端的所有检测，却无法使用。因此会通过免费的 Team Cymru DNS 服务确定每台服务器的自治系统（ASN）。来源作者在俄罗斯本地验证过的列表（IgareckVPN、AetrisVPN、MyAppVPN、Luxxuria、VlessForU、RJSXRD、MosHub、Alley、SplateVPN）中的服务器视为已验证。其他服务器只有在其 /24 子网或其 ASN（至少两台已验证服务器，可配置）出现在已验证服务器中时才会保留。如果无法确定 ASN 或已验证服务器太少，则不应用该过滤。
 
 **10. 流量篡改检测**
 
@@ -1071,7 +1092,7 @@ P.S.
 - 检测来源：RU 表示 TCP 和 URL Test 通过俄罗斯服务器进行；其他代码（如 US 或 NL）表示执行检测的 GitHub 服务器所在国家。
 - 时间：🆕 服务器在订阅中不足一天；🕰️ 一天或更久。
 
-服务器数量没有限制：所有通过检查的服务器都会发布，即使比上次少。如果新列表完全为空（例如所有来源都无法访问），则不会发布，并保留上一个版本。
+俄罗斯模式下服务器数量没有限制。如果检测是在俄罗斯境外的 GitHub 上进行的，最多发布 4000 个服务器，最慢的会被删除。即使比上次少，列表也会发布。如果新列表完全为空（例如所有来源都无法访问），则不会发布，并保留上一个版本。
 
 订阅开头会添加服务信息（名称、链接，以及包含服务器和国家数量的公告）。支持此类信息的客户端（例如 Throne）会显示这些内容。
 
@@ -1147,6 +1168,9 @@ P.S.
 - **RJSXRD:** https://github.com/whoahaow/rjsxrd
 - **FLAT447:** https://github.com/FLAT447/v2ray-lists
 - **VlessForU:** https://github.com/bobrinaw/vlessforu
+- **MosHub:** https://hub.mos.ru/rkp/subs
+- **Alley:** https://alley.serv00.net/other
+- **SplateVPN:** https://github.com/splatedk-web/vless-splate-configs-country
 
 ## 🇹🇷 Türkçe (Tr)
 
@@ -1168,8 +1192,11 @@ Kullanılan kaynaklar:
 10. RJSXRD
 11. FLAT447
 12. VlessForU
+13. MosHub (hub.mos.ru)
+14. Alley
+15. SplateVPN
 
-Abonelik her saat otomatik olarak güncellenir. Bir güncelleme döngüsü yaklaşık 30–80 dakika sürer.
+Abonelik otomatik olarak güncellenir: yeni çalışmalar GitHub Actions izin verdiği sıklıkta başlar. Bir döngü yaklaşık 20–80 dakika sürer.
 
 <!-- XINZIN_STATS_TR -->
 
@@ -1296,7 +1323,7 @@ Yinelenenler "adres + port" çiftine göre belirlenir: aynı sunucu birden fazla
 
 **2. Test noktası olarak Rus sunucu**
 
-Rus sunucuların listesi (https://raw.githubusercontent.com/3inker/v2ray-subscription/main/subs/all_ru.txt) indirilir. Bu sunucular diğerleriyle aynı kontrollerden (TCP, URL Test, Speed Test) doğrudan GitHub'dan geçer. Ardından en iyilerin çıkış IP'si kontrol edilir: sunucu yalnızca en az iki coğrafi konum servisi RU ülkesini doğrularsa kabul edilir, çünkü listede Rus olmayan sunucular da olabilir. En iyisi (en az 1 Mbit/s ve en fazla 3 sn yanıt süresi) test noktası olur, dört sunucu yedek kalır. UDP tabanlı ve XHTTP sunucular bu rolde kullanılmaz. Ülke tespitinde çıkışı Rusya çıkan sunucular (abonelikten çıkarılırlar) cache/ru_pool.json dosyasına kaydedilir ve sonraki çalışmalarda bu aramaya katılır: ölü olanlar (art arda 6 başarısızlıktan sonra) silinir, çıkış ülkesini değiştirenler hemen çıkarılır. 3inker listesine ek olarak ülkeye göre sunucu listeleri kullanılır (adrese RU ülke kodu eklenir): şu an v2hive ve rzashakeri. Yalnızca çıkış IP'si Rusya olarak doğrulanan sunucu test noktası olabilir. youtube.com, discord.com, instagram.com, x.com, patreon.com, linkedin.com sitelerinden 2 veya daha fazlasını açan sunucu engeli aşıyor demektir ve reddedilir.
+Rus sunucuların listesi (https://raw.githubusercontent.com/3inker/v2ray-subscription/main/subs/all_ru.txt) indirilir. Bu sunucular diğerleriyle aynı kontrollerden (TCP, URL Test, Speed Test) doğrudan GitHub'dan geçer. Ardından en iyilerin çıkış IP'si kontrol edilir: sunucu yalnızca en az iki coğrafi konum servisi RU ülkesini doğrularsa kabul edilir, çünkü listede Rus olmayan sunucular da olabilir. En iyisi (en az 1 Mbit/s ve en fazla 3 sn yanıt süresi) test noktası olur, dört sunucu yedek kalır. UDP tabanlı ve XHTTP sunucular bu rolde kullanılmaz. Ülke tespitinde çıkışı Rusya çıkan sunucular (abonelikten çıkarılırlar) cache/ru_pool.json dosyasına kaydedilir ve sonraki çalışmalarda bu aramaya katılır: ölü olanlar (art arda 6 başarısızlıktan sonra) silinir, çıkış ülkesini değiştirenler hemen çıkarılır. 3inker listesine ek olarak ülkeye göre sunucu listeleri kullanılır (adrese RU ülke kodu eklenir): şu an v2hive, rzashakeri, 4Diana, apex-parser ve FlareFeed (ru, ru1). Rus HTTP, HTTPS ve SOCKS proxy listeleri (proxifly, SoliSpirit) de yalnızca test noktası olarak kullanılır, aboneliğe girmez. Yalnızca çıkış IP'si Rusya olarak doğrulanan sunucu test noktası olabilir. youtube.com, discord.com, instagram.com, x.com, patreon.com, linkedin.com sitelerinden 2 veya daha fazlasını açan sunucu engeli aşıyor demektir ve reddedilir. Ayrıca 4 Rus sitesinden (max.ru, yandex.com, vk.ru, gosuslugi.ru) en az 3'ünü açmalıdır, yoksa reddedilir.
 
 Uygun bir Rus sunucu yoksa tüm kontroller eskisi gibi GitHub sunucularından yapılır (runner modu).
 
@@ -1314,7 +1341,7 @@ Her sunucu sing-box yapılandırmasına dönüştürülür ve doğruluğu kontro
 
 Her sunucu üzerinden https://www.wikipedia.org/ sayfası yüklenir. Sunucu, izin verilen sürede (5 saniye ve bir yeniden deneme; Rus modunda 8 saniye) sayfanın gerçek içeriğiyle doğru yanıt verirse geçer. Yanıt süresi de ölçülür.
 
-Rus modunda istek bir zincirden geçer: GitHub, Rus sunucu, test edilen sunucu, web sitesi (aynı anda en fazla 30 istek). Sunucu yalnızca Rus IP'sinden bağlanıldığında çalışıyorsa geçer; trafiğin ilk ~16 KB'dan sonra kesildiği sunucular da elenir. Addaki yanıt süresi, zincir süresinden Rus sunucunun kendi süresinin çıkarılmasıyla bulunur. UDP tabanlı ve XHTTP sunucular zincirle test edilmez, doğrudan GitHub'dan test edilir.
+Rus modunda istek bir zincirden geçer: GitHub, Rus sunucu, test edilen sunucu, web sitesi (aynı anda en fazla 200 istek). Sunucu yalnızca Rus IP'sinden bağlanıldığında çalışıyorsa geçer; trafiğin ilk ~16 KB'dan sonra kesildiği sunucular da elenir. Addaki yanıt süresi, zincir süresinden Rus sunucunun kendi süresinin çıkarılmasıyla bulunur. UDP tabanlı ve XHTTP sunucular zincirle test edilmez, doğrudan GitHub'dan test edilir.
 
 Rus sunucu üzerinden 10'dan az sunucu geçerse veya yanıt vermeyi bırakır ve yedekler de yardımcı olmazsa bu aşama runner modunda tekrarlanır.
 
@@ -1340,9 +1367,9 @@ Bu kontrol yalnızca runner modunda yapılır. Rus modunda yerini Rus sunucu üz
 
 Her sunucunun TCP erişilebilirliği ayrıca check-host.net servisinin birkaç Rusya düğümünden kontrol edilir. Sunucu yalnızca yanıt veren tüm düğümlerden erişilemiyorsa kaldırılır (en az iki düğümün yanıt vermesi gerekir). Sonuçlar 12 saat boyunca saklanır.
 
-Bu kontrol, UDP tabanlı protokolleri kullanan sunuculara ve Rusya odaklı IgareckVPN, AetrisVPN, MyAppVPN ve Luxxuria listelerindeki sunuculara uygulanmaz. Kontrol servisi kullanılamıyorsa bu aşama atlanır ve hiçbir sunucu kaldırılmaz.
+Bu kontrol, UDP tabanlı protokolleri kullanan sunuculara ve Rusya odaklı IgareckVPN, AetrisVPN, MyAppVPN, Luxxuria, VlessForU, RJSXRD, MosHub, Alley ve SplateVPN listelerindeki sunuculara uygulanmaz. Kontrol servisi kullanılamıyorsa bu aşama atlanır ve hiçbir sunucu kaldırılmaz.
 
-Rusya düğümlerinden yapılan kontrolden önce IP aralıklarına göre bir filtre uygulanır. Rusya'da bazı barındırma sağlayıcılarının ve CDN'lerin tüm IP aralıklarına giden yurt dışı trafiği ilk ~16 KB'tan sonra kesilir: bağlantı kurulur ama veri akmaz. Bu tür sunucular buluttaki tüm kontrolleri geçer ama çalışmaz. Bu nedenle her sunucunun otonom sistemi (ASN) ücretsiz Team Cymru DNS hizmetiyle belirlenir. Yazarlarının Rusya'dan doğruladığı kaynaklardaki (IgareckVPN, AetrisVPN, MyAppVPN, Luxxuria) sunucular doğrulanmış sayılır. Diğer sunucular yalnızca /24 alt ağı veya ASN'si (en az iki doğrulanmış sunucu, ayarlanabilir) doğrulananlar arasındaysa kalır. ASN belirlenemezse veya doğrulanmış sunucu çok azsa filtre uygulanmaz.
+Rusya düğümlerinden yapılan kontrolden önce IP aralıklarına göre bir filtre uygulanır. Rusya'da bazı barındırma sağlayıcılarının ve CDN'lerin tüm IP aralıklarına giden yurt dışı trafiği ilk ~16 KB'tan sonra kesilir: bağlantı kurulur ama veri akmaz. Bu tür sunucular buluttaki tüm kontrolleri geçer ama çalışmaz. Bu nedenle her sunucunun otonom sistemi (ASN) ücretsiz Team Cymru DNS hizmetiyle belirlenir. Yazarlarının Rusya'dan doğruladığı kaynaklardaki (IgareckVPN, AetrisVPN, MyAppVPN, Luxxuria, VlessForU, RJSXRD, MosHub, Alley, SplateVPN) sunucular doğrulanmış sayılır. Diğer sunucular yalnızca /24 alt ağı veya ASN'si (en az iki doğrulanmış sunucu, ayarlanabilir) doğrulananlar arasındaysa kalır. ASN belirlenemezse veya doğrulanmış sunucu çok azsa filtre uygulanmaz.
 
 **10. Trafik müdahalesi kontrolü**
 
@@ -1360,7 +1387,7 @@ Adın içindeki simgeler:
 - Kontrolün yapıldığı yer: RU, TCP ve URL Test'in Rus sunucu üzerinden yapıldığı; başka bir kod (örneğin US veya NL) ise testi yapan GitHub sunucusunun ülkesidir.
 - Yaş: 🆕 sunucu abonelikte bir günden kısa süredir bulunuyor; 🕰️ bir gün veya daha uzun.
 
-Sunucu sayısına sınır yoktur: kontrolleri geçen tüm sunucular, önceki seferden az olsalar bile yayınlanır. Yeni liste tamamen boş çıkarsa (örneğin tüm kaynaklara erişilemediyse) yayınlanmaz ve önceki sürüm korunur.
+Rus modunda sunucu sayısına sınır yoktur. Kontroller Rusya dışındaki GitHub'dan yapıldıysa en fazla 4000 sunucu yayınlanır, en yavaşlar çıkarılır. Liste önceki seferden kısa olsa bile yayınlanır. Yeni liste tamamen boş çıkarsa (örneğin tüm kaynaklara erişilemediyse) yayınlanmaz ve önceki sürüm korunur.
 
 Aboneliğin başına hizmet bilgileri (başlık, bağlantılar ve sunucu ile ülke sayısını içeren bir duyuru) eklenir. Bu bilgiler, bunu destekleyen istemcilerde (örneğin Throne) görüntülenir.
 
@@ -1434,5 +1461,8 @@ Bu kod, Python bilmediğim ve genel olarak GitHub konusunda deneyimim olmadığ�
 - **RJSXRD:** https://github.com/whoahaow/rjsxrd
 - **FLAT447:** https://github.com/FLAT447/v2ray-lists
 - **VlessForU:** https://github.com/bobrinaw/vlessforu
+- **MosHub:** https://hub.mos.ru/rkp/subs
+- **Alley:** https://alley.serv00.net/other
+- **SplateVPN:** https://github.com/splatedk-web/vless-splate-configs-country
 
 Developed by Fafix
