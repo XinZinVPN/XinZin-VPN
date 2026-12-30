@@ -2,61 +2,61 @@
 "136.176.124.7:52014": {
 "fails": 0,
 "first_seen": 1798313190.3635325,
-"last_ok": 1798590112.8195455,
+"last_ok": 1798603009.8827293,
 "link": "vless://652c1a22-1b2a-42f0-8b01-16de5ca99da3@136.176.124.7:52014?encryption=none&flow=xtls-rprx-vision&security=reality&type=tcp&sni=cloudflare.com&fp=chrome&pbk=JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s&sid=d4b7e8c1a9f2b3e5",
 "protocol": "vless"
 },
 "136.176.124.8:1270": {
 "fails": 0,
 "first_seen": 1798400162.1216807,
-"last_ok": 1798590112.819554,
+"last_ok": 1798603009.8827348,
 "link": "vmess://eyJ2IjoiMiIsInBzIjoi8J+Ht/Cfh7ogSm9pbitUZWxlZ3JhbTpAU29sVlBOIPCfh7fwn4e6IiwiYWRkIjoiMTM2LjE3Ni4xMjQuOCIsInBvcnQiOjEyNzAsImFpZCI6MCwic2N5IjoiYXV0byIsIm5ldCI6InRjcCIsInR5cGUiOiJub25lIiwidGxzIjoidGxzIiwiaWQiOiI1YzA0MGYxZC00NWRiLTQzYmQtOGQ0Ni1lNDk1MGU0MzM3MzUiLCJzbmkiOiJ4bWZobHB5LmNvbSIsInNraXAtY2VydC12ZXJpZnkiOnRydWV9",
 "protocol": "vmess"
 },
 "136.176.124.9:19999": {
 "fails": 0,
 "first_seen": 1798313190.3635418,
-"last_ok": 1798590112.8195481,
+"last_ok": 1798603009.8827374,
 "link": "ss://YWVzLTI1Ni1nY206WlJwZ2FCZUd4dEVOSVhndmhwa1pCS3o5R25XUlMyZFljeDlPK2EyaXdOND0@136.176.124.9:19999",
 "protocol": "ss"
 },
 "136.234.82.18:443": {
-"fails": 2,
+"fails": 3,
 "first_seen": 1798564776.627402,
 "last_ok": 1798564776.6274025,
 "link": "ss://Y2hhY2hhMjAtaWV0Zi1wb2x5MTMwNTp4N0RCZEhtTkR4Zk9OTVhwZXgwam1E@136.234.82.18:443",
 "protocol": "ss"
 },
 "155.212.190.103:4500": {
-"fails": 4,
+"fails": 5,
 "first_seen": 1798516104.4405797,
 "last_ok": 1798516104.4405804,
 "link": "ss://Y2hhY2hhMjAtaWV0Zi1wb2x5MTMwNTp0bHJESEhzNDdzeko4djFSWEYzMEpoeFd2QzVhMWZ2eQ@155.212.190.103:4500",
 "protocol": "ss"
 },
 "171.22.138.6:18443": {
-"fails": 3,
+"fails": 4,
 "first_seen": 1798543307.9714706,
 "last_ok": 1798543307.971471,
 "link": "vless://e006929e-f674-001a-adfb-7f02f72a25b1@171.22.138.6:18443?encryption=none&security=tls&type=xhttp&sni=cdn.vmmeneger.space&path=/transport/xhttp&host=cdn.vmmeneger.space&mode=packet-up&extra=%7B%22scMaxEachPostBytes%22:%2232768-65536%22,%22scMinPostsIntervalMs%22:%220-1%22,%22uplinkDataPlacement%22:%22body%22,%22uplinkHTTPMethod%22:%22POST%22%7D",
 "protocol": "vless"
 },
 "178.176.128.128:443": {
-"fails": 3,
+"fails": 4,
 "first_seen": 1798543307.9714665,
 "last_ok": 1798543307.9714687,
 "link": "vless://8d562809-fcba-4612-a8bb-e5e008c36112@178.176.128.128:443?encryption=none&security=tls&type=xhttp&sni=edge-1-2.yandex.select&fp=firefox&alpn=h2&path=/clips/hls/v4/&host=edge-1-2.yandex.select&mode=packet-up&extra=%7B%22xmux%22:%7B%22cMaxReuseTimes%22:%220%22,%22maxConnections%22:%223%22,%22hKeepAlivePeriod%22:0,%22hMaxRequestTimes%22:%22600-900%22,%22hMaxReusableSecs%22:%221800-3000%22%7D,%22seqKey%22:%22page%22,%22seqPlacement%22:%22query%22,%22sessionIDKey%22:%22sid%22,%22uplinkDataKey%22:%22X-Client-Data%22,%22xPaddingBytes%22:%2224-48%22,%22sessionIDTable%22:%22Base62%22,%22xPaddingHeader%22:%22X-Request-Id%22,%22xPaddingMethod%22:%22tokenish%22,%22sessionIDLength%22:%2220-24%22,%22uplinkChunkSize%22:%222048-3072%22,%22uplinkHTTPMethod%22:%22GET%22,%22xPaddingObfsMode%22:true,%22xPaddingPlacement%22:%22header%22,%22scMaxEachPostBytes%22:%228192-16384%22,%22sessionIDPlacement%22:%22cookie%22,%22uplinkDataPlacement%22:%22header%22,%22scMinPostsIntervalMs%22:%2220-40%22%7D",
 "protocol": "vless"
 },
 "185.130.115.122:443": {
-"fails": 1,
+"fails": 2,
 "first_seen": 1798570258.8385794,
 "last_ok": 1798570258.8385892,
 "link": "vless://cacf23fd-33ba-47f7-ad31-15dfd6d64ae7@185.130.115.122:443/?encryption=none&security=tls&type=tcp&sni=ru.reddotcorp.org&fp=firefox",
 "protocol": "vless"
 },
 "193.233.245.230:52222": {
-"fails": 2,
+"fails": 3,
 "first_seen": 1798564776.6273994,
 "last_ok": 1798564776.6274004,
 "link": "ss://YWVzLTI1Ni1nY206NTZ2ODZYNWhFOXRiakRYYi9ZT3dHSWhsTi9KV2dmZFpMamdxa2RDcHpSMD0@193.233.245.230:52222",
@@ -65,33 +65,33 @@
 "193.233.89.39:443": {
 "fails": 0,
 "first_seen": 1798590112.8195362,
-"last_ok": 1798590112.8195379,
-"link": "vless://31cd4fca-b4bd-4434-871d-7832dc7f5482@193.233.89.39:443?encryption=none&flow=xtls-rprx-vision&security=reality&type=tcp&sni=biliberda.spectrus.space&fp=firefox&pbk=mb0tqhaP_7faGs4-HuGve9OSN8GJoMyeIIKKo2VNAWg&sid=0b51ddf12911312d",
+"last_ok": 1798604474.834423,
+"link": "vless://31cd4fca-b4bd-4434-871d-7832dc7f5482@193.233.89.39:443?encryption=none&flow=xtls-rprx-vision&security=reality&type=tcp&sni=biliberda.spectrus.space&fp=chrome&pbk=mb0tqhaP_7faGs4-HuGve9OSN8GJoMyeIIKKo2VNAWg&sid=0b51ddf12911312d",
 "protocol": "vless"
 },
+"195.151.12.102:40000": {
+"fails": 0,
+"first_seen": 1798603009.8883677,
+"last_ok": 1798603009.8883705,
+"link": "https://195.151.12.102:40000",
+"protocol": "https"
+},
 "45.88.176.185:26504": {
-"fails": 3,
+"fails": 4,
 "first_seen": 1798543307.9714608,
 "last_ok": 1798543307.9714613,
 "link": "ss://YWVzLTI1Ni1nY206OGpKR29ibmJrYUx4c29hRXlyQVErVjRrajJock9GanllUkJ0eXloQm5TTT0@45.88.176.185:26504",
 "protocol": "ss"
 },
 "45.88.176.185:47025": {
-"fails": 3,
+"fails": 4,
 "first_seen": 1798492116.9748986,
 "last_ok": 1798543307.9714587,
 "link": "ss://YWVzLTI1Ni1nY206VW1uQlhmZlZnTVNlQnUzc2VJNi9QY0VLaGRYZklJRVkrdGYyTnNLTE9JOD0@45.88.176.185:47025",
 "protocol": "ss"
 },
-"48.102.254.241:443": {
-"fails": 5,
-"first_seen": 1798492116.974896,
-"last_ok": 1798492116.974897,
-"link": "vless://01a2be1d-4fc9-7453-abe0-e0162c419de3@48.102.254.241:443?encryption=none&flow=xtls-rprx-vision&security=reality&type=tcp&sni=48.102.254.241&fp=firefox&pbk=GeRbCu5ecAfqH5we57Wc4mI9d0jDrwsI9OgG9xIiekI&sid=0bdfb2cf3ab8433a",
-"protocol": "vless"
-},
 "83.166.236.29:443": {
-"fails": 0,
+"fails": 1,
 "first_seen": 1798590112.8195503,
 "last_ok": 1798590112.8195508,
 "link": "vless://95425f57-e1f3-4389-987f-6a32599e5cfd@83.166.236.29:443?encryption=none&flow=xtls-rprx-vision&security=reality&type=tcp&sni=terrain.justext.space&fp=firefox&pbk=t8aH4xSec-bs7fAAeDT-zARIJO9XbFfqlUeA65IP-TE&sid=1b4606dfa74f3ab1",
@@ -100,26 +100,33 @@
 "84.237.50.68:444": {
 "fails": 0,
 "first_seen": 1798514560.4691067,
-"last_ok": 1798588655.2615051,
+"last_ok": 1798603009.8827524,
 "link": "https://84.237.50.68:444",
 "protocol": "https"
 },
 "84.237.50.68:8444": {
-"fails": 4,
+"fails": 0,
 "first_seen": 1798067295.3529744,
-"last_ok": 1798514560.4649172,
+"last_ok": 1798603009.8827536,
 "link": "https://84.237.50.68:8444",
 "protocol": "https"
 },
+"91.193.240.157:9877": {
+"fails": 0,
+"first_seen": 1798603009.8883748,
+"last_ok": 1798603009.8883755,
+"link": "http://91.193.240.157:9877",
+"protocol": "http"
+},
 "94.228.173.228:443": {
-"fails": 4,
+"fails": 5,
 "first_seen": 1798313190.363526,
 "last_ok": 1798514560.4649227,
 "link": "vless://70dbe40d-1974-49ab-a293-cf6063298321@94.228.173.228:443?encryption=none&security=reality&type=tcp&sni=90ac46t.msk1.safetunn.shop&fp=firefox&pbk=Xvy11cxX-uOLKEGpc7l-UMGuyNDPqh7xfknjsurMs24&sid=ec25ece1e3a2ca63",
 "protocol": "vless"
 },
 "prem-n1.go-cdn.dev:34038": {
-"fails": 3,
+"fails": 4,
 "first_seen": 1798543307.9714453,
 "last_ok": 1798543307.9714546,
 "link": "vless://E236E279-7C1B-4A20-9AD6-DA0E067D0223@prem-n1.go-cdn.dev:34038?encryption=none&flow=xtls-rprx-vision&security=tls&type=tcp&sni=prem.pythoncdn.com&fp=chrome",
